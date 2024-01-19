@@ -8,5 +8,5 @@
 
 
 ***
-### Home: [VT24courses](https://github.com/bcfgothenburg/VT24)
+### Home: [VT24 courses](https://github.com/bcfgothenburg/VT24)
 ***
