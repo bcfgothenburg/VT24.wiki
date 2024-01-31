@@ -977,8 +977,8 @@ First, let's identify the human coding genes that are related to coagulation.
 
 Select the human database:
 
- * Database: ``Ensembl Genes 108``
- * Dataset: ``Human genes (GRCh38.p13)``
+ * Database: ``Ensembl Genes 111``
+ * Dataset: ``Human genes (GRCh38.p14)``
  
 Select protein coding genes that are involved in the coagulation process:
 
