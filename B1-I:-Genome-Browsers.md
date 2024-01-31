@@ -485,8 +485,7 @@ Type ``Factor IX`` in the search box. You will get a list of matching sequences.
 <img src="ucsc_f9_search_2023.png" width="100%">
 -->
 
-
-Click the ``default tracks`` button, between the browser and the tracks list. In the track section, you can configure the page according to your interest, displaying or hiding genomic information. 
+In the track section, you can configure the page according to your interest, displaying or hiding genomic information. 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
