@@ -647,5 +647,6 @@ You will see how these mutations are located where the main process, the reverse
 _Developed by Tore Samuelsson and Marcela Dávila, 2010._
 _Modified by Marcela Dávila, 2017._
 _Modified by Marcela Dávila, 2019._
-_Modified by Marcela Dávila, 2022._
+_Updated by Marcela Dávila, 2022._
+_Updated by Marcela Dávila, 2023._
 
