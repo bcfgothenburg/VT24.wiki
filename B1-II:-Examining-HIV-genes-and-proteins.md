@@ -14,13 +14,12 @@ HIV (Human Immunodeficiency Virus) is a lentivirus (a type of retrovirus), i.e. 
 For many of the following exercises we will make use of programs that are part of the EMBOSS package (The European Molecular Biology Open Source Software Suite). Use any of these EMBOSS Explorer servers:
 
  * http://bio.biomedicine.gu.se/emboss
- * http://emboss.bioinformatics.nl/
 
 If these are not available, look [here](http://emboss.sourceforge.net/servers/#explorer)
 
 ## Open Reading Frames
 
-Protein synthesis (translation) always starts at the codon AUG (translated to M). Let's examine the complete nucleotide sequence of the **HIV genome**: [``genome_dna.fa``](https://github.com/bcfgothenburg/VT21/blob/main/genome_dna.fa). The EMBOSS program ``plotorf`` identifies open reading frames that start with such a codon and shows them graphically. Locate the program in one of the servers and run with default parameters. 
+Protein synthesis (translation) always starts at the codon AUG (translated to M). Let's examine the complete nucleotide sequence of the **HIV genome**: [``genome_dna.fa``](https://github.com/bcfgothenburg/VT21/tree/main/genome_dna.fa). The EMBOSS program ``plotorf`` identifies open reading frames that start with such a codon and shows them graphically. Locate the program in one of the servers and run with default parameters. 
 
 
 <!--<details>
@@ -31,7 +30,7 @@ Protein synthesis (translation) always starts at the codon AUG (translated to M)
 <img src="SequenceAln/PlotORF.png" width="80%">
 
 
-</details><br>-->
+</details><br>  -->
 
 Compare the ORFs you got to these proteins:
 
@@ -62,18 +61,18 @@ NEF in F3
 
 yes the plotorf corresponds to the real encoded proteins. 
 ```
-</details><br>-->
+</details><br>  -->
 
 ## Translation of nucleotide sequences
 
-An mRNA molecule directs the synthesis of proteins. Each codon (=triplet, three base sequence) specifies an amino acid according to the genetic code. ``sixpack`` is another program from the EMBOSS package that translates a sequence into its six possible reading frames. Use the program to translate the mRNA of the **GAG gene**: [``gag_mrna.fa``](https://github.com/bcfgothenburg/VT21/blob/main/gag_mrna.fa), using default parameters.
+An mRNA molecule directs the synthesis of proteins. Each codon (=triplet, three base sequence) specifies an amino acid according to the genetic code. ``sixpack`` is another program from the EMBOSS package that translates a sequence into its six possible reading frames. Use the program to translate the mRNA of the **GAG gene**: [``gag_mrna.fa``](https://github.com/bcfgothenburg/VT21/tree/main/gag_mrna.fa), using default parameters.
 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 <img src="SequenceAln/sixpack_flag.png" width="100%">
-</details><br>-->
+</details><br>  -->
 
 The program will create two output files in the same page: ``outfile`` and ``outseq``.
 
@@ -84,7 +83,7 @@ Look at the amino acid sequences for the first 120 nucleotides in the sixpack ``
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 <img src="SequenceAln/sixpack_outfile.png" width="100%">
-</details><br>-->
+</details><br>  -->
 
 
 >Q2. Is any of the reading frames likely to encode a protein?
@@ -98,7 +97,7 @@ it starts with the Methionin and it is undistrupted
 ```
 
 <img src="SequenceAln/sixpack_outseq.png" width="100%">
-</details><br>-->
+</details><br>  -->
 
 
 
@@ -115,7 +114,7 @@ QGVGGPGHKARVLAEAMSQVTNSATIMMQRGNFRNQRKIVKCFNCGKEGHTARNCRAPRKKGCWKCGKEG
 HQMKDCTERQANFLGKIWPSYKGRPGNFLQSRPEPTAPPEESFRSGVETTTPPQKQEPIDKELYPLTSLR
 SLFGNDPSSQ
 ```
->Q3. Comparing this protein sequence with your ``sixpack`` results, is the GAG protein encoded by this mRNA? _Hint: You can use the ``needle`` program from the emboss package_
+>Q3. Comparing this protein sequence with your ``sixpack`` results, is the GAG protein encoded by this mRNA? _Hint: You can use the ``needle`` program fomr the emboss package_
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -128,18 +127,18 @@ in the end while sixpack got an X, you see this by eye but
 you can also perform an pairwise alignment using for example 
 emboss needle which was done in the image above
 ```
-</details><br>-->
+</details><br>  -->
 
 ## Finding repeats 
 
-Repeat regions within the genome can be identified when the sequence is compared to itself. The ``dottup`` program performs such comparisons and plots them for visualization. The [``hiv_ltr_dna.fa``](https://github.com/bcfgothenburg/VT21/blob/main/hiv_ltr_dna.fa) sequence has a **portion of the HIV genome** covering the first and last 500 nucleotides. Run ``dottup`` with default parameters.
+Repeat regions within the genome can be identified when the sequence is compared to itself. The ``dottup`` program performs such comparisons and plots them for visualization. The [``hiv_ltr_dna.fa``](https://github.com/bcfgothenburg/VT21/tree/main/hiv_ltr_dna.fa) sequence has a **portion of the HIV genome** covering the first and last 500 nucleotides. Run ``dottup`` with default parameters.
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 <img src="SequenceAln/dottup_flags.png" width="70%">
 
-</details><br>-->
+</details><br>  -->
 
 
 In the schematic representation of the HIV genome (see above) you can see a region in the 5' terminal part similar to a region in the 3' terminal end.
@@ -155,7 +154,7 @@ In the schematic representation of the HIV genome (see above) you can see a regi
 ```
 Yes at the corners of the plot, the repeats are around 100 nt long
 ```
-</details><br>-->
+</details><br>  -->
 
 ## BLAST and homologues to HIV proteins
 
@@ -165,7 +164,7 @@ To identify similar proteins in other organisms we use BLAST, which you can reac
 
 Set up the following:
 
-* Query Sequence: [``rev_prot.fa``](https://github.com/bcfgothenburg/VT21/blob/main/rev_prot.fa)  (**the reverse transcriptase in HIV**)
+* Query Sequence: [``rev_prot.fa``](https://github.com/bcfgothenburg/VT21/tree/main/rev_prot.fa) (**the reverse transcriptase in HIV**)
 * Database: ``Swissprot``
 * Under **Algorithm parameters**:
    * Max target sequences: ``5000``
@@ -176,7 +175,7 @@ Set up the following:
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 <img src="SequenceAln/Blast_How_to_Search.png" width="80%">
-</details><br>-->
+</details><br>  -->
 
 You should find numerous hits that correspond to REV proteins from different HIV-1 isolates. Most have good e-values (e-values smaller than 0.001). Compare the first REV protein hit and the last REV protein hit.
 
@@ -197,9 +196,10 @@ The lower E-values usually have lower scores
 Less Query cover  
 Lower Percentage identities.  
 
-Higher E-values means that is is more likely that you got the hits just by chance  
+Higher E-values means that is is more likely that you 
+got the hits just by chance  
 ```
-</details><br>-->
+</details><br>  -->
 
 You may also find hits to REV proteins from human **HIV-2** and monkey viruses named Simian immunodeficiency virus (**SIV**). 
 
@@ -217,54 +217,49 @@ You may also find hits to REV proteins from human **HIV-2** and monkey viruses n
 5 SIV
 1 Arabidopsis sequence 
 ```
-</details><br>-->
+</details><br>  -->
 
 
 
 ## Multiple alignments - Origin of HIV
  
-[``env_prot.fa``](https://github.com/bcfgothenburg/VT21/blob/main/env_prot.fa) has **13 different protein sequences** from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML).
+[``env_prot.fa``](https://github.com/bcfgothenburg/VT21/tree/main/env_prot.fa) has **13 different protein sequences** from isolates of HIV1, HIV2, chimpanzee (SIVCZ) and macaque monkey (SIVM1 and SIVML).
 
-Go to [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/), the web interface of a multiple sequence alignment program. Upload the ``env_prot.fa`` file. Check that you are selecting ``protein`` as format and run with default parameters.
-
-<!--<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-  
-<img src="SequenceAln/clustal_flags.png" width="100%"> 
-
-</details><br>-->
-
-
-
-Once you have the results, click on ``Show colors``.
-
-Remember that a summary of conservation is given below the sequences. 
-
- * **\*** indicates positions which have a single, fully conserved residue
- * **:** indicates positions with strong functional conservation, and 
- * **.** indicates positions with weaker functional conservation.
-
->Q7. Are you able to identify two major groups? List the sequence names from each group
+Go to [EBI](https://www.ebi.ac.uk/). Click on ``Find data resources`` and locate ``Clustal Omega``, the web interface of a multiple sequence alignment program. Upload the ``env_prot.fa`` file. Check that you are selecting ``protein`` as format and run with default parameters.
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
   
-<img src="SequenceAln/MultipleAlignment_HIV.png" width="80%">
+<img src="SequenceAln/clustal_flags_2024.png" width="100%"> 
+
+</details><br>  -->
+
+
+
+
+>Q7. You should be able to identify two major groups. List the sequence names from each group
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+  
+<img src="SequenceAln/MultipleAlignment_HIV_2024.png" width="80%">
 
 ```
 SIVM forms a group together with HV2 and SIVCZ forms a group with HV1.  
 ```
-</details><br>-->
+</details><br>  -->
 
 
 
-Select ``Phylogenetic Tree``.You will see the phylogenetic tree (evolutionary order) of your sequences. Select ``Real`` as **Branch length**
+Click on the ``Phylogenetic Tree`` tab. You will see the phylogenetic tree (evolutionary order) of your sequences, both in text as a phylogram. The tree is a little difficult to read, so click on highlighted node in the picture below, and select ``Reroot on this node``
 
->Q8. Click on What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
+<img src="SequenceAln/phylogram_2024.png" width="30%">
+
+>Q8. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-<img src="SequenceAln/PhyloTree_real.png" width="40%">
+<img src="SequenceAln/PhyloTree_mod_2024.png" width="40%">
 <hr>
 <img src="SequenceAln/jalview_tree.png" width="80%">
 
@@ -278,7 +273,7 @@ where it is estipulated that HIV-1 and HIV-2 have probably arisen
 from two different transmission events. HIV1 transmitted from a 
 chimpanzee while HIV-2 was transmitted from sooty mangabey.  
 ```
-</details><br>-->
+</details><br>  -->
 
 
 
@@ -286,17 +281,17 @@ chimpanzee while HIV-2 was transmitted from sooty mangabey.
 
 A number of drugs against HIV have been developed. One example is AZT which acts as an inhibitor to the reverse transcriptase (RT) encoded by the HIV genome. AZT binds to the active site of the RT and as a result blocks its polymerase activity. However, the mutation frequency of the HIV genome is very high, and resistance to AZT develops easily. This typically occurs by changing amino acids close to the active site so that the affinity for AZT is reduced.
 
-The [``rt_isolates.fa``](https://github.com/bcfgothenburg/VT21/blob/main/rt_isolates.fa)  file contains **amino acid sequences of the RT from AZT resistant as well as sensitive strains**. 
+The [``rt_isolates.fa``](https://github.com/bcfgothenburg/VT21/tree/main/rt_isolates.fa) file contains **amino acid sequences of the RT from AZT resistant as well as sensitive strains**. 
 
-Use [ClustalO](http://www.ebi.ac.uk/Tools/msa/clustalo/) again and make a multiple alignment of the RT isolates.
+Use ``Clustal Omega`` again and make a multiple alignment of the RT isolates.
 
-Examine closely the alignment. You should be able to identify two aminoacid positions that have been mutated in all the AZT resistant strains. These mutations are responsible of their resistance to the drug. 
+Examine closely the alignment. You should be able to identify two aminoacid positions that have been mutated in all the AZT resistant strains but NOT in the sensitive strain. These mutations are responsible of their resistance to the drug. 
 
 >Q9. What are these positions and what are the aminoacid changes?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-<img src="SequenceAln/MA_SensitivevsResistiant.png" width="80%">
+<img src="SequenceAln/MA_SensitiveVsResistant_2024.png" width="80%">
 
 
 ```
@@ -304,7 +299,7 @@ There is a change in the AA from the D in a sensitive strand to a N
 in the resistant and from a K to an R 2 aa from the first mutation, 
 pos 67 and 70.  
 ```
-</details><br>-->
+</details><br>  -->
 
 
 ##  HIV-1 RT functional domains
@@ -315,49 +310,65 @@ Go to [InterPro](https://www.ebi.ac.uk/interpro/), a database that has a collect
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-<img src="SequenceAln/pfam_flag.png" width="100%">
-</details><br>-->
+<img src="interpro_search_2023.png" width="100%">
+</details><br>  -->
 
-Click the ``Entries`` tab and select the ``Pfam`` database from the ``Select your database`` drop down menu:
-
->Q10. How many Pfam domains did you find? What is their role?
+>Q10. From the resulting information, what is the funtion of the ``RT`` protein?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-<img src="SequenceAln/pfam_res.png" width="100%">
+<img src="SequenceAln/interpro_overview_results_2024.png" width="100%">
 
 ```
-RVT 1, Reverse transcriptase (RNA-dependent DNA)
-RVT_thumb, Helix bundle
+Binding, DNA polymerase and ribonuclease activity
+```
+</details><br>  -->
+
+Click on the ``Entries`` tab. Click on the ``Select your database`` drop down menu and select the ``Pfam`` database.
+
+
+
+>Q11. How many Pfam domains did you find? What are their role?
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+<img src="interpro_results_2023.png" width="100%">
+
+```
 RVT Connect, connection domain
+RVT 1, Reverse transcriptase (RNA-dependent DNA)
 RNase H, Digesting the RNA strand of an RNA/DNA hybrid
+RVT_thumb, Helix bundle
 ```
-</details><br>-->
+</details><br>  -->
 
-Let's investigate the ``RVT_thumb`` domain:
+Let's investigate the ``Reverse transcriptase thumb domain``:
 
 * Click on the Family ``RVT_thumb`` link
 * Go to the ``Alignment`` section 
-* Under ``Available alignments``, select ``Seed``
-* Under ``Colors`` select ``conservation``  
+* Under ``Available alignments``, select ``Seed``  
 
 The **seed sequences** are selected sequences used to generate statistical models which in turn will be used to scan sequences for this domain. 
 
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+<img src="SequenceAln/pfam_seed_2024.png" width="100%">
+</details><br>  -->
 
->Q11. What organisms were included for this purpose?
+>Q12. What organisms were included for this purpose?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 ```
-Human, Pig, Sheep, Collared flycatcher, 
+Human, Pig, Sheep, Rabbit, Collared flycatcher, 
 Mouse mammary tumor virus (strain C3H) (MMTV), 
 Human immunodeficiency virus type 2 subtype A (isolate BEN) (HIV-2),
 Human immunodeficiency virus type 1 group M subtype B (isolate HXB2) (HIV-1),
 ```
-</details><br>-->
+</details><br>  -->
 
->Q12. Just by eye, can you identify any conserved region? If you do, which sequence would it be?
+>Q13. Just by eye, can you identify any conserved region? If you do, which sequence would it be?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -368,38 +379,40 @@ There are other regions that are different only in one organism
 like LND or QKL
 
 ```
-</details><br>-->
+</details><br>  -->
 
 
-Go back an click on ``Signature``.
+Click on ``Signature`` at the left side menu.
+
+<!--<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+<img src="SequenceAln/logo_image_2024.png" width="100%">
+
+</details><br>  -->
+
+>Q14. What is the most conserved aminoacid? Was this aminoacid in the sequence you suggested above? What is the probability of that residue? _Hint: Click on the aminoacid (in the graph)_ 
+
+
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
-<img src="SequenceAln/logo_image.png" width="100%">
-
-</details><br>-->
-
->Q13. What is the most conserved aminoacid? Was this aminoacid in the sequence you suggested above?
-
-
-<!--<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 
 ```
-The most conserved logo looks like INW, LND and QKL also seems conserved. 
+W with a probability of 86.2% of being present in the sequences
 ```
-</details><br>-->
+</details><br>  -->
 
 
 
-Now let’s look at the species distribution of ``RNase_H`` and ``RVT_connect``. Go back to the main results page. Select ``RNase_H`` and click on ``Taxonomy`` on the left menu. Do the same for ``RVT_connect``
+Now let’s look at the species distribution of ``RNase_H`` and ``RVT_connect``. Go back to the main results page. Select ``RNase_H`` and click on ``Taxonomy`` on the left menu. You will see an interactive Krona plot (a chart of hierarchical data to show the abundance of organisms). Do the same for ``Reverse transcriptase connection domain``
 
->Q14. Are they distributed among the same species? 
+>Q15. Are they distributed among the same species? Why?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-<img src="SequenceAln/pfam_species.png" width="100%">
+<img src="pfam_species_2023.png" width="100%">
 
 ```
 They are not distributed among the same species. 
@@ -408,22 +421,24 @@ RNAseH is distributed among Bacteria and Eukaryota
 RVT_connect is distributed among viruses
 ```
 
-</details><br>-->
+</details><br>  -->
 
 ## HIV-1 RT structure
 
-[This](https://www.youtube.com/watch?v=RO8MP3wMvqg) is an animation describing in a simple manner the life cycle of the HIV virus and explains how the virus may be battled through inhibition of critical mechanisms. Focusing on the Reverse Transcriptase (RT), let's identify the key elements that are targeted to generate treatments for an HIV infection and understand how the HIV virus responds by creating resistance to these drugs.
+[This](https://www.youtube.com/watch?v=RO8MP3wMvqg) is an animation describing in a simple manner the life cycle of the HIV virus and explains how the virus may be battled through inhibition of critical mechanisms. 
 
-[1RTD](https://www.ncbi.nlm.nih.gov/Structure/pdb/1RTD) is an X-ray crystallography **structure of HIV-1 RT in complex with DNA**. Open the link, this will take you to the Structure database at NCBI.  In the ``Molecular Graphic`` window, you will find a link to launch the ``full-featured 3D viewer``. Follow the link, you will see how the whole structure is displayed
+We will focus on the Reverse Transcriptase ``RT``. Let's identify the key elements that are targeted to generate treatments for an HIV infection and understand how the HIV virus responds by creating resistance to these drugs.
+
+[1RTD](https://www.ncbi.nlm.nih.gov/Structure/pdb/1RTD) is an X-ray crystallography **structure of HIV-1 RT in complex with DNA**. Open the link, this will take you to the Structure database at NCBI.  In the ``Molecular Graphic`` window, you will find a link to launch the ``full-featured 3D viewer``. Follow the link, you will see how the whole structure is displayed.
 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_full.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
-Then select: 
+Select:
 
 ```
 Style -> Surface Type -> Molecular Surface
@@ -433,7 +448,7 @@ Style -> Surface Type -> Molecular Surface
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/PTStructure1.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
 
 Look at the structure from different angles by dragging with the mouse. You will identify the following:
@@ -443,8 +458,9 @@ Look at the structure from different angles by dragging with the mouse. You will
    * the **RNase H** domain: that catalyzes degradation of the RNA template
  * **chainB** in yellow (1RTD_B).  Composed only of a polymerase domain
  * In blue and pink you see the **DNA-RNA complex** (1RTD_E and 1RTD_F)
+ * In green, a magnesium (**Mg**)can be spotted
 
-To identify other components, select 
+To identify other components, select: 
 
 ```
 Style -> Remove Surface
@@ -453,9 +469,9 @@ Style -> Remove Surface
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/PTStructure2.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
-and then 
+and then: 
 
 ```
 Style -> Proteins -> Hide
@@ -465,7 +481,7 @@ Style -> Proteins -> Hide
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_duplex.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
 
 
@@ -475,7 +491,9 @@ Now you can easily  see the DNA-RNA complex together with:
  * Four magnesium ions in green (1RTD_MG, 1RTD_MG2,1RTD_MG2 and 1RTD_MG4) that are needed to stabilize the structural conformation
  * A thyamine (T), that will be incorporated to the DNA by this machinery
 
-Let's put back chainA. Under ``Proteins``, select ``Protein 1RTD_A`` and then:
+Let's put back chainA. 
+
+In the ``Sequences and Annotations`` menu, under ``Proteins``, select ``Protein 1RTD_A`` and then:
 
 ```
 Style -> Protein -> Ribbon
@@ -485,17 +503,19 @@ Style -> Protein -> Ribbon
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_duplex_chainA.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
 
 
-You can see how the DNA-RNA complex is sitting along the protein guiding it to incorporate the thyamine. Let's focus on the "hand":
+You can see how the DNA-RNA complex is sitting along the protein guiding it to incorporate the thyamine. 
+
+Let's focus on the **hand**:
 
 ```
 Style -> Protein -> Hide
 ```
 
-To highlight the "hand":
+To highlight it:
 
 ```
 Select -> Advanced
@@ -519,12 +539,12 @@ Color -> Unicolor -> Red
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_thumb_red.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
 
 
 
-To highlight the "Thumb", under the ``Select -> Advanced``, create a new selection:
+To highlight the **thumb**, under the ``Select -> Advanced``, create a new selection:
 
 ```
 Select: .A:245-324
@@ -537,13 +557,16 @@ Click on ``Save Selection`` and then:
 Style -> Protein -> Ribbon
 Color -> Unicolor -> Yellow
 ```
+
+Rotate the figure until you see the **hand** as in the figure:
+
+
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_thumb_yellow.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
-Rotate the figure until you see the hand as in the figure:
 
 
 Let's add some catalytical aspartates, that are critical for the polymerase function. Under the ``Select -> Advanced``, create a new selection:
@@ -564,7 +587,7 @@ Color -> Unicolor -> Cyan
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_thumb_cyan.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
 
 And finally, a key tyrosine that stabilizes the template-primer with a hydrogen bond. Under the ``Select -> Advanced``, create a new selection:
@@ -585,21 +608,25 @@ Color -> Unicolor -> Grey
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_thumb_grey.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
-See how all these key elements are situated close to each other, coordinating the elongation of the DNA-RNA complex.
+All these key elements are situated close to each other, coordinating the elongation of the DNA-RNA complex.
 
-In a previous exercise, you aligned RT sequences from AZT resistant strains using ClustalO. You identified two residues that are mutated in all three AZT resistant isolates. Highlight these positions in the structure.
+In a previous exercise, you aligned RT sequences from AZT resistant strains using Clustal Omega. You identified two residues that are mutated in all three AZT resistant isolates. Highlight these positions in the structure.
 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
 <img src="SequenceAln/1rtd_thumb_pink.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
 
->Q15. Take a screen shot of the structure showing all relevant elements. Add it to your report.
+
+>Q16. Take a screenshot of the structure showing all relevant elements and add it to your report. 
+
+You will see how these mutations are located where the main process, the reverse transcription, takes place. As the treatments for HIV are sequence based, when these mutations are present, the virus is resistant to the drug.
+
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -609,7 +636,7 @@ In a previous exercise, you aligned RT sequences from AZT resistant strains usin
 <hr>
 <img src="SequenceAln/1rtd_all2.png" width="50%">
 
-</details><br>-->
+</details><br>  -->
 
 
 ***
