@@ -561,10 +561,11 @@ Color -> Unicolor -> Yellow
 
 Rotate the figure until you see the **hand** as in the figure:
 
+<img src="https://github.com/bcfgothenburg/Images/blob/master/1rtd_thumb_yellow.png" width="50%">
+
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-<img src="SequenceAln/1rtd_thumb_yellow.png" width="50%">
 
 </details><br>  -->
 
