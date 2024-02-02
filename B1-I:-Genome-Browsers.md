@@ -903,7 +903,7 @@ F9-202 => 1272 bp
 -->
 
 
-In the viewer, besides the ``Genes`` track, the ``Regulatory Build`` is depicted. One of the annotated regulators is ``CTCF``
+Click on ``Summary`` in the left menu. In the viewer locate the ``Regulatory Build``. One of the annotated regulators is ``CTCF``
 
 >Q38. Is this annotation consistent to the UCSC annotation on Transcription factors?
 
