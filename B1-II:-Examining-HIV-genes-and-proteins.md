@@ -253,7 +253,8 @@ SIVM forms a group together with HV2 and SIVCZ forms a group with HV1.
 
 Click on the ``Phylogenetic Tree`` tab. You will see the phylogenetic tree (evolutionary order) of your sequences, both in text as a phylogram. The tree is a little difficult to read, so click on highlighted node in the picture below, and select ``Reroot on this node``
 
-<img src="SequenceAln/phylogram_2024.png" width="30%">
+<img src="https://github.com/bcfgothenburg/Images/blob/master/phylogram_2024.png" width="30%">
+
 
 >Q8. What does this tree tell us about the phylogenetic relationship of HIV-1, HIV-2 and SIV?
 
