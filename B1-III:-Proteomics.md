@@ -33,7 +33,7 @@ Start ``Rstudio``.
 Select the directory where you have stored your data: ``Session -> Set working directory``  and point where you have your data file stored.
 
 
-Install the following packages by typing the following code in the ``console``:
+Install the following packages by typing the following code in the ``console``. Run one by one as you may need to install extra packages if you don't have them:
 
 ```r
 install.packages("tidyverse")
@@ -56,32 +56,32 @@ library(EnhancedVolcano)
 ```
 
 
-The next command, will read the data into a variable that we can then manipulate and analyze
+The next function, ``read_xlsx()``, will read the data into a variable that we can then manipulate and analyze. Note this function is for reading excel files:
 
 ```r
 mydata <- read_xlsx("expression_data.xlsx")
 ```
 
-The ``head`` command below will let you see the first columns of your variables, quite handy if you want to know what is stored in the different variables:
+The ``head()`` function below will let you see the first columns of your variables, quite handy if you want to know what is stored in the different variables:
 
 ```r
 head(mydata)
 ```
 
-The  ``tail`` command will show you the last lines of your variables:
+The  ``tail()`` function will show you the last lines of your variables:
 
 ```r
 tail(mydata)
 ```
 
-To check how many values (or proteins we have):
+To check how many values (or proteins we have), we can use the ``nrow()`` function:
  
 ```r
 nrow(mydata)
 ```
 
 
-It is common that in some experiments, we would have proteins without expression values, it is then necessary to remove those ``NA`` values. We can remove them with the ``drop_na`` function:
+It is common that in some experiments, we would have proteins without expression values, it is then necessary to remove those ``NA`` values. We can remove them with the ``drop_na()`` function:
 
 ```r
 mydata <- mydata %>% drop_na
@@ -99,19 +99,28 @@ nrow(mydata)
 
 
 
-Now let's select data columns that contain the protein expression values:
+Now let's select data columns that contain the protein expression values. For this, we use the ``select()`` function to extract all the columns between ``Control_1`` and ``Hypoxia_3`` (3 controls and 3 hypoxia) from the _``mydata``_ variable (where all our data is stored). Then we save the results in another variable, _``exprdata``_:
+
 
 ```r
 exprdata <- mydata %>% select(Control_1:Hypoxia_3)
 head(exprdata)
 ```
 
-We can have an overall view of these values using the ``summary`` function:
+Then, we check that the data we selected contains the columns we wanted:
+
+
+```{r echo=TRUE}
+head(exprdata)
+```
+
+We can have an overall view of these values using the ``summary()`` function, which will give us summary statistics for each one of the columns:
+
 ```r
 summary(exprdata)
 ```
 
-As you can see it is not quite simple to interpret, so let's plot them as a boxplot:
+As you can see it is not quite simple to interpret, so let's plot them as a boxplot. The ``boxplot()`` function can be run with only the input data (_``exprdata``_), however in any graph it is useful to have the titles of the axis. To add these, we use the _**ylab**_ and _**xlab**_ arguments. In the code below, add suitable titles to the axis (within quotes):
 
 ```r
 boxplot(exprdata, ylab="ADD_Y_AXIS_TITLE_HERE", xlab="ADD_X_AXIS_TITLE_HERE")
@@ -129,16 +138,29 @@ Samples have more variability thatn the controls
 </details><br>-->
 
 
-Now, we need to check that the data is normally distributed. Sometimes the data is skewed to the right. Check if the distribution skewed to the right
-
-
+Now, we need to check the distribution of our data, so we can select a suitable statistical test. Let's use the ``hist()`` function to create a histogram of the values. In the code below, we use ``unlist()`` to transform _``exprdata``_ (matrix) to a list of values (vector):
 
 ```r
 hist(unlist(exprdata))
 ```
 
-To prettify the graph, add the ``breaks=ADD_A_NUMBER_HERE`` argument, this will make the graph smoother as it will add more/less breakpoints. Use numbers between 10 and 200 and select the one you like best. 
+>Q3. Is your data normally distributed? skewed? Compare it to these distributions: 
+<p align="center">
+  <img src="https://github.com/bcfgothenburg/Images/blob/master/651px-Relationship_between_mean_and_median_under_different_skewness.png">
+</p>
 
+
+<!--
+<details>
+  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
+
+```
+Skewed to the right
+```
+</details><br>
+-->
+
+Sometimes the default values make it difficult to visualize patterns or shapes. To prettify the graph, add the ``breaks=ADD_A_NUMBER_HERE`` argument, this will make the graph smoother as it will add more/less breakpoints. Use numbers between 10 and 200 and select the one you like best. 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -147,7 +169,7 @@ hist(unlist(exprdata), breaks=100)
 ```
 </details><br>-->
 
-If the data is skewed to the right it is a good idea to log-transform to get closer to a normal distribution as the T-test assumes data is normally distributed. The histogram below is an example of rightly skewed data:
+If the data is skewed to the right it is a good idea to log-transform it to get closer to a normal distribution, as the T-test assumes data is normally distributed. The histogram below is an example of rightly skewed data:
 
 <p align="center">
   <img src="http://bolt.mph.ufl.edu/files/2012/07/images-mod1-histogram5.gif">
@@ -156,18 +178,8 @@ If the data is skewed to the right it is a good idea to log-transform to get clo
 
 Save the plots by clicking on ``File -> Save as -> Image`` in R.
 
->Q3. Do you need to log-transform?
 
-<!--<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-
-```
-Yes, the t-test assume data is normally distributed
-```
-</details><br>-->
-
-
-If you need to log-transform use the function ``log2`` (Don't forget to use the same ``breaks`` value as before):
+If you need to log-transform use the function ``log2()`` (Don't forget to use the same ``breaks`` value as before):
 
 ```r
 exprdata_log <- log2(exprdata)
@@ -179,21 +191,18 @@ hist(unlist(exprdata_log), breaks=ADD_A_NUMBER_HERE)
 Now that the data is pre-processed, let's calculate the principal component among the samples. 
 PCA is a mathematical procedure which reveals the internal structure of the data, in other words, it explains the variance in the data. 
 
-Since we have the data per protein, and we want to check the difference per sample and not per gene (at least not yet), we need to transpose the data (changing the columns to rows):
-
+Since we have the data per protein, and we want to check the difference per sample and not per gene (at least not yet), we need to transpose the data (changing the columns to rows). We use the ``t()`` function for transposing the data and we save it in a new variable _``exprdata_log_t``_:
 
 ```r
 exprdata_log_t <- t(exprdata_log)
 head(exprdata_log_t[,1:5])
 ```
 
-We then save the PCA calculation:
+We then save the PCA calculation in the _``pc``_ variable (you can call it as you wish, just have in mind that the name should be relevant to the data stored). The ``prcomp()`` function performs the PCA analysis on any matrix and in this case, we use the **``center``** and **``scale``** arguments to shift the variables to be zero centered and scale them so they have unit variance:
 
 ```r
 pc <- prcomp(exprdata_log_t, center=TRUE, scale=TRUE)
 ```
-
-``center`` indicates whether the variables should be shifted to be zero centered and ``scale`` indicates whether the variables should be scaled to have unit variance.
 
 By plotting it, we can identify which PC's are the ones that explain the variability of most of the data:
 
