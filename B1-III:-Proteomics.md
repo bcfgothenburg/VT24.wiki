@@ -99,7 +99,7 @@ nrow(mydata)
 
 
 
-Now let's select data columns that contain the protein expression values. For this, we use the ``select()`` function to extract all the columns between ``Control_1`` and ``Hypoxia_3`` (3 controls and 3 hypoxia) from the _``mydata``_ variable (where all our data is stored). Then we save the results in another variable, _``exprdata``_:
+Now let's select data columns that contain the protein expression values. For this, we use the ``select()`` function to extract all the columns between **Control_1** and **Hypoxia_3** (3 controls and 3 hypoxia) from the _``mydata``_ variable (where all our data is stored). Then we save the results in another variable, _``exprdata``_:
 
 
 ```r
@@ -107,7 +107,7 @@ exprdata <- mydata %>% select(Control_1:Hypoxia_3)
 head(exprdata)
 ```
 
-Then, we check that the data we selected contains the columns we wanted:
+Then, we check that the data we selected contains the columns we want:
 
 
 ```{r echo=TRUE}
@@ -160,7 +160,7 @@ Skewed to the right
 </details><br>
 -->
 
-Sometimes the default values make it difficult to visualize patterns or shapes. To prettify the graph, add the ``breaks=ADD_A_NUMBER_HERE`` argument, this will make the graph smoother as it will add more/less breakpoints. Use numbers between 10 and 200 and select the one you like best. 
+Sometimes the default values make it difficult to visualize patterns or shapes. To prettify the graph, add the _**breaks=ADD_A_NUMBER_HERE**_ argument, this will make the graph smoother as it will add more/less breakpoints. Use numbers between 10 and 200 and select the one you like best. 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -169,17 +169,13 @@ hist(unlist(exprdata), breaks=100)
 ```
 </details><br>-->
 
-If the data is skewed to the right it is a good idea to log-transform it to get closer to a normal distribution, as the T-test assumes data is normally distributed. The histogram below is an example of rightly skewed data:
-
-<p align="center">
-  <img src="http://bolt.mph.ufl.edu/files/2012/07/images-mod1-histogram5.gif">
-</p>
+If the data is skewed to the right it is a good idea to log-transform it to get closer to a normal distribution, as the T-test assumes data is normally distributed. 
 
 
 Save the plots by clicking on ``File -> Save as -> Image`` in R.
 
 
-If you need to log-transform use the function ``log2()`` (Don't forget to use the same ``breaks`` value as before):
+To log-transform the data we use the ``log2()`` function. Add the same _**breaks**_ you used above:
 
 ```r
 exprdata_log <- log2(exprdata)
@@ -198,13 +194,13 @@ exprdata_log_t <- t(exprdata_log)
 head(exprdata_log_t[,1:5])
 ```
 
-We then save the PCA calculation in the _``pc``_ variable (you can call it as you wish, just have in mind that the name should be relevant to the data stored). The ``prcomp()`` function performs the PCA analysis on any matrix and in this case, we use the **``center``** and **``scale``** arguments to shift the variables to be zero centered and scale them so they have unit variance:
+We then save the PCA calculation in the _``pc``_ variable (you can call it as you wish, just have in mind that the name should be relevant to the data stored). The ``prcomp()`` function performs the PCA analysis on any matrix and in this case, we use the _**center**_ and _**scale**_ arguments to shift the variables to be zero centered and scale them so they have unit variance:
 
 ```r
 pc <- prcomp(exprdata_log_t, center=TRUE, scale=TRUE)
 ```
 
-By plotting it, we can identify which PC's are the ones that explain the variability of most of the data:
+By plotting _``pc``_, we can identify which PC's are the ones that explain the variability of most of our data:
 
 ```r
 plot(pc)
@@ -223,7 +219,12 @@ plot(pc)
 
 
 
-Now, let's visualize the PCA for the samples:
+Now, let's visualize the PCA's for the samples:
+
+* First, we will extract the _``pc``_ values and save it as _``pc_comp``_
+* Then we will use the
+ ``plot()`` function to visualize the samples, where _**col**_ sets the color 
+ * And then, we will add the name of the sample to each point (quite useful for troubleshooting) using the ``text()`` function. Here the _**pos**_ argument specifies the position of the text relative to the points (1 = below, 2 = left, 3 = above and 4 = right) and ``colnames()`` helps us to extract the names of the samples.
 
 ```r
 pc_comp <- pc$x
@@ -266,13 +267,13 @@ They cluster okey. No obvious outliers. PC1 separates groups. PC2 separates with
 
 Fold changes are commonly used in the biological sciences as a mechanism for comparing the relative size of two measurements. 
 
-As a first step, we need to merge our biological replicates, so let's calculate the mean, for both the _"Control"_ and the _"Hypoxia"_, using the ``mean`` function:
+As a first step, we need to merge our biological replicates. Let's calculate the mean, for both the _Control_ and the _Hypoxia_, using the ``mean()`` function. In this code we use the ``apply()`` function so we calculate the mean for each row (1 = row, 2 = columns):
 
 ```r
 head(apply(exprdata[,1:3], 1, mean))
 ```
 
-Now, we will use ``cbind`` to add the results (in this case the calculated means) as 2 extra columns at the end of our data matrix:
+Then we use ``cbind()`` to add the results (in this case the calculated means) as 2 extra columns (**mean_Control** and **mean_Hypoxia**) at the end of our data matrix. We are also adding an extra column **Accession**, which contains the ID for each protein:
 
 ```r
 exprdata_out <- cbind(Accession=mydata$Accession,
@@ -282,14 +283,14 @@ exprdata_out <- cbind(Accession=mydata$Accession,
 head(exprdata_out)
 ```
 
-Now let's compute the log2-fold change:
+Now we can compute the log2-fold change. We use the ``mutate()`` function to create directly a column (**log2FC**) containing the log2 value of the Hypoxia and Control ratio of their means:
 
 ```r
 exprdata_out <- exprdata_out %>% mutate(log2FC = log2(mean_Hypoxia/mean_Control))
 head(exprdata_out)
 ```
 
-Select a log2-fold change to filter the data:
+In this kind of analysis, we expect that only some proteins have an "interesting" fold change. Use the ``filter()`` function to extract proteins above/below a suitable log2-fold change:
 
 ```r
 FC=ADD_FOLD_CHANGE_HERE
@@ -345,6 +346,7 @@ and null
 ## Calculating statistical significance
 
 Now that we have identified differentially expressed candidates, it is necessary to determine if these changes are statistically significant, or not.
+
 Let's use the ``t.test`` function:
 
 ```r
@@ -373,7 +375,7 @@ The p-value is 0.009422
 ```
 </details><br>-->
 
-``apply`` and ``cbind`` will help us again, to calculate the p-values for every protein:
+To calculate the p-values for each protein, the``apply()`` and ``cbind()`` functions will help us again. We will directly create a column (_**pvalue**_), which will store the p-value of each comparison:
 
 ```r
 exprdata_out <- cbind(exprdata_out, 
@@ -383,7 +385,9 @@ head(exprdata_out)
 
 When we are testing for potential differences between datasets, the incidence of false positives (in this case, peptides that are falsely called differentially expressed when they are not) will increase when we increase the amount of tests performed. It is therefore necessary to perform a multiple testing correction, which will adjust the individual p-value for each peptide while keeping the overall error rate (or false positive rate).
 
-The ``p.adjust`` function harbours several methods to correct our pvalues. In this case we will use the **Benjamini and Hochberg test**, which deals with the false discover rate (FDR): the expected proportion of false discoveries amongst the rejected null hypotheses:
+The ``p.adjust()`` function harbors several methods to correct our pvalues. In this case we will use the **Benjamini and Hochberg test** (specified within the _**method**_ argument), that deals with the false discover rate (FDR): the expected proportion of false discoveries amongst the rejected null hypotheses.
+
+As with the pvalues, we are creating an extra column (**fdr**) containing the corrected pvalues:
 
 ```r
 exprdata_out <- cbind(exprdata_out, fdr = p.adjust(exprdata_out$pvalue, method="BH"))
@@ -400,7 +404,7 @@ All except 4 proteins (P31937, Q9UI10, Q96GS4, Q96PE7) are significant based on 
 ```
 </details><br>-->
 
-To count the number of statistically significant changes, we can:
+To count the number of statistically significant changes, we can set a significance threshold (_**alpha**_) for the pvalue and fdr and use it to filter our data:
 
 ```r
 alfa=ADD_YOUR_THRESHOLD_HERE
@@ -426,7 +430,7 @@ The following code will select peptides with a fold change greater than 1 and a 
 kable(exprdata_out[(exprdata_out$log2FC >1 & exprdata_out$fdr < 0.05),], caption = "Hypoxia peptides, FC > 1 and FDR < 0.05")
 ```
 
-Save all the results in an excel file. We will use them later in the course:
+At this point it is good to Save all the results in an excel file, as these tend to be the input data for downstream analyses. In our case we will use them later in the course:
 
 ```r
 write_xlsx(exprdata_out, "results.xlsx")
@@ -434,33 +438,40 @@ write_xlsx(exprdata_out, "results.xlsx")
 
 ## Graphical representation of the data
 
-It is always nice to have a graphical representation of the data. In this case we will create heatmaps, where the individual values will be represented as colors.
+It is always nice to have a graphical representation of the data. A common way to present the results is through a ``heatmap``, where the individual values will be represented as colors.
 
-First, we need to create a matrix with the data:
+First, we use the ``as.matrix()`` function to create a matrix with the values from _``exprdata_log``_:
 
 ```r
 heatdata <- as.matrix(exprdata_log)
-rownames(heatdata) <- mydata$Accession 
 head(heatdata)
 ```
 
-And then the heatmap:
+As you can see, we have only the values but not the protein name, so we will extract them from the _``mydata``_ variable and store them as rownames using the ``rownames()`` function:  
+
+```r
+rownames(heatdata) <- mydata$Accession 
+head(heatdata)
+```
+Then we use the ``heatmap()`` function to create the graph. There are a lot of arguments we can use to customize our graph, here we are just using _**ColV**_ to remove the column dendogram, and  _**margins**_ to modify the size of the margins so we can read the names of the proteins:
 
 ```r
 heatmap(heatdata, Colv=NA, margins = c(7,5))
 ```
-
-``Colv`` sets if we want to create a column dendrogram while ``margins`` sets a space between the text and the outer margin.
-
-
 	
 Now let's create another heatmap where we use only those peptides with a ``fdr < 0.05``:
 
 ```r
+# Here we select the proteins with and fdr less than 0.05
 set <- exprdata_log[exprdata_out$fdr < 0.05, ]
+
+# This code adds the name of the proteins selected
 rownames(set) <- exprdata_out[exprdata_out$fdr < 0.05, ]$Accession
+
+# and we convert the data set as a matrix so we can plot the data
 heatdata2 <- as.matrix(set)
 
+# to finally create the heatmap
 heatmap(heatdata2, Colv=NA, margins = c(7,5))
 ```
 
@@ -478,7 +489,7 @@ The distribution of number of up- and downregulated proteins is approximately 50
 
 You can save the plots by clicking on ``Export -> Save as Image``.
 
-Another way to visualize the results is by creating a volcano plot. 
+Another common way to visualize the results is by creating a volcano plot. Here we use the ``EnhancedVolcano()`` function, which has endless arguments!. You can check the vignette and practice how to customize your plot at this [link]( https://bioconductor.org/packages/devel/bioc/vignettes/EnhancedVolcano/inst/doc/EnhancedVolcano.html).
 
 ```r
 EnhancedVolcano(exprdata_out,                          # data to plot
@@ -527,3 +538,5 @@ If this do not work, talk to Proteomics Facility, the exeriment may be not ordin
 _Developed by Arvid Sondén and Marcela Dávila, 2016_.
 _Modified by Jari Martikainen, 2021._
 _Modified by Jari Martikainen and Marcela Dávila, 2022._
+_Updated by Jari Martikainen and Marcela Dávila, 2024._
+
