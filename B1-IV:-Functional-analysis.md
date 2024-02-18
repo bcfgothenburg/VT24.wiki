@@ -60,9 +60,9 @@ P15170 and P21980, both with an fdr = 0.00124
 
 ## Uniprot
 
-Go to [Uniprot](https://www.uniprot.org/uniprot/) and **Search** for you most downregulated protein:
+Go to [Uniprot](https://www.uniprot.org/uniprot/)
 
->Q3. What is the full name of the protein? And what is its function?
+>Q3. What are their full name and their function?
 
 
 <!--<details>
@@ -72,77 +72,19 @@ Go to [Uniprot](https://www.uniprot.org/uniprot/) and **Search** for you most do
 
 
 ```
+
+Plasminogen activator inhibitor 2
+Inhibits urokinase-type plasminogen activator. The monocyte derived PAI-2 is distinct from the endothelial cell-derived PAI-1.
+
+
 Choline-phosphate cytidylyltransferase A
 Catalyzes the key rate-limiting step in the CDP-choline pathway for phosphatidylcholine biosynthesis
 ```
 </details><br>-->
 
-Remember that from most databases you can access information from other databases. In this case gene ontology, pathways, etc are scattered throughout the entry.
-
-## Human Protein Reference Database (HPDR)
+Remember that from most databases you can access information from other databases. In this case gene ontology, pathways, etc are scattered throughout the entry. Besides UniPRto has a tool for mapping ID's from one format to another!.
 
 
-Go to [HPRD](http://www.hprd.org) and query the same protein:
-
->Q4. How many interactions does this protein have in HPRD?
-
-<!--<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-
-<img src="func_hprd.png" width="100%">
-<hr>
-<img src="func_hprd_res.png" width="100%">
-<hr>
-<img src="func_hprd_res_interaction.png" width="100%">
-<hr>
-
-```
-3 direct interaction: Actin beta, caspase 6 and caspase 8
-```
-
-</details><br>-->
-
-
-## BioGRID
-
-Now go to [BioGRID](https://thebiogrid.org) and check the same protein here.
-
->Q5. How many interactions do you find for the two genes in BioGRID? 
-
-<!--<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-
-<img src="func_biogrid.png" width="100%">
-<hr>
-<img src="func_biogrid_res.png" width="100%">
-<hr>
-<img src="func_biogrid_res_interactions.png" width="100%">
-<hr>
-<img src="func_biogrid_res_physical.png" width="100%">
-<hr>
-<img src="func_biogrid_res_network.png" width="100%">
-<hr>
-<img src="func_biogrid_res_legend.png" width="100%">
-<hr>
-
-
-```
-69 physical + 2 genetic + 1 chemical
-```
-
-</details><br>-->
-
->Q6. Why do you think there is a difference between this result and the one you got at HPDR? 
-
-<!--<details>
-  <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
-
-```
-Type of interaction, physical, type of evidence, 
-experiment, databases, textmining, curated, update of database
-```
-
-</details><br>-->
 
 ## String
 
@@ -170,7 +112,16 @@ Note that here edges do not necessarily mean that proteins physically bind to ea
 </details><br>-->
 
 
-Note also that all interactions may not be shown. Go to ``Settings`` and change **max number of interactors to show** to ``50``. You can check the color coding under legends to see what kind of interactions there are in the graph. 
+Note also that all interactions may not be shown. 
+
+* Go to ``Settings`` 
+* Change **max number of interactors to show** to ``50``
+* ``Update``
+
+You can check the color coding under ``Legend`` to see what kind of interactions there are in the graph. 
+
+>Q4. How is this different from the previous newtork?
+
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -179,10 +130,14 @@ Note also that all interactions may not be shown. Go to ``Settings`` and change 
 <hr>
 </details><br>-->
 
+Let's limit the type of interactions:
 
-Under ``Settings -> active interaction sources``, tick only ``Databases`` and ``Experiments`` . Change the **max number of interactors to show** back to ``-none /query proteins only``, otherwise there will be a lot of data to digest!
+* Under ``Settings`` -> ``active interaction sources``
+* Tick only ``Databases`` and ``Experiments``
+* Change the **max number of interactors to show** back to ``-none /query proteins only``, otherwise there will be a lot of data to digest!
+* Update
 
->Q7. Do any of the proteins functionally interact? Click on the edge, what does it tell you?
+>Q7. Do any of the proteins functionally interact? List them indicating which type of interaction they have 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -195,8 +150,11 @@ Under ``Settings -> active interaction sources``, tick only ``Databases`` and ``
 ```
 </details><br>-->
 
-Have a look under the ``Analysis`` tab. Make a note of the type of information displayed. Go to ``Settings`` and change **max number of interactors to show** to ``50``. Check the ``Analysis`` tab again.
+Have a look under the ``Analysis`` tab. Make a note of the type of information displayed. 
 
+* Go to ``Settings`` 
+* Change **max number of interactors to show** to ``50``
+* Check the ``Analysis`` tab again.
 
 >Q8. Why do you have different information?
 
@@ -257,7 +215,8 @@ GO:0019752 - carboxylic acid metabolic process single ranked list
 </details><br>-->
 
 
-Click ``Visualize output in REViGO``. Use default settings and ``start REViGO``:
+* Click ``Visualize output in REViGO``
+* Use default settings and ``start REViGO``
 
 
 >Q10. Based on the scatterplot, what is the most enriched GO term? What is the interpretation of this graph?
@@ -344,12 +303,14 @@ We can distinguish now, which are the GOs affected by up or down-regulated genes
 [PANTHER](http://pantherdb.org/) is another tool that can be used to perform an overrepresentation analysis of GO terms.
 
 * Go to the PANTHER webpage
-* Paste your list of significant protein names, using `fdr < 0.05`` (you could instead, upload a file with the Uniprot accession IDs if you like) 
+
+Under the ``Gene List Analysis``:
+* Paste your list of significant protein names, using ``fdr < 0.05`` (you could instead, upload a file with the Uniprot accession IDs if you like) 
 * Select ``ID list`` under **List Type**
 * Select the corresponding organism
 * Under ``Select Analysis`` tick ``Statistical overrepresentation test``
 * Choose ``GO biological process`` as **Annotation set**
-* Run the analysis
+* Click ``Submit``
 
 
 <!--<details>
@@ -370,7 +331,7 @@ We can distinguish now, which are the GOs affected by up or down-regulated genes
 
 * Select ``Fisher's exact test`` as **Test type**
 * Select ``Calculate False Discovery Rate`` as **Correction**
-* Run the analysis
+* Launch the analysis
 
 >Q12. What does the ``+/-`` column indicate?
 
