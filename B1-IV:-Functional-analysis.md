@@ -137,7 +137,7 @@ Let's limit the type of interactions:
 * Change the **max number of interactors to show** back to ``-none /query proteins only``, otherwise there will be a lot of data to digest!
 * Update
 
->Q7. Do any of the proteins functionally interact? List them indicating which type of interaction they have 
+>Q5. Do any of the proteins functionally interact? List them indicating which type of interaction they have 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -156,7 +156,7 @@ Have a look under the ``Analysis`` tab. Make a note of the type of information d
 * Change **max number of interactors to show** to ``50``
 * Check the ``Analysis`` tab again.
 
->Q8. Why do you have different information?
+>Q6. Why do you have different information?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -199,7 +199,7 @@ More data
 <hr>
 </details><br>-->
 
->Q9. What is the most enriched GO term?
+>Q7. What is the most enriched GO term?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -219,7 +219,7 @@ GO:0019752 - carboxylic acid metabolic process single ranked list
 * Use default settings and ``start REViGO``
 
 
->Q10. Based on the scatterplot, what is the most enriched GO term? What is the interpretation of this graph?
+>Q8. Based on the scatterplot, what is the most enriched GO term? What is the interpretation of this graph?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -277,7 +277,7 @@ Now repite the analysis for the up-regulated dataset
 <hr>
 </details><br>-->
 
->Q11. What are the most enriched GO terms for the up-regulated and down-regulated datasets? What are your conclusions from the interactive graphs?
+>Q9. What are the most enriched GO terms for the up-regulated and down-regulated datasets? What are your conclusions from the interactive graphs?
 
 
 <!--<details>
@@ -333,7 +333,7 @@ Under the ``Gene List Analysis``:
 * Select ``Calculate False Discovery Rate`` as **Correction**
 * Launch the analysis
 
->Q12. What does the ``+/-`` column indicate?
+>Q10. What does the ``+/-`` column indicate?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -351,7 +351,7 @@ Under the ``Gene List Analysis``:
 </details><br>-->
 
 
->Q13. What are the most significant overrepresented GO terms? Are they the same as the ones you got with the single ranked list of gene in GOrilla?
+>Q11. What are the most significant overrepresented GO terms? Are they the same as the ones you got with the single ranked list of gene in GOrilla?
 <!--
 ```
 cellular metabolic process
@@ -408,7 +408,7 @@ In the **detail panel** (lower panel) you will see a sorted list with the most e
 </details><br>-->
 
 
->Q14. What does the yellow coloring in the view port mean?
+>Q12. What does the yellow coloring in the view port mean?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -418,7 +418,7 @@ to those specifi pathways
 ```
 </details><br>-->
 
->Q15. How many proteins from our dataset were found in the most enriched pathway? What proteins are those?
+>Q13. How many proteins from our dataset were found in the most enriched pathway? What proteins are those?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -444,7 +444,7 @@ Now click at the node representing the most enriched pathway in the **view port*
 
 There are some proteins/complexes that are filled (or half filled) in a darker yellow color. Zoom in to any of the ``aminoacyl-tRNA synthetase multienzyme complexes``. Hover over the complex, a blue arrow will appear. Click on it, you will get the proteins that belong to that complex.
 
->Q16. Why are some proteins highlighted and others are not?
+>Q14. Why are some proteins highlighted and others are not?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -462,7 +462,7 @@ Search for the ``VARS`` protein. _Hint: you could use the **Search in the diagra
 
 You will see a ``6``, which indicates the interactions this protein has. Click on it.
 
->Q17. Which proteins interact with ``VARS``?
+>Q15. Which proteins interact with ``VARS``?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -479,7 +479,7 @@ JUN, FOS, CAMK2A, CAMK2B, CACO2, EEF1A2
 Let's zoom out. In the **Event hierarchy**, click on each one of the parents of the``Cytosolic tRNA aminoacylation`` pathway and take a snapshot of the highest level pathway.
 
 
->Q18. Which is the highest level pathway?
+>Q16. Which is the highest level pathway?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -498,7 +498,7 @@ Metabolism of proteins
 </details><br>-->
 
 
->Q19. Considering the pathways with and FDR < 0.001, what are the common high level pathways?
+>Q17. Considering the pathways with and FDR < 0.001, what are the common high level pathways?
 
 
 <!--<details>
@@ -520,7 +520,7 @@ Metabolism                                -> Metabolism
 
 [DAVID](https://david-d.ncifcrf.gov/) is a Database for annotation, Visualization and Integrated Discovery. It provides a comprehensive set of functional annotation tools for any given gene list. You can identify enriched biological GO terms, visualize genes on BioCarta & KEGG pathway maps and convert gene identifiers from one type to another, among others.
 
-* Go the DAVID
+* Go to the DAVID webpage
 * Under **Shortcut to DAVID Tools** select ``Functional Annotation Clustering``
 * Under the **Upload** panel, paste the list of the significant proteins
 * Select ``UNIPROT_ACCESSION`` as **Identifier**
@@ -540,7 +540,7 @@ Metabolism                                -> Metabolism
 
 Click on ``Gene_Ontology`` within the **Annotation Summary Results**:
 
->Q20. Why are there some terms in ``red``?
+>Q18. Why are there some terms in ``red``?
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -572,7 +572,7 @@ The ``_1`` points to the highest level of the GO tree, thus it provides low spec
 
 Check the ``Chart`` for the **GOTERM_BP_3**:
 
->Q21. At which level do you find the terms you found at the Gene Ontology webpage? 
+>Q19. At which level do you find the terms you found at the Gene Ontology webpage? 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -592,7 +592,7 @@ All are at different levels, which one to choose, the more specific the more dat
 
 Let's investigate the Pathways, so look at the ``Chart`` from the **REACTOME_PATHWAY** and rerun with the options we used for the GOTERMS. 
 
->Q22. Do you find the top pathways you got at the REACTOME webpage? 
+>Q20. Do you find the top pathways you got at the REACTOME webpage? 
 
 <!--<details>
   <summary><font color="SteelBlue"><i>Click here for output</i></font></summary>
@@ -613,7 +613,7 @@ yes          Metabolism
 </details><br>-->
 
 
->Q23. Are there any relevant OMIM terms related to your dataset?
+>Q21. Are there any relevant OMIM terms related to your dataset?
 
 
 <!--<details>
@@ -638,7 +638,7 @@ As you may see, the data to analyse tends to be a lot! especially because there 
 * Make sure only ``Fold Enrichment`` and ``FDR`` are selected
 * Rerun
 
->Q24. How many clusters were found? Do you think they are correctly clustered?
+>Q22. How many clusters were found? Do you think they are correctly clustered?
 
 
 <!--<details>
@@ -661,7 +661,7 @@ As you may see, the data to analyse tends to be a lot! especially because there 
 Input the list of significant proteins, analyze and browse the results. Note that you need the ``ENTREZ gene symbols`` as input, you can use DAVID's ``Gene ID Conversion`` tool for this purpose.
 
 
->Q25. Are the results similar to what you have obtained so far?
+>Q23. Are the results similar to what you have obtained so far?
 
 
 <!--<details>
