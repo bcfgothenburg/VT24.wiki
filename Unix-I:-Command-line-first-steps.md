@@ -18,7 +18,7 @@ Now let's practice some commands.
 Change your password using ``passwd``. Follow the instructions on the screen.
 
 ## Manual pages
-Try the ``man`` command with the ``ls`` command as input. 
+Try the ``man`` command with the ``ls`` command as input:
 
     man ls
 
@@ -34,11 +34,11 @@ It is possible to run programs with graphical interfaces on the server, if you u
 
 Close the clock. At the prompt type ``Ctrl + C`` to terminate the ``clock`` program. 
 
-There is a wide range of text editors. Those with an graphical user interface and those with a command line interface. Here we will try ``gedit`` for it's simplicity, type:
+There is a wide range of text editors. Those with an graphical user interface and those with a command line interface. Here we will try ``nedit`` for it's simplicity, type:
 
-     gedit &
+     nedit &
 
-A window will open with the editor. Here you can type as with any text editor such as Notepad for instance. Save what you have typed and close the window. 
+A window will open with the editor. Here you can type as with any text editor such as Notepad for instance. Save what you have typed (``File``-> ``Save`` or ``Ctrl+S``) and close the window. 
 
 >**Q2. What does the ``&`` mean?**
 
@@ -69,7 +69,7 @@ Check the content of the directory, it should be empty. _Hint: use ``ls``_
 
 Now, create another directory within the ``unix`` directory called ``backups``. Check the content of the directory with ``ls -a``. You should see two special directories called the current directory (.) and the parent directory (..). 
 
-Typing
+Typing:
 
     cd .
 
@@ -87,25 +87,25 @@ Pathnames enable you to work out where you are in relation to the whole file-sys
 
     pwd 
 
-Now type
+Now type:
 
      ls backups
 
-You will get a message like this -
+You will get a message like this:
 
      ls: cannot access backups: No such file or directory
 
-The reason is, ``backups`` is not in your current working directory. To use a command on a file (or directory) not in the current working directory (the directory you are currently in), you must either ``cd`` to the correct directory, or specify its full pathname. To list the contents of your ``backups`` directory, you must type
+Why? ``backups`` is not in your current working directory. To use a command on a file (or directory) that is not in the current working directory (the directory you are currently in), you must either ``cd`` to the correct directory, or specify its full pathname. To list the contents of your ``backups`` directory, you must type:
 
      ls unix/backups 
 
-Home directories can also be referred to by the tilde ~ character. It can be used to specify paths starting at your home directory. So typing
+Home directories can also be referred to by the tilde ~ character. It can be used to specify paths starting at your home directory. So typing:
 
     ls ~/unix
 
 will list the contents of your ``unix`` directory, no matter where you currently are in the file system.
 
->**Q5. What do you think the following command will list?**
+>**Q5. What do you think the following commands will list?**
 
      ls ~
      ls ~/..
@@ -114,13 +114,13 @@ will list the contents of your ``unix`` directory, no matter where you currently
 
 ``cp file1 file2`` is the command which makes a copy of file1 in the current working directory and calls it file2
 
-Let's copy a file to your ``unix`` directory. First, ``cd`` to your ``unix`` directory.
+Let's copy a file to your ``unix`` directory. First, ``cd`` to your ``unix`` directory:
 
      cd ~/unix
 
 Then at the UNIX prompt, type:
 
-     cp /home/marcela/unix/files/science.txt .
+     cp /home/courses/Unix/intro/science.txt .
      ls
 
 Note: Don't forget the dot at the end. Remember, in UNIX, the dot means the current directory.
@@ -219,7 +219,7 @@ Let's check how the permissions are set in ``/etc/passwd``
 
 >**Q9. Who has access to read the file? Who can modify the file?**
 
-Check the permissions of ``/usr/bin/python``
+Check the permissions of ``/usr/bin/python3``
 
 >**Q10. Is everyone allowed to run the program?**
 
@@ -227,12 +227,12 @@ Using the command ``touch`` create an empty file called ``test.sh``. Then type t
 
      ./test.sh
 
-This command is calling our file to be executed. Note that using ``./`` we are pointing to the file in this directory. You should get a ``Permission denied`` error. If you check the permissions of ``test.sh`` you'll see that nobody can execute the file. Let's make it executable and run it:
+This command is calling our file to be executed. Note that using ``./`` lets us point to the file in this directory. You should get a ``Permission denied`` error. If you check the permissions of ``test.sh`` you'll see that nobody can execute the file. Let's make it executable and run it:
 
      chmod +x test.sh
      ./test.sh  
 
-Now you should not get any error!. Nothing is happening though, since our file is empty.
+Now you should not get any error!. However nothing is happening, since our file is empty.
 
 Open ``test.sh`` with a text editor. Remember to add ``&`` at the end of the command line, so we can use the server in parallel. Write the following text:
 
@@ -249,7 +249,8 @@ Now apply what you have learned in the following exercises
 
 
 1. Create a directory called ``Some_exercises``
-1. Create the following subdirectories within ``Some_exercises``: ``Raw`` and ``Results``1. Copy the ``VL_vs_Ctrl_DE.txt`` file from ``/home/marcela/unix/files`` in the newly created directory
+1. Create the following subdirectories within ``Some_exercises``: ``Raw`` and ``Results``
+1. Copy the ``VL_vs_Ctrl_DE.txt`` file from ``/home/courses/Unix/intro`` in the newly created directory
 1. Make a copy of the file under the ``Raw`` directory. Add ``original`` in the name file
 1. Inspect the file and describe the format of the file: number of columns and rows, type of data
 1. Extract the following genes: 
@@ -258,7 +259,7 @@ Now apply what you have learned in the following exercises
     ENSG00000206178, ENSG00000166450, ENSG00000124749, ENSG00000251095, ENSG00000084734, 
     ENSG00000268460, ENSG00000178752, ENSG00000204644, ENSG00000174358
     ```
-1. Save them in a file called ``highly_expressed.tsv``. _Hint: this can be done one by one or all at the same time, which is faster. Check the ``man`` page and give it a try_
+1. Save them in a file called ``highly_expressed.tsv``. _Hint: this can be done one by one or all at the same time, which is faster. Don't forget to check the ``man`` pages of grep and give it a try_
 1. Extract the following genes: 
     ```
     ENSG00000142408, ENSG00000105366, ENSG00000234449, ENSG00000237647, ENSG00000138395, 
@@ -272,13 +273,13 @@ Now apply what you have learned in the following exercises
 
 ## Selecting sequences from a FASTA file
 
-1. Copy the ``rt.fa`` file from ``/home/marcela/unix/files``
+1. Copy the ``rt.fa`` file from ``/home/courses/Unix/intro``
 1. Inspect the file and describe the format
 1. How many sequences are there in the file? _Hint: you can use grep, just find a suitable pattern_
 1. Retrieve the sequence description and the nucleotide sequence of the gene annotated as ``LA17.RT``. _Hint: check the ``man`` pages of ``grep``, there is a flag that can display X amount of lines after the matching lines_ 
 1. Save it in a file called ``LA17.RT.fasta`` under the ``Results`` directory.
 1. Save the ``fasta`` sequences from all ``V clones`` to a file called ``V_clones.fasta``, also under ``Results``.
-1. Copy ``split_fasta.awk `` from ``/home/marcela/unix/files``. This is a tiny script that will save each sequence, of a fasta formated file, into its own file.
+1. Copy ``split_fasta.awk `` from ``/home/courses/Unix/intro``. This is a tiny script that will save each sequence, of a fasta formated file, into its own file.
 1. Open the script in a text editor and replace ``*`` with ``rt.fa``, so we process only this file and not other ``.fa`` files we might have in this location.
 1. At the end of the script, add ``echo done!``, or some similar message so we know the program finished.
 1. Save the file and run it. _Note: Remember to check the permissions! it has to be executable_
