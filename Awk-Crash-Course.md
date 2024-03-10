@@ -34,12 +34,12 @@ chr2L   15727581        15729156        -       CycE    1090
 ```
 </details>
 
-Awk is a tool and a programming language within unix. Awk was deveoped by Alfred Aho, Peter Weinbergeer and Brian Kerninghan, thereby its name. It was developed to simplify data manipulation. 
+``awk`` is a tool and a programming language within unix. ``awk`` was deveoped by Alfred Aho, Peter Weinbergeer and Brian Kerninghan, thereby its name. It was developed to simplify data manipulation. 
 
 ## Basics
 
 Start by looking at the first column in the file Fly_B.counts. 
-Column number in awk is written as ``_$n_``, meaning first column is called using ``_$1_``.  
+Column number in awk is written as _``$n``_, meaning first column is called using _``$1``_.  
 As there are many rows in this table pipe it to head.  
 
 ```awk
@@ -64,7 +64,7 @@ chr2L
 </details>
 
 
-``_$0_`` in awk stands for the entire rows. Lets try it out. Keep the pipe to ``head`` for only displaying the first 10 rows. 
+_``$0``_ in awk stands for the entire rows. Lets try it out. Keep the pipe to ``head`` for only displaying the first 10 rows. 
 
 ```awk
 awk '{print $0}' Fly_B.counts | head
@@ -86,7 +86,7 @@ chr2L   15727581    15729156    -   CycE    1090
 ```
 </details>
 
-You define the field separator using ``_FS_``, by default AWK understands space and tab. You can also change the output field separator using ``_OFS_``. Let's print all 6 columns with the output separator "_"
+You define the field separator using _``FS``_, by default AWK understands space and tab. You can also change the output field separator using _``OFS``_. Let's print all 6 columns with the output separator "_"
 
 ```awk
 awk 'OFS = "_" {print $1,$2,$3,$4,$5,$6}' Fly_B.counts | head
@@ -160,7 +160,7 @@ awk '{print $3-$2"\t"$5}' Fly_B.counts | head
 </details>
 
 
-You can also calculate the sum of an entire column. The amount of reads mapped to the gene is displayed in column 6. We can use awk to calculate the total counts in these samples by summing up column 6. This is done by creating a variable, we name it ``_SUM_`` and then for each row we are adding the count from column 6 to the ``_SUM variable_``. 
+You can also calculate the sum of an entire column. The amount of reads mapped to the gene is displayed in column 6. We can use awk to calculate the total counts in these samples by summing up column 6. This is done by creating a variable, we name it _``SUM``_ and then for each row we are adding the count from column 6 to the _``SUM variable``_. 
 
 ```awk
 awk '{SUM+=$6; print SUM}' Fly_B.counts | head
@@ -185,7 +185,7 @@ awk '{SUM+=$6; print SUM}' Fly_B.counts | head
 </details>
 
 
-The issue with the code snippet above is that the sum is printed each time awk loops over a row. It is probably more handy to print the sum after the entire calculation is performed. You can use ``_END_`` for this. Also let's add a text string to add what we are printing to standard output. 
+The issue with the code snippet above is that the sum is printed each time awk loops over a row. It is probably more handy to print the sum after the entire calculation is performed. You can use _``END``_ for this. Also let's add a text string to add what we are printing to standard output. 
 
 ```awk
 awk '{SUM+=$6} END {print "Sum of counts:\t"SUM}' Fly_B.counts
@@ -198,11 +198,11 @@ Sum of counts:  21874597
 
 A way of normalizing data is to divide each gene count with the sum of gene counts for the same sample. With this we are taking care of differences in sequencing depth. This will result in a fraction of that gene being expressed compared to the rest of the genes. The sum of these genes will be 1. As these numbers generally are very low one way to handle them is to multiply fraction values with 1 000 000. Lets try this normalization method using awk. 
 
-First we need to explain ``_NR_`` and ``_FNR_``_
-* ``_NR_`` stands for number of records being processed or put it simple the line number. 
-* ``_FNR_`` is the number of records relative to the current input file. 
+First we need to explain _``NR``_ and _``FNR``_
+* _``NR``_ stands for number of records being processed or put it simple the line number. 
+* _``FNR``_ is the number of records relative to the current input file. 
 
-As in this case it is the same file we just say when the line number of the first input file is the same as the second sum up column 6. When awk is done looping the first file the ``_NR_`` will still increment but ``_FNR_`` will reset. The ``_next variable_`` means that when we are not reaching the rule for executing the record we are leaving the record. This means that we leave the first part summing up column 6 when we are done looping through file 6 and with the next file (the same file read a second time) we use the new ``_sum variable_`` of column 6 to divide each gene count in column 6 with this sum. Finally we also redirect the standard output to a file called Fly_B_Normalized.counts
+As in this case it is the same file we just say when the line number of the first input file is the same as the second sum up column 6. When awk is done looping the first file the _``NR``_ will still increment but _``FNR``_ will reset. The _``next variable``_ means that when we are not reaching the rule for executing the record we are leaving the record. This means that we leave the first part summing up column 6 when we are done looping through file 6 and with the next file (the same file read a second time) we use the new _``sum variable``_ of column 6 to divide each gene count in column 6 with this sum. Finally we also redirect the standard output to a file called Fly_B_Normalized.counts
 
 ```awk
 awk 'NR==FNR{SUM+=$6; next} {print $5"\t"$6/SUM*1000000}' Fly_B.counts Fly_B.counts > Fly_B_Normalized.counts
@@ -229,7 +229,7 @@ Sum of counts:  1e+06
 
 ## Conditional selection
 
-You can also perform pattern matching in awk. Say that we are only interested in chr2L we can specify only printing rows with the pattern chr2L in the first column. You use the character ``_~_`` for this. Lets pipe to ``uniq`` to make sure that we did not get any other chromosomes using this command. 
+You can also perform pattern matching in awk. Say that we are only interested in chr2L we can specify only printing rows with the pattern chr2L in the first column. You use the character :``~``_ for this. Lets pipe to ``uniq`` to make sure that we did not get any other chromosomes using this command. 
 
 
 ```awk
@@ -273,7 +273,7 @@ chr2L   2488197 2490678 -   Slh 30
 Total geneCount on chr2R is: n reads
 ```
 
-Hint, you can add multiple condition using the character ``&&``. If you find it easier you can also of course pipe the command. 
+Hint, you can add multiple condition using the character _``&&``_. If you find it easier you can also of course pipe the command. 
 
 ***
 ### Home: [Unix applied to genomic data](https://github.com/bcfgothenburg/VT24/wiki/Unix-applied-to-genomic-data) 
