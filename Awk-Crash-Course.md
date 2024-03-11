@@ -273,7 +273,7 @@ chr2L   2488197 2490678 -   Slh 30
 Total geneCount on chr2R is: n reads
 ```
 
-Hint, you can add multiple condition using the character _``&&``_. If you find it easier you can also of course pipe the command. 
+_Hint: you can add multiple condition using the character _``&&``_. If you find it easier you can also of course pipe the command._
 
 ***
 ### Home: [Unix applied to genomic data](https://github.com/bcfgothenburg/VT24/wiki/Unix-applied-to-genomic-data) 
