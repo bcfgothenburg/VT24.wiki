@@ -7,7 +7,7 @@
 ![Example of FastQC output](https://github.com/bcfgothenburg/HT17/blob/master/qc.PNG)
 ***
 
-Copy ``Fly_R1.fastq.gz`` and ``Fly_R2.fastq.gz`` from ``/home/marcela/unix/files``
+Copy ``Fly_R1.fastq.gz`` and ``Fly_R2.fastq.gz`` from ``/home/courses/Unix/files/``
 
 Have a look at the files.
 
@@ -22,7 +22,7 @@ As a quick reminder, fastq files look like this (a more thorough description [he
 
 Let's look at the quality. 
 
-Remember that the fourth row indicates the quality of the sequence read.
+Remember that the fourth row stores the quality of the sequence read.
 ``#`` indicates a low nucleotide quality (=2).
 
 >**Q2. How many sequences are there where all the nucleotides in a read are ``#``? In other words, how many sequences we will be discarding because we can not trust that sequence due to its really low quality?**
@@ -34,12 +34,28 @@ If we say that sequences with more than 20 consecutive ``#``'s are bad quality r
 To inspect the overall quality of the sequences,
 we will use [FastQC]( http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), a quality control application for high throughput sequence data. To install it:
 
-* Download the program from ``https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip`` using ``wget``
+* Go to the webpage
+* Click on **Download Now**
+* Download the Win/Linux zip file, using ``wget``
 * Uncompress it using ``unzip``
 * Go into the newly ``FastQC`` folder
-* Have a look at the ``INSTALLATION`` file. 
 
-To run the program just follow the instructions under ``Running FastQC Interactively`` under the ``Linux`` section. This will open the interactive version of the program. 
+<!--``https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip`` using -->
+
+
+To run the program we need to have java installed in the server, which is already! So load the module:
+
+```
+module load java/jdk17
+```
+
+Then follow the instructions in the ``INSTALL.txt`` file. Read under the ``Running FastQC Interactively`` section for ``Linux``. This will open the interactive version of the program (i.e. a window should pop with FastQC).
+
+<details>
+  <summary><i>Click to see window</i></summary>
+<img src="https://github.com/bcfgothenburg/Images/blob/master/fastqc_interactive_2024.png" width="40%">
+</details>
+
 
 Now that we know it runs, close the window. We will be using the non-interactive version. 
 
@@ -56,7 +72,7 @@ To know how to use the tool run:
 run_fastqc -h 
 ```
 
-For this exercise, run ``fastqc`` as indicated in the _SYNOPSIS_, with no extra flags, where the _seqfile1_ is the ``Fly_R1.fastq.gz`` and _seqfile2_ is ``Fly_R2.fastq.gz``
+For this exercise, run ``fastqc`` as indicated in the _SYNOPSIS_ part of the help you just displayed. _seqfile1_ is ``Fly_R1.fastq.gz`` and _seqfile2_ is ``Fly_R2.fastq.gz``.
 
 ```
 run_fastqc seqfile1 seqfile2 .. seqfileN
@@ -70,10 +86,22 @@ firefox name_of_the_file.html &
 
 There are different programs to filter our data based on quality. One of them is [``TrimGalore!``](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/). Let's install it:
 
-* Download ``https://github.com/FelixKrueger/TrimGalore/archive/refs/tags/0.6.6.tar.gz``
-* Untar it
-* Go into the uncompressed ``TrimGalore`` folder
-* Have a look at the ``README`` file. As you can see, this program needs [``cutadapt``](https://cutadapt.readthedocs.io/en/stable/), a program that removes adapter sequences and ``fastqc``, the program you just installed. Go ahead and check they are available by typing the code in the ``README`` file. Since the tool is already an executable program, we just need to add it to our ``.bashrc`` so we can access it from anywhere.
+* Go the webpage
+* Click on **Download Now** 
+* Click on **Trim_Galore (hoster at Github)**
+* Download the ``Source code (tar.gz)`` with ``wget``
+* Untar the tarball
+* Go into the uncompressed ``TrimGalore-X.X.X`` folder 
+* Display the content of the folder
+     * You will see that thre is an executable file names ``trim_galore``
+* Run the program using ``--help``
+     * This is also an easy program to install. However [``cutadapt``](https://cutadapt.readthedocs.io/en/stable/), a program that removes adapter sequences and ``fastqc``. If you try to run ``trim_galore``, you will get a warning. For our case ``cutadapt`` is already installed so we only need to load the module:
+
+```
+module load cutadapt/4.4
+```
+     
+Since the tool is already an executable program, we just need to add it to our ``.bashrc`` so we can access it from anywhere.
 
 * Open your ``~/.bashrc`` with a text editor and add the following line (don´t forget to add the correct path):
 
@@ -88,8 +116,7 @@ export PATH=/home/path_to_TrimGalore:$PATH
 source ~/.bash
 ```
 
-
-Typing ``trim_galore --help`` will give you information on how to run the tool. For this exercise we will run the tool in the background since it takes around 16 mins to complete, in the meantime you can either take a break or continue with the next tool. Run ``trim_galore`` using both ``fastq`` files with the following arguments (add the **``&``** sign at the end of your command to run it in the background):
+For this exercise we will run the tool in the background since it takes around 16 mins to complete, in the meantime you can either take a break or continue with the next tool. Run ``trim_galore`` using both ``fastq`` files with the following arguments (add the **``&``** sign at the end of your command to run it in the background):
 
 ```
   * quality 20 
@@ -101,7 +128,15 @@ Typing ``trim_galore --help`` will give you information on how to run the tool. 
 >**Q4. How many sequences were removed? _Hint: look at the ``fastq_trimming_report.txt files``_**
 
 As a comparison, let's filter the sequences with ``fastq_quality_filter``, a program from the
-[FASTX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/commandline.html), which is already installed in the server. Type ``fastq_quality_filter -h`` to known how to run the tool. Use the following settings:
+[FASTX-Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/commandline.html), which is already installed in the server. 
+
+* Load the module:
+
+```
+ module load fastx/
+```
+
+Type ``fastq_quality_filter -h`` to known how to run the tool. Use the following settings:
 
 ```
   * Minimum quality score to keep: 20
