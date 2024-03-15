@@ -10,7 +10,13 @@
 
 First, we need to map our reads (``Fly_R1.fastq.gz`` and ``Fly_R2.fastq.gz``) to the fly genome. **No need to copy them since we won't be actually running the following command line.**
 
-[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is one of many mappers that can be used to align sequencing reads to long reference sequences. If you type ``bowtie2`` you will get a pretty big list of different parameters!. 
+[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) is one of many mappers that can be used to align sequencing reads to long reference sequences. The tools is already in the cluster, so load the module to use it:
+
+```
+module load bowtie2/2.5.1
+```
+
+If you type ``bowtie2`` you will get a pretty big list of different parameters!. 
 
 >**Q1. What would be a minimum command line to run bowtie2 using ``Fly_R1.fastq.gz`` and ``Fly_R2.fastq.gz`` as input read files? You can use ``Bowtie2Index/genome`` as the Index filename prefix. Add the command line you used**
 
@@ -26,25 +32,45 @@ awk '$3 ~ /chr3R/ {print $0}' Fly.sam| wc -l
 3767531
 -->
 
-The next step is to compress this data type into a BAM file, the binary format of SAM. For that we will be using [samtools](http://www.htslib.org/doc/samtools.html), a set of tools to manipulate alignments:
+The next step is to compress this data type into a BAM file, the binary format of SAM. For that we will be using [samtools](http://www.htslib.org/doc/samtools.html), a set of tools to manipulate alignments. 
+
+* Load the tool module:
 
 ```
-samtools view -b --threads 8 Fly.sam.gz | samtools sort -o Fly.sort.bam - --threads 8
+module load samtools/1.17
+```
+
+* By typing ``samtools`` you will get a list of all the subcommands that can be used. For instance ``view`` will help us to convert files to different formats (SAM<->BAM<->CRAM).
+
+* Run the following command:
+
+```
+time samtools view -b --threads 8 Fly.sam | samtools sort -o Fly.sort.bam - --threads 8
 ```
 
 >**Q3. What does this cmd line mean?**
 
-To use other tools on our alignment file, we also need to index it, run the following:
+To use other tools on our alignment file, we need to index it. Run ``samtools index`` on the ``bam`` file.
+
+<details>
+<summary><i>Click for code</summary></i>
 
 ```
 samtools index Fly.sort.bam
 ``` 
+</details>
+
+
 
 Now let's calculate some statistics. Run ``idxstats``, a tool that reports alignment summary statistics:
+
+<details>
+<summary><i>Click for code</summary></i>
 
 ```
 samtools idxstats Fly.sort.bam
 ```
+</details>
 
 The column names are: ``reference sequence name``, ``sequence length``, ``# mapped read-segments`` and ``# unmapped read-segments``.
 
@@ -66,14 +92,17 @@ Now we need to count how many reads lie within each gene, so we can quantify the
 
 Let's install ``featureCounts`` that is part of the [Subread package](http://subread.sourceforge.net/), a high-performance read alignment, quantification and mutation discovery tool.
 
- * Download and untar the software from ``https://sourceforge.net/projects/subread/files/subread-2.0.2/subread-2.0.2-source.tar.gz``. _Hint_: use ``wget``.
+* Go to the webpage
+* Under ``Download and installation`` click ``Latest version``
+* Download ``subread-2.0.X-source.tar.gz`` using ``wget``
 
 <!--
  wget https://sourceforge.net/projects/subread/files/subread-2.0.2/subread-2.0.2-source.tar.gz
 tar xvzf subread-2.0.2-source.tar.gz
 -->
 
-* Go into the newly created ``subread`` directory and have a look at the README file, where the installation steps are listed. 
+* Go into the newly created ``subread`` directory
+ and have a look at the README file, where the installation steps are listed. 
 * Following the installation steps, go into the ``src`` directory
 * Run the following command to make the installation:
 
