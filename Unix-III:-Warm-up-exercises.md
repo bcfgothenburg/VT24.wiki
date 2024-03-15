@@ -9,7 +9,7 @@ we need to reformat our files.
 
 ## 1) Convert the file from *BED* to *CSV* format
 
-Copy `refGene.bed` from `/home/marcela/unix/files/`. 
+Copy `refGene.bed` from `/home/courses/Unix/files/`. 
 Reformat the file so that:
  * there are only genes located within canonical chromosomes 
  * genes are sorted by position and
@@ -41,7 +41,7 @@ and your output should look like:
 
 ## 2) Create a table from a *VCF* file
 
-Copy `ADK.snp.vcf` from from `/home/marcela/unix/files/`. 
+Copy `ADK.snp.vcf` from from `/home/courses/Unix/files/`. 
 This file format contains a list of SNPs and it is somehow difficult to
 read. 
 
@@ -61,7 +61,7 @@ So to make it easier, we will reformat the list so we have only the following co
 
 ## 3) Filter and reformat a *TSV* file
 
-Copy `occurrenceTable.txt` from from `/home/marcela/unix/files/`.
+Copy `occurrenceTable.txt` from `/home/courses/Unix/files/`.
 This table contains mutation counts for different samples.
 
 ***
@@ -92,7 +92,7 @@ so it looks like:
 
 ## 4) Summarize data
 
-Copy `targetRegions.txt` from `/home/marcela/unix/files/`. These are the positions that were targeted for sequencing in a research project. 
+Copy `targetRegions.txt` from `/home/courses/Unix/files/`. These are the positions that were targeted for sequencing in a research project. 
 How many regions per chromosome were targeted? Make sure to order the data showing the chromosome with more regions on the top, like:
 
 ```
@@ -107,7 +107,7 @@ How many regions per chromosome were targeted? Make sure to order the data showi
 
 ## 5) Generate a count matrix from a *VCF* file
 
-Copy `S1.vcf`, `S2.vcf` and `S3.vcf` from from `/home/marcela/unix/files/`. 
+Copy `S1.vcf`, `S2.vcf` and `S3.vcf` from from `/home/courses/Unix/files/`. 
 This files show mutations detected in three different patients, let's summarize them.
 
 * Generate a summary of the amount of *PASS* mutations per chromosome per sample (use ``for loop``)
