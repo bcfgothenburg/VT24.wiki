@@ -18,35 +18,44 @@ SARS-CoV carries the _S_ gene which encodes for the spike glycoprotein responsib
 
 To investigate if we can find homologous sequences in other organisms, we will be using [BLAST+ executables](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download), a suite of command-line tools to run BLAST in the command line. This allows users to perform BLAST searches on their own server without size, volume and database restrictions. And it can be integrated directly into workflows.
 
+Blast has already been installed in the cluster, thus we only need to ``load`` it so we can use the different tools:
 
+```
+module load blast+/2.14
+```
 
-The first step is to set up the database where we will be searching for our protein:
+To get a description of how to use the command, most programs can be run with the flag ``-h``, ``-help`` or ``--help``:
+
+```
+blastn -h
+```
+
+Let's set up the database where we will be searching for our protein:
 * Create a ``db`` directory
 * Go into the directory
-* Download the nucleotide virus database from the NCBI, use ``ftp://ftp.ncbi.nlm.nih.gov/genomes/Viruses/all.fna.tar.gz`` and ``wget``
+* Download the nucleotide virus database from the NCBI, use ``https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.1.1.genomic.fna.gz`` and ``wget``
 * Extract the data 
 
-Have a look at the data. As you see, each organism is downloaded separately (one directory per organism) 
+Have a look at the data. 
 
-* Concatenate all the ``*fna`` files into a file named ``ncbi_genome_viruses.fasta``
 <!--
 wget ftp://ftp.ncbi.nlm.nih.gov/genomes/Viruses/all.fna.tar.gz; tar -zxf all.fna.tar.gz -C db; find . -name '*.fna' -exec cat {} \; > ncbi_genome_viruses.fasta
 -->
 
 >**Q2. How many coronavirus genomes are in the database? How many come from Human?**
 <!--
-grep ">" ncbi_genome_viruses.fasta  | grep corona -i | grep genome -c
-41
+grep ">" ncbi_genome_viruses.fasta  | grep coronavirus -i | grep genome -c
+61
 grep ">" ncbi_genome_viruses.fasta  | grep corona -i | grep human -i | grep genome -c
-3
+4
 -->
 
 * Build the database using ``makeblastdb``, one of the tools from BLAST+ that produces BLAST databases from FASTA files. If you type ``makeblastdb -h`` you will get information on all the flags you can use. For this exercise, use the following flags with the correct parameters:
 
 ```
-  -in            input_file                         
-  -input_type    type
-  -dbtype        molecule_type
+  -in            [input_file]                         
+  -input_type    [type]
+  -dbtype        [molecule_type]
   -parse_seqids
   -out           ncbi_genome_viruses_db
 ```
@@ -55,13 +64,13 @@ grep ">" ncbi_genome_viruses.fasta  | grep corona -i | grep human -i | grep geno
 makeblastdb -in ncbi_genome_viruses.fasta -input_type fasta -dbtype nucl -out ncbi_genome_viruses_db -parse_seqids
 -->
 
-
+You will note that several files were created, these are needed to access the data with a unique identifier and allows you to associate every sequence with a taxonomic node.
 
 Now, let's check if there are homologous sequences of the ``human spike protein`` in our virus database. ``blast`` is a tool that finds regions of similarity between biological sequences and there are different flavors: blastn, blastx, blastp and tblastn (check the [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) webpage to read about the programs). We will be using ``tblastn``, run it using: 
 
 ```
-   -db       database_name
-   -query    input_file
+   -db       [database_name]
+   -query    [input_file]
    -out      P59594.blastout
 ```
 
@@ -98,22 +107,22 @@ Usually hits with E-values less than 0.001 show good degree of similarity while 
 
 <!--
  more P59594.tab.blastout | awk '$11<=0.001{print $0}' | wc -l
-57
+81
 more P59594.tab.blastout    | awk '$11>0.001 {print 100*$4/1255,$0}'| cut -f1| sort -n
-4.54183 to 8.5259 
+3.42629 to 15.5378
 -->
 
 Let´s extract the sequences. As an example, take the first identifier of your blast table and run ``blastdbcmd``, a tool to extract sequences from a BLAST database. Use:
 
 ```
-  -db       dbname
-  -dbtype   molecule_type
-  -entry    sequence_identifier
-  -range    numbers
+  -db       [dbname]
+  -dbtype   [molecule_type]
+  -entry    [sequence_identifier]
+  -range    [x-x]
 ```
  
 <!--
-blastdbcmd -db ncbi_genome_viruses_db -dbtype nucl -entry NC_007803.1 -range 21492-25256
+blastdbcmd -db ncbi_genome_viruses_db -dbtype nucl -entry  NC_004718.3 -range 21492-25256
 -->
 
 Now, automate the process to extract all the sequences of your results and save them in a file named ``P59594_hits.fasta``. Remember to check ``blastdbcmd -help`` for more options.
@@ -126,31 +135,35 @@ more P59594.tab.blastout    | awk '{print $2,$9"-"$10}'  > hits.range
 -->
 
 
-Now, let´s find some motifs. First we need to install [MEME](https://meme-suite.org/meme/index.html), a software tool for finding patterns in sequences.
+Now, let´s find some motifs. First we need to install [MEME](https://meme-suite.org/meme/index.html), a software tool for finding patterns in sequences. This is only done once! after this installation you can use ``meme`` directly.
 
-* Download and untar the software from ``https://meme-suite.org/meme/meme-software/5.3.3/meme-5.3.3.tar.gz``
+* Follow Steps 1 and 2 from the "Quick Install from Source (for macOS, Linux and WSL)" [website](https://meme-suite.org/meme/doc/install.html?man_type=web)
+     * Download the software from https://meme-suite.org/doc/download.html [SELECT the most recent ``meme`` tarball]
+     * Untar the file
+     * Go into the ``meme`` directory
+     * Run the following command to configure the file to do the installation
+       ```
+       ./configure --prefix=$HOME/meme --enable-build-libxml2 --enable-build-libxslt
+       ```
+     * Run the actual installation process:
+       ```
+       make
+       make test
+       make install
+       ```
+
+<u>**NOTE: There will be some Errors, don't worry it will still be "installed", although not in the correct location.**</u>
+
 <!--
 wget https://meme-suite.org/meme/meme-software/5.3.3/meme-5.3.3.tar.gz
 tar zxf meme-5.3.3.tar.gz
 -->
-* Following the installation steps given at the [website](https://meme-suite.org/meme/doc/install.html?man_type=web), go into the newly created ``meme`` directory
-* Run the following command to configure the file to do the installation, make sure to replace the installation path with wherever you downloaded the software: 
-```
-./configure --prefix=/home/path_to_my/meme_download --enable-build-libxml2 --enable-build-libxslt
-```
-
-* Run the actual installation process:
-```
-make
-make test
-make install
-```
-Have a look under the ``bin`` directory, you should see ``meme`` as an executable program along with other programs.
+Have a look under the ``src`` directory, you should see ``meme`` as an executable program along with other programs.
 
 * To run ``meme`` via the command line without having to type the absolute path, open your ``~/.bashrc`` with a text editor and add the following line (don´t forget to add the correct path):
 
 ```
-export PATH=/home/path_to/meme_installation/bin:/home/path_to/meme_installation/libexec/meme-5.3.3:$PATH
+export PATH=/home/path_to_meme_installation/src/:$PATH
 ```
 * Save the document and close it
 * Run this command to excute the ``export`` command you just added:
