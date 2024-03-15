@@ -171,7 +171,8 @@ export PATH=/home/path_to_meme_installation/src/:$PATH
 source ~/.bashrc
 ```
 
-Now you can run ``meme`` with default parameters to identify possible motifs in ``P59594_hits.fasta``.
+Now you can run ``meme`` with default parameters to identify possible motifs in ``P59594_hits.fasta``. 
+
 
 <!--
 meme P59594_hits.fasta 
@@ -179,8 +180,10 @@ meme P59594_hits.fasta
 
 Have a look at the ``html`` report. Remember you can use ``firefox`` to open it.
 
->**Q5. Was the motif found in all the samples? Where in the sequences was the motif found? How can you detect more motifs?**
+>**Q5. Was the motif found in all the samples? Where in the sequences was the motif found? What would be the command line to look for 5 motifs with an e-value threshold of 0.001?**
 
+<!--
+ time meme -evt 0.001 -nmotifs 5 -o two  P59594_hits.fasta -->
 
 
 ***
