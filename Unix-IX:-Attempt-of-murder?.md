@@ -91,7 +91,7 @@ to:
  more rt.fa | sed 's/>.*clone />/' | sed 's/ .*//' > rt.ren.fa
 -->
 
-Save the modified sequences into a file and run again ``clustalwo``. Open the corresponding dendogram in ``njplot``.
+Save the modified sequences into a file and run again ``clustalo``. Open the corresponding dendogram in ``njplot``.
 
 >**Q4. Is there any evidence that the defendant was guilty?**
 
