@@ -9,7 +9,7 @@
 
 ***
 
-Copy ``Samples.vcf.tar.gz`` from ``/home/marcela/unix/files`` and *untar* it. You will get five VCF files. [Here](https://en.wikipedia.org/wiki/Variant_Call_Format) is a quick reference to the VCF format.
+Copy ``Samples.vcf.tar.gz`` from ``/home/courses/Unix/files`` and *untar* it. You will get five VCF files. [Here](https://en.wikipedia.org/wiki/Variant_Call_Format) is a quick reference to the VCF format.
 
 Inspect the ``S1.vcf`` file and answer: 
 
@@ -62,8 +62,13 @@ Keep working with ``S1.vcf``. A common next step is to annotate our candidate SN
 SNPs in coding regions, especially those which nucleotide changes make an  impact the aminoacid
 composition of the protein. We will use the [ANNOVAR](http://annovar.openbioinformatics.org/en/latest/) package to annotate the SNPs, which runs as a standalone application where standard Perl modules are installed.
 
-* Download and untar the software from ``http://www.openbioinformatics.org/annovar/download/0wgxR2rIVP/annovar.latest.tar.gz``. _Hint: use wget_.
-* Go into the newly created ``annovar`` directory. You will see different executable perl scripts and the ``humandb`` directory that has several databases. 
+* Go to the webpage
+* Click on ``User Guide`` and then ``Download ANNOVAR``
+* As you can see, you need to register to get the stand alone application. If you want go for it, otherwise this is the link you would get:  ``http://www.openbioinformatics.org/annovar/download/0wgxR2rIVP/annovar.latest.tar.gz``. 
+* Copy the application using ``wget``
+* Untar the file
+* Go into the newly created ``annovar`` directory. 
+      * You will see different executable perl scripts and the ``humandb`` directory that has several databases. 
 * To run ``annovar`` via the command line without having to type the absolute path, open your ``~/.bashrc`` with a text editor and add the following line (don´t forget to add the correct path):
 
 ```
@@ -104,13 +109,15 @@ Several files will be created. For this exercise, focus on the one with
 extension ``annovar.hg19_multianno.txt``. Have a look at the file, if you need more
 info to understand it, go to the ANNOVAR [webpage](http://annovar.openbioinformatics.org/en/latest/user-guide/startup/).
 
->**Q5. What are the top most mutated genes in ``S1`` that harbor aminoacid changes?**
+>**Q5. What are the top 10 genes in ``S1`` that have the highest number of aminoacid changes?**
 
 Repeat the same annotation for the other ``vcf`` files. Try to use a ``for loop``.
 
->**Q6. Where do you find the largest amount of mutations with respect to their genomic location? How many non-synonymous mutations are shared across all samples?**
+>**Q6. Where do you find the largest number of mutations with respect to their genomic location? How many non-synonymous mutations are shared across all samples?**
 
 ***
 ### Home: [Unix applied to genomic data](https://github.com/bcfgothenburg/VT24/wiki/Unix-applied-to-genomic-data) 
 ***
-_Developed by Marcela Davila, 2018. Modified by Marcela Dávila, 2021._
+_Developed by Marcela Davila, 2018._
+_Modified by Marcela Dávila, 2021._
+_Updated by Marcela Dávila, 2024._
