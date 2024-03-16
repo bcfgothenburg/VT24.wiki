@@ -95,20 +95,19 @@ Let's install ``featureCounts`` that is part of the [Subread package](http://sub
 * Go to the webpage
 * Under ``Download and installation`` click ``Latest version``
 * Download ``subread-2.0.X-source.tar.gz`` using ``wget``
+* Untar the file
+* Go into the newly created ``subread`` directory
+* Follow the installation steps for ``Linux OS``
+  * Read the first 2 paragraphs
 
 <!--
  wget https://sourceforge.net/projects/subread/files/subread-2.0.2/subread-2.0.2-source.tar.gz
 tar xvzf subread-2.0.2-source.tar.gz
--->
-
-* Go into the newly created ``subread`` directory
- and have a look at the README file, where the installation steps are listed. 
-* Following the installation steps, go into the ``src`` directory
-* Run the following command to make the installation:
-
 ```
+cd src
 make -f Makefile.Linux
 ```
+-->
 
 Have a look under the ``bin`` directory, you should see ``featureCounts`` as an executable program along with other programs.
 
@@ -124,24 +123,24 @@ export PATH=/home/path_to_featureCounts_installation/bin:$PATH
 source ~/.bashrc
 ```
 
-Typing ``featureCounts`` will give you information on how to run the tool. For this exercise copy the ``genes.gtf`` file from ``/home/marcela/unix/files/``, this file contains the list of genes in ``gtf`` format. Then use the ``Fly.sort.bam`` alignment file as input together with the following arguments:
+Typing ``featureCounts`` will give you information on how to run the tool. For this exercise copy the ``genes.gtf`` file from ``/home/courses/Unix/files/``, this file contains the list of genes in ``gtf`` format. Then use the ``Fly.sort.bam`` alignment file as input together with the following arguments:
 
 ```
 -a                  Name of an annotation file: genes.gtf 
--o                  Name of output file, use Fly.featureCounts
+-o                  Name of output file, use Fly.fc
 -p                  Specifying the alignment file contains paired-end reads
 --countReadPairs    To count fragments, instead of reads
 ```
 
-<!--subread-2.0.2-source/bin/featureCounts -a genes.gtf -o fly_fc -p  Fly.sort.bam-->
+<!--subread-2.0.2-source/bin/featureCounts -a genes.gtf -o Fly_fc -p  Fly.sort.bam-->
 
-Have a look at the output file.
+Have a look at the output files. Visit the ``subread`` webpage to understand the ouput.
 
-The quantification with ``htseq`` takes some time!, so we calculate it for you. Copy the ``Fly.htseq`` file and explore it.
+The quantification with ``htseq`` takes some time!, so we calculated it for you. Copy the ``Fly.htseq`` file and explore it.
 
 Would the different algorithms give similar results? One way to answer this is by comparing the top 50 most expressed genes. To do this we need to have them in the same format. 
 
-Reformat ``Fly.featureCounts`` so you have it in the same format as ``Fly.htseq`` and select the top 50 most expressed genes for each approach.
+Reformat ``Fly.fc`` so you have it in the same format as ``Fly.htseq`` and select the top 50 most expressed genes for each approach.
 
 >**Q5. How many highly covered genes are shared by the two methods? Hint: use ``comm``**
 
@@ -155,3 +154,4 @@ Reformat ``Fly.featureCounts`` so you have it in the same format as ``Fly.htseq`
 
 _Developed by Marcela Dávila, 2018._
 _Modified by Marcela Dávila, 2021._
+_Updated by Marcela Dávila, 2024._
