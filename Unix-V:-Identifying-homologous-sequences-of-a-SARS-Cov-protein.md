@@ -193,3 +193,4 @@ Have a look at the ``html`` report. Remember you can use ``firefox`` to open it.
 
 
 _Developed by Alina Orozco and Marcela Dávila, 2021._
+_Updated by Marcela Dávila, 2024_
