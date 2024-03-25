@@ -225,7 +225,7 @@ Filename:  Fly_short.fastq
 Number of sequences:  25
 ```
 
->**Q11. Submit your script to the queuing system to process all fastq files at ``/home/courses/NGS/fastq``.
+>**Q11. Submit your script to the queuing system to process all fastq files at ``/home/courses/NGS/fastq``**
 
 ***
 ### Home: [Unix applied to genomic data](https://github.com/bcfgothenburg/VT24/wiki/Unix-applied-to-genomic-data) 
