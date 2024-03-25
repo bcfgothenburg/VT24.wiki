@@ -6,7 +6,7 @@ You will be creating the following scripts:
 * _fasta_info.sh_ (containing question 9)
 * _fastq_info.sh_ (containing question 10)
 
-Throughout this exercise we highly encourage you to practice your coding by adding comments to your commands. 
+Throughout this exercise we highly encourage you to practice your coding by adding comments to your commands. You will also practice queueing jobs to the cluster.
 
 _NOTE: The first script will contain many short commands. If you don't want to run through all of them every time you run the script - comment them out (using ``#`` at the beginning of the line) and focus on one task at a time._
 
@@ -225,7 +225,7 @@ Filename:  Fly_short.fastq
 Number of sequences:  25
 ```
 
-You are more then welcome to add more info to your file if you want. 
+>**Q11. Submit your script to the queuing system to process all fastq files at ``/home/courses/NGS/fastq``.
 
 ***
 ### Home: [Unix applied to genomic data](https://github.com/bcfgothenburg/VT24/wiki/Unix-applied-to-genomic-data) 
