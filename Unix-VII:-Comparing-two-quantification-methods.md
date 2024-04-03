@@ -22,7 +22,7 @@ If you type ``bowtie2`` you will get a pretty big list of different parameters!.
 
 ### Please don't run! Since it can take a long time! 
 
-Instead, copy the alignment file ``Fly.sam.gz`` from ``/home/marcela/unix/files/``. If you don't have it already.
+Instead, copy the alignment file ``Fly.sam.gz`` from ``/home/courses/Unix/files/``. If you don't have it already.
 
 The ``SAM`` format harbors information on where and how each read is mapped in relation to the genome. [Here](https://genome.sph.umich.edu/wiki/SAM) is more complete explanation of the SAM format. Have look at it!
 
