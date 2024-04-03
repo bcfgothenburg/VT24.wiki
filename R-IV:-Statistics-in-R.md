@@ -15,10 +15,30 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC)._
 1. Start by assigning the object `ToothGrowth` to a new variable called
 `my_data`
 
+<details>
+  <summary>Solution E1</summary>
+  
+  
+  ```R
+  my_data <- ToothGrowth
+  ```
+</details>
+
 ## Examine the data
 
 2. Create a histogram of the length variable `len` in the data frame `my_data` to
 see how the data is distributed. Also create a qqplot comparing `len` with a normal distribution. 
+
+<details>
+  <summary>Solution E2</summary>
+  
+  
+  ```R
+  hist(my_data$len)
+  qqplot(my_data$len)
+  qqline(my_data$len)
+  ```
+</details>
 
 ## Check normality
 
