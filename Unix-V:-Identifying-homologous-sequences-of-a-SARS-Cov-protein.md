@@ -103,7 +103,7 @@ This is a difficult format if you would like to automate a process. Rerun your c
 
 Usually hits with E-values less than 0.001 show good degree of similarity while hits with greater E-values show a distant phylogenetic relationship.
 
->**Q4. How many sequences have E-value equal or less than 0.001?. What is the coverage percentage of the hits with E-value greater than 0.001 with respect to our protein length (bp=125)?**
+>**Q4. How many sequences have E-value equal or less than 0.001?. What is the coverage percentage of the hits with E-value greater than 0.001 with respect to our protein length (bp=1255)?**
 
 <!--
  more P59594.tab.blastout | awk '$11<=0.001{print $0}' | wc -l
