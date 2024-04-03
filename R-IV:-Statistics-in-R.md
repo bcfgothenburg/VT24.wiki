@@ -109,11 +109,38 @@ Here we continue with the same dataset as in the previous part. Above we compare
 
     Use the `aov()` function to do the ANOVA and assign the results into a variable. Use the `summary()` function to look at the results. **_Is there a significant difference between on tooth length based on the dose?_**
 
+<details>
+  <summary>Solution E2</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 ## Two-way ANOVA
 
 3. Now add the `supp` variable to the model in the ANOVA to make it a 2-way ANOVA. **_What do you observe now?_**
 
+<details>
+  <summary>Solution E3</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 4. Add an interaction term between supplement type and dose in the ANOVA. **_Is there a significant interaction between the dose and the supplement type?_**
+
+<details>
+  <summary>Solution E4</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
 
 ## Post ANOVA
 
@@ -129,8 +156,25 @@ in the beginning, but a significance of supp in the 2-way anova**
    t.test(....., data = my_data %>% filter(dose==...))
    ```
 
+<details>
+  <summary>Solution E5</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
 
 6. Make a boxplot visualizing the variable `len` on the y axis, and both the variables `supp` and `dose` on the x-axis. To do this you need to write an interaction formula in the `boxplot` function similar to the one used when you did the two-way anova. Note that it makes a difference which variable you start with i.e. `dose*supp` does not give the same plot as `supp*dose`. 
+
+<details>
+  <summary>Solution E6</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
 
 # Contingency tables
 
@@ -142,6 +186,15 @@ exercise (the column `Exer`) and gender (the column `Sex`).
 
 1. Load the package `MASS`.
 
+<details>
+  <summary>Solution E1</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 2. To get an overview of the data, create a cross table with the two variables using `table()` function. You should get a table similar to the one below (but of course with the number of observations filled in):
 
 |   |Female|Male|
@@ -150,10 +203,37 @@ exercise (the column `Exer`) and gender (the column `Sex`).
 |None| | |
 |Some| | |
 
+
+<details>
+  <summary>Solution E2</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
  
 3. Test if there is an association between exercise and gender using a Chi-square test (`chisq.test`). **_The null hypothesis is that the two variables are independent, can you reject that?_**
 
+<details>
+  <summary>Solution E3</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 4. Make a Fisher Exact test with the same variables. Compare the p-value with the result from the Chi-square test.
+
+<details>
+  <summary>Solution E4</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
 
 # Linear regression
 
@@ -170,6 +250,15 @@ package
 
 5. Now make a linear regression using the function `lm()` with pressure as response and glucose as predictor. Use the function `summary` to get coefficient estimates and p-values. **_Is there a significant of glucose on blood pressure?_**
 
+<details>
+  <summary>Solution E6</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 # Logistic Regression
 
 In the previous part we had a continuous response variable. Here we will instead consider the binary outcome variable `diabetes`.
@@ -179,9 +268,36 @@ For binary outcome we can use logistic regression which can be performed using t
  
 1. Perform a Logistic regression with diabetes as dependent variable and glucose as independent variable. Store your `glm` object in a variable named `mod.g1`.
 
+<details>
+  <summary>Solution E1</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 2. **_Does glucose have a significant association to diabetes status?_** Use the function `summary` to check this.
 
+<details>
+  <summary>Solution E2</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 3. Now make a new logistic regression where you also add `mass` and `age` to the previous model. Store your new model in an object named `mod.g2` like this `mod.g2<-glm(...)`. 
+
+<details>
+  <summary>Solution E3</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
 
 You can use a likelihood ratio test to test if the updated model is significantly better than the previous one. This is done by giving the two fitted models as argument to the `anova()` function, i.e. `anova(m1, m2, test="LRT")`.
 
@@ -189,11 +305,38 @@ You can use a likelihood ratio test to test if the updated model is significantl
 
 The output from the `glm()` function gives effect estimates of log odds. Often we prefer to talk about odds ratio. Log odds can be translated to odds ratios as the exponent of log odds. To tranlate the output from the `glm()` function into odds ratios and confidence intervals we can use a function called `tidy()` in the `broom` package. 
 
+<details>
+  <summary>Solution E4</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 5. Install and load the `broom` package.
 
 6. Open the help file for `tidy()`. You probably need to search for `tidy.glm` as the `tidy()` functions can be applied to outputs from many other statistical functions. You will see that the first argument is a `glm` object. That is the results from the `glm()` function i.e. one of your `mod.g1` or `mod.g2`. To get odds ratios you need to set the `exponentiate` argument to `TRUE`. If you want to calculate the confidence intervals, you need to set the `conf.int` argument to `TRUE` as well.
 
+<details>
+  <summary>Solution E6</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
+
 7. Calculate odds ratios and confidence intervals for your `mod.g2` using the `tidy()` function.
+
+<details>
+  <summary>Solution E7</summary>
+  
+  
+  ```R
+  #
+  ```
+</details>
 
 # If you have time: Survival Analysis
 
