@@ -114,7 +114,8 @@ Here we continue with the same dataset as in the previous part. Above we compare
   
   
   ```R
-  #
+  test1 <- aov(len ~ factor(dose), data = my_data)
+  summary(test1)
   ```
 </details>
 
@@ -127,7 +128,8 @@ Here we continue with the same dataset as in the previous part. Above we compare
   
   
   ```R
-  #
+  test2 <- aov(len ~ factor(dose) + supp, data = my_data)
+  summary(test2)
   ```
 </details>
 
@@ -138,7 +140,8 @@ Here we continue with the same dataset as in the previous part. Above we compare
   
   
   ```R
-  #
+  test3 <- aov(len ~ factor(dose) * supp, data = my_data)
+  summary(test3)
   ```
 </details>
 
@@ -161,7 +164,9 @@ in the beginning, but a significance of supp in the 2-way anova**
   
   
   ```R
-  #
+  t.test(len ~ supp, data = my_data %>% filter(dose == 0.5))
+  t.test(len ~ supp, data = my_data %>% filter(dose == 1))
+  t.test(len ~ supp, data = my_data %>% filter(dose == 2))
   ```
 </details>
 
@@ -172,7 +177,7 @@ in the beginning, but a significance of supp in the 2-way anova**
   
   
   ```R
-  #
+  boxplot(len ~ supp * dose, data = my_data)
   ```
 </details>
 
@@ -209,7 +214,7 @@ exercise (the column `Exer`) and gender (the column `Sex`).
   
   
   ```R
-  #
+  table(survey$Exer, survey$Sex)
   ```
 </details>
  
@@ -220,7 +225,7 @@ exercise (the column `Exer`) and gender (the column `Sex`).
   
   
   ```R
-  #
+  chisq.test(survey$Exer, survey$Sex)
   ```
 </details>
 
@@ -231,7 +236,7 @@ exercise (the column `Exer`) and gender (the column `Sex`).
   
   
   ```R
-  #
+  fisher.test(survey$Exer, survey$Sex)
   ```
 </details>
 
@@ -248,14 +253,24 @@ package
 
 4. Make a scatterplot of the columns `pressure` and `glucose`
 
-5. Now make a linear regression using the function `lm()` with pressure as response and glucose as predictor. Use the function `summary` to get coefficient estimates and p-values. **_Is there a significant of glucose on blood pressure?_**
-
 <details>
-  <summary>Solution E6</summary>
+  <summary>Solution E4</summary>
   
   
   ```R
-  #
+  plot(PimaIndiansDiabetes$glucose, PimaIndiansDiabetes$pressure)
+  ```
+</details>
+
+5. Now make a linear regression using the function `lm()` with pressure as response and glucose as predictor. Use the function `summary` to get coefficient estimates and p-values. **_Is there a significant of glucose on blood pressure?_**
+
+<details>
+  <summary>Solution E5</summary>
+  
+  
+  ```R
+  test4 <- lm(pressure~glucose, data=PimaIndiansDiabetes)
+  summary(test4)
   ```
 </details>
 
@@ -273,7 +288,7 @@ For binary outcome we can use logistic regression which can be performed using t
   
   
   ```R
-  #
+  mod.g1 <- glm(diabetes ~ glucose, data = PimaIndiansDiabetes, family = "binomial")
   ```
 </details>
 
@@ -284,7 +299,7 @@ For binary outcome we can use logistic regression which can be performed using t
   
   
   ```R
-  #
+  summary(mod.g1)
   ```
 </details>
 
@@ -295,7 +310,8 @@ For binary outcome we can use logistic regression which can be performed using t
   
   
   ```R
-  #
+   mod.g2 <- glm(diabetes ~ glucose + mass + age, data = PimaIndiansDiabetes, family = "binomial")
+   summary(mod.g2)
   ```
 </details>
 
@@ -310,7 +326,7 @@ The output from the `glm()` function gives effect estimates of log odds. Often w
   
   
   ```R
-  #
+  anova(mod.g1, mod.g2, test = "LRT")
   ```
 </details>
 
@@ -323,7 +339,9 @@ The output from the `glm()` function gives effect estimates of log odds. Often w
   
   
   ```R
-  #
+  ??broom::tidy.glm
+  # or
+  help(tidy.glm)
   ```
 </details>
 
@@ -334,7 +352,7 @@ The output from the `glm()` function gives effect estimates of log odds. Often w
   
   
   ```R
-  #
+  tidy(mod.g2, exponentiate = TRUE, conf.int = TRUE)
   ```
 </details>
 
