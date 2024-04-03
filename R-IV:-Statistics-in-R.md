@@ -26,8 +26,7 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC)._
 
 ## Examine the data
 
-2. Create a histogram of the length variable `len` in the data frame `my_data` to
-see how the data is distributed. Also create a qqplot comparing `len` with a normal distribution. 
+2. Some statistical tests assumes that the data is normally distributed i.e. t-test and the ANOVA test. To check this visually you can create a histogram and/or a qqplot. First, create a histogram of the length variable `len` in the data frame `my_data` to check if the data follows the [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution) or not. Another way to check if the data is normally distributed is to use the `qqnorm` function by comparing the variable `len` with a normal distribution. HINT: Use the functions `qqnorm` followed by `qqline` on the variable `my_data$len`
 
 <details>
   <summary>Solution E2</summary>
@@ -35,7 +34,7 @@ see how the data is distributed. Also create a qqplot comparing `len` with a nor
   
   ```R
   hist(my_data$len)
-  qqplot(my_data$len)
+  qqnorm(my_data$len)
   qqline(my_data$len)
   ```
 </details>
