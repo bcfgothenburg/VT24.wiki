@@ -6,7 +6,7 @@ _Course: VT24 R programming (SC00035)_
 
 ## Dataset
 
-Here, we will use the built-in R data set named `ToothGrowth`. _The
+Here, we will use the built-in R data set named `ToothGrowth` that contains data from an experiment which was used to investigate if vitamin C delivery method has an effect on tooth growth. _The
 response is the length of odontoblasts (cells responsible for tooth
 growth) in 60 guinea pigs. Each animal received one of three dose levels
 of vitamin C (0.5, 1, and 2 mg/day) by one of two delivery methods,
@@ -41,30 +41,67 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC)._
 
 ## Check normality
 
-3. Use the `shapiro.test()` function to test if the variable `len` is normal distributed. The null hypothesis in this test is that data is normally distributed. If you can't reject the hypothesis you can assume it's normally distributed for further tests. **_Is it suitable to assume normal distribution when you analyze this
-dataset?_**
+3. We can test the normality assumption using a statistical test. Now use the `shapiro.test()` function to test if the variable `my_data$len` is normally distributed. The test rejects the null hypothesis of normality when the p-value is less than or equal to the significance level of 0.05. **_Is it suitable to assume normal distribution when you analyze this dataset?_**
+
+<details>
+  <summary>Solution E3</summary>
+  
+  
+  ```R
+  shapiro.test(my_data$len)
+
+  # p-value = 0.1091 which is above the significance level of 0.05 and therefore one can assume that the data follows a normal distribution.
+  ```
+</details>
 
 ## Visualize Data
 
-We are going to compare the length of odontoblasts in guinea pigs which had their vitamin C delivered by orange juice (OJ) to those which had their vitamin C from ascorbic acid (VC). That is, we want to see if the variable `len` depends on the variable `supp`. We can write the relation as an R formula: `my_data$len ~ my_data$supp`.
+We are going to compare the length of odontoblasts in guinea pigs which had their vitamin C delivered by orange juice (OJ) to those which had their vitamin C from ascorbic acid (VC). That is, we want to see if the variable `my_data$len` depends on the variable `my_data$supp`. We can write the relation as an R formula: `my_data$len ~ my_data$supp`.
 
-4. Using the formula above and the `boxplot()` function, create a boxplot of the length variable `len` split into groups according to the supplement type `supp`
+4. Using the formula above and the `boxplot()` function, create a boxplot of the length variable `my_data$len` split into groups according to the supplement type `my_data$supp`
+
+<details>
+  <summary>Solution E4</summary>
+  
+  
+  ```R
+  boxplot(my_data$len ~ my_data$supp)
+  ```
+</details>
 
 ## Two sample test
 
-5. Based on the result of your previous check of normality choose to make
-either a t-test or a wilcoxon test. Test if the length of odotoblasts are equal for both supplements OJ and VC. If you select a t-test, first check if you can assume equal variances using the `var.test()` function before you perform your test.
+5. Based on the result of your previous check of normality choose to make either a t-test or a wilcoxon test. Test if the mean length of odontoblasts are equal for both supplements OJ and VC.
 
    Hint: You can use the formula `my_data$len ~ my_data$supp` within the test function.
 
+<details>
+  <summary>Solution E5</summary>
+  
+  
+  ```R
+  t.test(my_data$len ~ my_data$supp)
+  # p-value = 0.06063, hence the difference in means is not statistically significant (at the significance level 0.05)
+  ```
+</details>
+
 # ANOVA
 
-Here we continue with the same dataset as in the previous part. Above we
-compared the two types of supplements. Here we will instead compare the
-different doses.
+Here we continue with the same dataset as in the previous part. Above we compared the two types of supplements. Here we will instead compare the length of odontoblasts between the three different doses (0.5, 1.0 and 2.0 mg/d). Which dose has the highest effect on the growth of odontoblasts?
 
 1. Make a boxplot of the variable `len` in the dataframe `my_data`, use the variable `dose` as grouping variable.
 
+<details>
+  <summary>Solution E1</summary>
+  
+  
+  ```R
+  boxplot(my_data$len ~ my_data$dose)
+
+  # there seems to be a dose response as the median increases with the dose.
+  # 2.0 mg/d has the highest effect on the growth
+  ```
+</details>
 
 ## One-way ANOVA
 
