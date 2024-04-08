@@ -107,15 +107,15 @@ Here we continue with the same dataset as in the previous part. Above we compare
 
 2.  We are going to make a one-way anova with `dose` as independent variable. Since `dose` is a numerical variable we need to specify to the ANOVA function that it should be a factor variable. This can be done within the formula: `len ~ factor(dose)`.
 
-    Use the `aov()` function to do the ANOVA and assign the results into a variable. Use the `summary()` function to look at the results. **_Is there a significant difference between on tooth length based on the dose?_**
+    Use the `aov()` function to do the ANOVA and pipe it to the `summary()` function to look at the results. **_Is there a significant difference between the tooth lengths based on the dose?_**
 
 <details>
   <summary>Solution E2</summary>
   
   
   ```R
-  test1 <- aov(len ~ factor(dose), data = my_data)
-  summary(test1)
+  aov(len ~ factor(dose), data = my_data) %>%
+  summary
   ```
 </details>
 
@@ -128,79 +128,42 @@ Here we continue with the same dataset as in the previous part. Above we compare
   
   
   ```R
-  test2 <- aov(len ~ factor(dose) + supp, data = my_data)
-  summary(test2)
+  aov(len ~ factor(dose) + supp, data = my_data) %>%
+  summary
   ```
 </details>
 
-4. Add an interaction term between supplement type and dose in the ANOVA. **_Is there a significant interaction between the dose and the supplement type?_**
+## Post ANOVA
+
+In the one-way ANOVA above we saw that there is a difference in odontoblast length based on the dose. From the output of one-way ANOVA we can't determine where the possible difference occurs. To identify between which doses there is a significant difference we need to perform a post-hoc test.
+  
+4. Make post-hoc test using the Tukey's honest signficant difference test `TukeyHSD()`. Between which doses can we see a significant difference?
 
 <details>
   <summary>Solution E4</summary>
   
   
   ```R
-  test3 <- aov(len ~ factor(dose) * supp, data = my_data)
-  summary(test3)
-  ```
-</details>
-
-## Post ANOVA
-
-From the ANOVA above we know that there is a difference in odotoblast length based on the dose and the supplement type. The significant interaction indicates that the associations might differ between the groups. From the ANOVA we can't determine where the possible difference occurs.
+  aov(len ~ factor(dose), data = my_data) %>%
+  TukeyHSD
   
-5. Make posthoc t-tests comparing the two supplements for each of the three
-doses. **Use these results to explain why you did not get a significant t-test
-in the beginning, but a significance of supp in the 2-way anova**
-
-   Hint: An easy way to test subsets of a data is to use the `filter` command in the `dplyr` package: 
-
-   ```
-   t.test(....., data = my_data %>% filter(dose==...))
-   ```
-
-<details>
-  <summary>Solution E5</summary>
-  
-  
-  ```R
-  t.test(len ~ supp, data = my_data %>% filter(dose == 0.5))
-  t.test(len ~ supp, data = my_data %>% filter(dose == 1))
-  t.test(len ~ supp, data = my_data %>% filter(dose == 2))
-  ```
-</details>
-
-6. Make a boxplot visualizing the variable `len` on the y axis, and both the variables `supp` and `dose` on the x-axis. To do this you need to write an interaction formula in the `boxplot` function similar to the one used when you did the two-way anova. Note that it makes a difference which variable you start with i.e. `dose*supp` does not give the same plot as `supp*dose`. 
-
-<details>
-  <summary>Solution E6</summary>
-  
-  
-  ```R
-  boxplot(len ~ supp * dose, data = my_data)
+  # all pairwise comparisons are significant since p < 0.05 for all of them
   ```
 </details>
 
 # Contingency tables
 
-Here we will use the datset `survey` which is found in the package `MASS`, this dataset contains some
-categorical and some numeric variables.
+Here we will use the datset `survey` which is found in the package `MASS`, this dataset contains the responses of 237 Statistics I students at the University of Adelaide to a number of questions.
 
-We will examine if there is any association between frequency of
-exercise (the column `Exer`) and gender (the column `Sex`). 
+We will examine if there is any association between frequency of exercise (the column `Exer`) and gender (the column `Sex`). 
 
-1. Load the package `MASS`.
+1. Load the `survey` data from the `MASS` package and store in an object called `survey` by running the following code
 
-<details>
-  <summary>Solution E1</summary>
-  
-  
   ```R
-  #
+  survey <- MASS::survey
   ```
-</details>
 
-2. To get an overview of the data, create a cross table with the two variables using `table()` function. You should get a table similar to the one below (but of course with the number of observations filled in):
+2. To get an overview of the data, create a cross table with the two variables, survey$Exer and survey$Sex, using the `table()` function. You should get a table similar to the one below (with the number of observations filled in):
 
 |   |Female|Male|
 |---|---|---|
@@ -218,47 +181,52 @@ exercise (the column `Exer`) and gender (the column `Sex`).
   ```
 </details>
  
-3. Test if there is an association between exercise and gender using a Chi-square test (`chisq.test`). **_The null hypothesis is that the two variables are independent, can you reject that?_**
+3. Test if there is an association between exercise and gender using a [Chi-square test](https://en.wikipedia.org/wiki/Chi-squared_test) by piping the table from above to `chisq.test`. The test rejects the null hypothesis of independence when the p-value is less than or equal to the significance level of 0.05.
 
 <details>
   <summary>Solution E3</summary>
   
   
   ```R
-  chisq.test(survey$Exer, survey$Sex)
+  table(survey$Exer, survey$Sex) %>%
+  chisq.test
   ```
 </details>
 
-4. Make a Fisher Exact test with the same variables. Compare the p-value with the result from the Chi-square test.
+4. Historically, a Chi-square test has been preferred since it is easier to compute than the [Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test) since the Chi-square test relies on approximations. Today when computing power is no longer an issue the Fisher exact test is preferred especially for small sample sizes. Make a Fisher exact test with the same variables by piping the same table to `fisher.test`. Compare the p-value with the result from the Chi-square test.
 
 <details>
   <summary>Solution E4</summary>
   
   
   ```R
-  fisher.test(survey$Exer, survey$Sex)
+  table(survey$Exer, survey$Sex) %>%
+  fisher.test
+
+  # no big difference as the sample size is not that small
   ```
 </details>
 
 # Linear regression
 
-Here we will use the Pima Indians Diabetes dataset from the `mlbench` R
-package
+Here we will use the Pima Indians Diabetes dataset from the `MASS` package. The dataset consists of data from a population of women who were at least 21 years old, of Pima Indian heritage and living near Phoenix, Arizona, who were tested for diabetes according to World Health Organization criteria. 
 
-1. Install and load the `mlbench` R package
+1. Load the `Pima.te` dataset from the `MASS` package and store it in an object called `PimaIndiansDiabetes`
 
-2. Run `data(PimaIndiansDiabetes)` to load this dataset.
+  ```R
+  PimaIndiansDiabetes <- MASS::Pima.te
+  ```
 
-3. Examine the dataset `PimaIndiansDiabetes`
+3. Get to know the dataset `PimaIndiansDiabetes` by typing `?MASS::Pima.te`
 
-4. Make a scatterplot of the columns `pressure` and `glucose`
+4. Make a scatterplot to visualize the relation between diastolic blood pressure (`bp`) and plasma glucose concentration (`glu`)
 
 <details>
   <summary>Solution E4</summary>
   
   
   ```R
-  plot(PimaIndiansDiabetes$glucose, PimaIndiansDiabetes$pressure)
+  plot(PimaIndiansDiabetes$glu, PimaIndiansDiabetes$bp)
   ```
 </details>
 
