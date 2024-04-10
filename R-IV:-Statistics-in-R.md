@@ -207,56 +207,71 @@ We will examine if there is any association between frequency of exercise (the c
   ```
 </details>
 
-# Linear regression
+# Linear regression and logistic regression
 
-Here we will use the Pima Indians Diabetes dataset from the `MASS` package. The dataset consists of data from a population of women who were at least 21 years old, of Pima Indian heritage and living near Phoenix, Arizona, who were tested for diabetes according to World Health Organization criteria. 
+Linear and logistic regression are used to describe data and to explain the relationship between the indpendent and dependent variables. In linear regression, the dependent variable is continuous (i.e. height and weight) while in logistic regression the dependent variable is binary (i.e. yes/no, case/control, male/female).
 
-1. Load the `Pima.te` dataset from the `MASS` package and store it in an object called `PimaIndiansDiabetes`
+## Linear regression
 
-  ```R
-  PimaIndiansDiabetes <- MASS::Pima.te
-  ```
+Here we will use the built-in dataset mtcars. The dataset consists of data from 1974 Motor Trend US magazine, and comprises fuel consumption and 10 aspects of automobile design and performance for 32 automobiles (1973–74 models).
 
-3. Get to know the dataset `PimaIndiansDiabetes` by typing `?MASS::Pima.te`
+1. Get to know the dataset `mtcars` by typing `?mtcars` and `head(mtcars)`
 
-4. Make a scatterplot to visualize the relation between diastolic blood pressure (`bp`) and plasma glucose concentration (`glu`)
+4. Make a scatterplot to visualize the relation car weight (1000 lbs) and plasma fuel consumption (Miles/(US) gallon) using the variables `wt` and `mpg`. How does the increase in weight influence the fuel consumption?
 
 <details>
   <summary>Solution E4</summary>
   
   
   ```R
-  plot(PimaIndiansDiabetes$glu, PimaIndiansDiabetes$bp)
+  plot(mtcars$wt, mtcars$mpg)
+
+  # An an increase in weight leads to less miles per gallon.
   ```
 </details>
 
-5. Now make a linear regression using the function `lm()` with pressure as response and glucose as predictor. Use the function `summary` to get coefficient estimates and p-values. **_Is there a significant of glucose on blood pressure?_**
+5. Now make a linear regression using the function `lm()` with `mpg` as response and `wt` as predictor and pipe it to the `summary` function to get coefficient estimates and p-values. **_What is the slope? Is there a significant effect of weight on fuel consumption?_**
 
 <details>
   <summary>Solution E5</summary>
   
   
   ```R
-  test4 <- lm(pressure~glucose, data=PimaIndiansDiabetes)
-  summary(test4)
+  lm(mpg ~ wt, data = mtcars) %>%
+  summary
+
+  # The slope is -5.3445 which means that for every 1-unit increase in wt the mpg drops -5.3445 units
+  # Yes, there is a significant effect of weight on fuel consumption since p = 1.29e-10 is less than the significance level of 0.05
   ```
 </details>
 
-# Logistic Regression
+## Logistic Regression
 
 In the previous part we had a continuous response variable. Here we will instead consider the binary outcome variable `diabetes`.
 
 For binary outcome we can use logistic regression which can be performed using the `glm()` function in R. The abbrevation *glm* stands for *generalized linear models* and as the name indicates, this function can do many different regressions. You need to specify the `family` argument to tell R which type of data you have. The default is `family="gaussian"` which is the same as a linear regression using `lm()`. To make a logistic regression you need to set `family="binomial"`. Have a look at the help file for `glm()` to see other options for `family`.
 
  
-1. Perform a Logistic regression with diabetes as dependent variable and glucose as independent variable. Store your `glm` object in a variable named `mod.g1`.
+1. Use the mtcars dataset to create a binary variable indicating if a variable is heavy or not. We create a variable called `heavy` by using the `mutate` function where car weights above the median weight are defined as heavy by using the following code
+
+  ```R
+  mtcars %>%
+    mutate(heavy = as.integer(wt > median(wt)))
+  ```
+
+2. Now we will perform a logistic regression to evaluate if the fuel consumption (`mpg`) is associated with a heavy car. To do this we use the `glm` command with the argument `family="binomial` to perform the logistic regression. Use `heavy` as the dependent variable and `mpg` as the independent variable from the dataset. Start by piping the previous code to the `glm` function and pipe it further to the `summary` function to get coefficient estimates and p-values. HINT: `data = .` within the `glm` command tells it to use the data that was piped into it.
 
 <details>
-  <summary>Solution E1</summary>
+  <summary>Solution E2</summary>
   
   
   ```R
-  mod.g1 <- glm(diabetes ~ glucose, data = PimaIndiansDiabetes, family = "binomial")
+  mtcars %>%
+    mutate(heavy = as.factor(wt > median(wt))) %>%
+  glm(heavy ~ mpg,
+  data = .,
+  family = "binomial") %>%  
+  summary()
   ```
 </details>
 
