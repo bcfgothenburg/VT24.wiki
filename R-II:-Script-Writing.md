@@ -375,4 +375,4 @@ Calculate the mean Body Mass Index (BMI) in kg/m^2, for males and females separa
 ***
 ### Home: [R programming](https://github.com/bcfgothenburg/VT24/wiki/R-programming) 
 ***
-_Developed by Maria Nethander, 2017_
+_Developed by Maria Nethander, 2017_, _Modified by Fanny Berglund, 2024_
