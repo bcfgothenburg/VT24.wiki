@@ -239,7 +239,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
     the y-axis. Fill the tiles based on the abundance values.
 
 <details>
-  <summary>Solution E16</summary>
+  <summary>Solution E17</summary>
 
 
   ```R
@@ -254,22 +254,123 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 18. The variable `Depth` has 3 different values. Now make the heatmap into a faceted using `facet_grid` 
 
+<details>
+  <summary>Solution E18</summary>
+
+
+  ```R
+  mine_heatmap <- ggplot(data = mine_long, 
+                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
+  geom_tile() + xlab(label = "Sample") +
+  facet_grid(~ Depth)
+
+  mine_heatmap
+  ```
+</details>
+
 19. In the faceted heatmap you see that you have some empty columns, because those don't have values in those groups. One way of only showing the columns that contain values is to add the parameters `scales = "free", space="free"` to the `facet_grid()` layer.
+
+<details>
+  <summary>Solution E19</summary>
+
+
+  ```R
+  mine_heatmap <- ggplot(data = mine_long, 
+                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
+  geom_tile() + xlab(label = "Sample") +
+  facet_grid(~ Depth, scales = "free", space="free")
+
+  mine_heatmap
+  ```
+</details>
 
 20. Make a transformation of the Abundance values by taking the square root, using the function `sqrt()`. Repeat the heatmap above by using the transformed values instead. 
 
+<details>
+  <summary>Solution E20</summary>
+
+
+  ```R
+  mine_long$Sqrt.abundance <- sqrt(mine_long$Abundance)
+  mine_heatmap <- ggplot(data = mine_long, 
+                       mapping = aes(x = Sample.name, y = Class, fill = Sqrt.abundance)) +
+  geom_tile() +
+  xlab(label = "Sample") +
+  facet_grid(~ Depth, switch = "x", scales = "free_x", space = "free_x") 
+
+  mine_heatmap
+  ```
+</details>
+
 21. Now also add the color scale in the heatmap using `scale_fill_gradient()`, define the parameters `low = "#FFFFFF", high = "#012345"` so the low values will be white and the high values will be dark blue.
 
-22. Now instead of using `ggplot` we will use another package for heatmaps, `pheatmap`. First install and load this package.
-    1. Extract the columns with bacteria abundance from the original dataset, transpose the new matrix and transform the values with a `sqrt()`.
+<details>
+  <summary>Solution E16</summary>
 
-23. The new matrix has samples as columns and bacterias as rows. Now use the column `Sample.name` in the original data.frame to set the column names in the new matrix.
 
-24. Create a heatmap of this new matrix using the function `pheatmap()`.  
+  ```R
+  mine_heatmap + scale_fill_gradient(name = "Sqrt(Abundance)",
+                      low = "#FFFFFF",
+                      high = "#012345")
+  ```
+</details>
 
-25. We might want to add some annotation to the plot. Create a data.frame with one column named `Depth` containing values from the column `Depth` in the original data.frame. Also set the rownames of your annotation data.frame to the values in the column `Sample.name`
+23. Now instead of using `ggplot` we will use another package for heatmaps, `pheatmap`. First install and load this package. Extract the columns with bacteria abundance from the original dataset, transpose the new matrix and transform the values with a `sqrt()`.
 
-26. Now make a new heatmap adding the column annotation using the `annotation_col` argument in `pheatmap()`.
+<details>
+  <summary>Solution E22</summary>
+
+
+  ```R
+  library(pheatmap)
+  tmp<-mine.data[,-(1:3)] %>% t %>% sqrt
+  ```
+</details>
+
+24. The new matrix has samples as columns and bacterias as rows. Now use the column `Sample.name` in the original data.frame to set the column names in the new matrix.
+
+<details>
+  <summary>Solution E23</summary>
+
+
+  ```R
+  colnames(tmp)<-mine.data$Sample.name
+  ```
+</details>
+
+25. Create a heatmap of this new matrix using the function `pheatmap()`. 
+
+<details>
+  <summary>Solution E25</summary>
+
+
+  ```R
+  pheatmap(tmp)
+  ```
+</details> 
+
+26. We might want to add some annotation to the plot. Create a data.frame with one column named `Depth` containing values from the column `Depth` in the original data.frame. Also set the rownames of your annotation data.frame to the values in the column `Sample.name`
+
+<details>
+  <summary>Solution E26</summary>
+
+
+  ```R
+  annocol <- data.frame(Depth = factor(mine.data$Depth))
+  rownames(annocol) <- mine.data$Sample.name
+  ```
+</details>
+
+27. Now make a new heatmap adding the column annotation using the `annotation_col` argument in `pheatmap()`.
+
+<details>
+  <summary>Solution E27</summary>
+
+
+  ```R
+  pheatmap(tmp, annotation_col=annocol)
+  ```
+</details>
 
 
 # Principal Component Analysis (PCA)
