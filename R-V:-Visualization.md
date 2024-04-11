@@ -51,8 +51,8 @@ what is created by this line of code?
   
   
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x=glucose, fill=diabetes))+
-  geom_histogram(aes(alpha=0.3)) 
+  ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes))+
+  geom_histogram(aes(alpha = 0.3)) 
   ```
 </details>
 
@@ -61,8 +61,8 @@ what is created by this line of code?
   
   
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x=glucose, fill=diabetes))+
-  geom_density(alpha=0.3)
+  ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes))+
+  geom_density(alpha = 0.3)
   ```
 </details>
 
@@ -76,7 +76,7 @@ what is created by this line of code?
 
 
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x=glucose, pressure))+ 
+  ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure))+ 
   geom_point()
   ```
 </details>
@@ -88,8 +88,8 @@ what is created by this line of code?
 
 
   ```R
-  pp <- ggplot(PimaIndiansDiabetes2, aes(x=glucose, pressure))+ 
-  geom_point()+
+  pp <- ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure))+ 
+  geom_point() +
   xlab("Plasma Glucose Concentration") +
   ylab("Diastolic blood pressure(mm Hg)")
   pp
@@ -115,7 +115,7 @@ what is created by this line of code?
 
   ```R
   ggplot(PimaIndiansDiabetes2, 
-         aes(x=glucose, pressure, color=diabetes)) + 
+         aes(x = glucose, y = pressure, color = diabetes)) + 
   geom_point()
   ```
 </details>
@@ -127,8 +127,9 @@ what is created by this line of code?
 
 
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x=glucose, pressure, color=diabetes))+ 
-  geom_point() +facet_grid(~diabetes)
+  ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure, color = diabetes))+ 
+  geom_point() + 
+  facet_grid(~ diabetes)
   ```
 </details>
 
@@ -141,9 +142,34 @@ A barplot is a staples diagram that shows the number of elements in different gr
     create a new variable named `HighBP`. Then create a barplot of this
     variable with ggplot.
 
+<details>
+  <summary>Solution E9.i</summary>
+
+
+  ```R
+  library(tidyverse)
+  
+  PimaIndiansDiabetes2 %>% 
+  mutate(HighBP = pressure > 90) %>% 
+  filter(!is.na(HighBP)) %>% 
+  ggplot(aes(x = HighBP)) + 
+  geom_bar()
+  ```
+</details>
+
 ## Boxplot 
 
 11. Make a boxplot of glucose, grouped by diabetes status, color the boxes by diabetes status.
+
+<details>
+  <summary>Solution E9.i</summary>
+
+
+  ```R
+  ggplot(PimaIndiansDiabetes2, aes(x = diabetes,  y = glucose, fill = diabetes))+
+  geom_boxplot()
+  ```
+</details>
 
 12. Install and load the R package `ggsignif`. Next add the geom
     `geom_signif()` to add a p-value for comparing the glucose level of
