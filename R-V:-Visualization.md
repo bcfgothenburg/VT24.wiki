@@ -374,16 +374,31 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
 # Principal Component Analysis (PCA)
+Now we will do a PCA plot of the same data. To do that we need to have bacterias as columns and samples as rows, and still have the `sqrt`-transformation
 
-1. Now we will do a PCA plot of the same data. To do that we need to
-    have bacterias as columns and samples as rows, and still have the
-    `sqrt`-transformation
+27. To start we need to calculate the principal components. This is done in a function called `prcomp()`. This function takes a numerical data frame as input. Calculate the prinicipal components for the numerical columns in the data using the `prcomp()` function. Store them in a variable called `pc`.
 
-    1. To start we need to calculate the principal components. This is done in a function called `prcomp()`. This function takes a numerical data frame as input. Calculate the prinicipal components for the numerical columns in the data using the `prcomp()` function. Store them in a variable called `pc`.
+<details>
+  <summary>Solution E27</summary>
 
-    2. Plot your ``pc`` variable with the plot function. Set ``type="l"``. This plots the variances of the principal components. You can see that the variance is large for the first PC and decreases for every PC.
 
-2. Your ``pc`` variable contains a lot of information. It is neither a
+  ```R
+  pc <- prcomp(tmp)
+  ```
+</details>
+
+28. Plot your ``pc`` variable with the plot function. Set ``type="b"``. This plots the variances of the principal components. You can see that the variance is large for the first PC and decreases for every PC.
+
+<details>
+  <summary>Solution E28</summary>
+
+
+  ```R
+  plot(pc, type="b")
+  ```
+</details>
+
+29. Your ``pc`` variable contains a lot of information. It is neither a
 vector, a data frame, a matrix or any of the other classes we have seen
 so far.
 
