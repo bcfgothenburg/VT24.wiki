@@ -143,7 +143,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
     variable with ggplot.
 
 <details>
-  <summary>Solution E9.i</summary>
+  <summary>Solution E10</summary>
 
 
   ```R
@@ -162,7 +162,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 11. Make a boxplot of glucose, grouped by diabetes status, color the boxes by diabetes status.
 
 <details>
-  <summary>Solution E9.i</summary>
+  <summary>Solution E11</summary>
 
 
   ```R
@@ -177,6 +177,19 @@ A barplot is a staples diagram that shows the number of elements in different gr
     Mann-Whitney or Wilcoxon test. Check the help of `geom_signif()` for
     details. **_Is there a significant difference between the groups?_**
 
+<details>
+  <summary>Solution E12</summary>
+
+
+  ```R
+  library(ggsignif)
+  ggplot(PimaIndiansDiabetes2, aes(x = diabetes, y = glucose, fill = diabetes))+
+  geom_boxplot() +
+  geom_signif(comparisons = list(c("neg", "pos")), 
+              map_signif_level = FALSE, 
+              test="wilcox.test")
+  ```
+</details>
 
 ## Heatmaps
 
@@ -194,18 +207,98 @@ A barplot is a staples diagram that shows the number of elements in different gr
 14. read the data into R using a suitable function. Check the properties
     of the datasets using e.g. `str()`.
 
+<details>
+  <summary>Solution E14</summary>
+
+
+  ```R
+  mine_data <- read.csv(file = "data/mine-data.csv")
+  str(mine_data)
+  ```
+</details>
+
 15. Next, we will use the function `pivot_longer()`, included in the
     `tidyr` package (and hence also the `tidyverse` package), to change
     the format of the dataset from a wide to a long format. Instead of
     one column for each bacteria, we want one column with bacteria name
     and one column with the values of each measurement. Check the R help or online resources for information on how this function is used.
 
+<details>
+  <summary>Solution E15</summary>
+
+
+  ```R
+  mine_long <- mine_data %>% pivot_longer(cols = Actinobacteria:Gammaproteobacteria, 
+                                          names_to = "Class", values_to = "Abundance")
+  ```
+</details>
+
+
 16. Now we will make a heatmap using `ggplot`. For this we use the geom
     `geom_tile`, put sample names on the x-axis and bacteria class on
     the y-axis. Fill the tiles based on the abundance values.
+
+<details>
+  <summary>Solution E16</summary>
+
+
+  ```R
+  mine_heatmap <- ggplot(data = mine_long, 
+                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
+  geom_tile() +
+  xlab(label = "Sample")
+
+mine.heatmap
+  ```
+</details>
+
     1. The variable `Depth` has 3 different values. Now make the heatmap into a faceted using `facet_grid` 
+
+<details>
+  <summary>Solution E16</summary>
+
+
+  ```R
+  mine_heatmap <- ggplot(data = mine_long, 
+                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
+  geom_tile() + xlab(label = "Sample") +
+  facet_grid(~ Depth )
+  mine_heatmap
+  ```
+</details>
+
     2. In the faceted heatmap you see that you have some empty columns, because those don't have values in those groups. One way of only showing the columns that contain values is to add the parameters `scales = "free", space="free"` to the `facet_grid()` layer.
+
+<details>
+  <summary>Solution E16</summary>
+
+
+  ```R
+  mine_heatmap <- ggplot(data = mine_long, 
+                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
+  geom_tile() + xlab(label = "Sample") +
+  facet_grid(~ Depth, scales = "free", space = "free" )
+
+  mine_heatmap
+  ```
+</details>
+
     3. Make a transformation of the Abundance values by taking the square root, using the function `sqrt()`. Repeat the heatmap above by using the transformed values instead. 
+
+<details>
+  <summary>Solution E16</summary>
+
+
+  ```R
+  mine_heatmap <- ggplot(data = mine_long, 
+                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
+  geom_tile() + xlab(label = "Sample") +
+  facet_grid(~ Depth, scales = "free", space = "free" )
+
+  mine_heatmap
+  ```
+</details>
+
     4. Now also add the color scale in the heatmap using `scale_fill_gradient()`, define the parameters `low = "#FFFFFF", high = "#012345"` so the low values will be white and the high values will be dark blue.
 
 17. Now instead of using `ggplot` we will use another package for heatmaps, `pheatmap`. First install and load this package.
