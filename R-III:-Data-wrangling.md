@@ -377,4 +377,8 @@ summary(df2)
 
 Mastering the tidyverse toolbox will help you to do advanced data manipulations and conduct rigorous exploratory data analysis of future data!
 
+***
+### Home: [R programming](https://github.com/bcfgothenburg/VT24/wiki/R-programming) 
+***
+
 _Developed by Björn Andersson and Jari Martikainen 2023_
