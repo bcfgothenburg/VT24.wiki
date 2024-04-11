@@ -46,17 +46,91 @@ what is created by this line of code?
     1. make another histogram where you color the bars by diabetes status (using the aes `fill`). Within the `geom` for histogram, specify `alpha=0.3`, **_what happens when you do this?_**
     2. next, instead of a histogram, make a density plot using `geom_density`, use the same setting for `alpha`.
 
+<details>
+  <summary>Solution E5.i</summary>
+  
+  
+  ```R
+  ggplot(PimaIndiansDiabetes2, aes(x=glucose, fill=diabetes))+
+  geom_histogram(aes(alpha=0.3)) 
+  ```
+</details>
+
+<details>
+  <summary>Solution E5.ii</summary>
+  
+  
+  ```R
+  ggplot(PimaIndiansDiabetes2, aes(x=glucose, fill=diabetes))+
+  geom_density(alpha=0.3)
+  ```
+</details>
+
 
 ## Scatterplots
 
 6. Now make a scatterplot with `ggplot`, give the `aes()` function two vectors as argument instead: `glucose` on the x-axis and `pressure` on the y-axis.
 
+<details>
+  <summary>Solution E6</summary>
+
+
+  ```R
+  ggplot(PimaIndiansDiabetes2, aes(x=glucose, pressure))+ 
+  geom_point()
+  ```
+</details>
+
 7. The plot function uses the column names from the data frame as labels for the axis. Usually you want to write something that is more informative here. Add the layers `xlab` and `ylab` to your plot code, to set the labels to "Plasma Glucose Concentration" and "Diastolic blood pressure(mm Hg)" instead.
+
+<details>
+  <summary>Solution E7</summary>
+
+
+  ```R
+  pp <- ggplot(PimaIndiansDiabetes2, aes(x=glucose, pressure))+ 
+  geom_point()+
+  xlab("Plasma Glucose Concentration") +
+  ylab("Diastolic blood pressure(mm Hg)")
+  pp
+  ```
+</details>
 
 8. You can also add a title to the plot using the `ggtitle` layer. Add the layer `ggtitle()` to your plot code, to give your plot the header: "Scatter plot of Pima Indians data".
 
+<details>
+  <summary>Solution E8</summary>
+
+
+  ```R
+  pp +  ggtitle("Scatter plot of Pima Indians data")
+  ```
+</details>
+
 9. Next, color the points by if the subjects have diabetes or not.
+
+<details>
+  <summary>Solution E9</summary>
+
+
+  ```R
+  ggplot(PimaIndiansDiabetes2, 
+         aes(x=glucose, pressure, color=diabetes)) + 
+  geom_point()
+  ```
+</details>
+
     1. Now instead of color by diabetes status, make the plot with facets 
+
+<details>
+  <summary>Solution E9.i</summary>
+
+
+  ```R
+  ggplot(PimaIndiansDiabetes2, aes(x=glucose, pressure, color=diabetes))+ 
+  geom_point() +facet_grid(~diabetes)
+  ```
+</details>
 
 ## Barplots 
 
