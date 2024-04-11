@@ -406,7 +406,7 @@ so far.
 
     2. Write ``names(pc)`` in your console to find out what `pc` contains.
 
-3. The prinicpal components are found in the matrix `pc$x`. We can plot
+30. The prinicpal components are found in the matrix `pc$x`. We can plot
     them in a score plot.
 
     1.  Take a look at the matrix `pc$x` using `head()` to find out how
@@ -418,7 +418,32 @@ so far.
         aestetic with the `mine.data$Depth` vector as input, you might
         need to convert the vector into a factor.
 
-4. Change the theme of the PCA plot to the black and white theme
+<details>
+  <summary>Solution E30</summary>
+
+
+  ```R
+  pc$x %>% 
+  as.data.frame()
+  ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
+  geom_point()
+  ```
+</details>
+
+31. Change the theme of the PCA plot to `theme_classic` by adding the layer `theme_classic()`
+
+<details>
+  <summary>Solution E30</summary>
+
+
+  ```R
+  pc$x %>% 
+  as.data.frame()
+  ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
+  geom_point() +
+  theme_classic()
+  ```
+</details>
 
 # If you have time: gganimate
 
