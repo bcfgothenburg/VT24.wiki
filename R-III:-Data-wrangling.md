@@ -63,7 +63,7 @@ summary(mtcars)
 ```
 **E2.** Use the `filter` function to select all cars with 6 cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?filter` to see an example.
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -74,7 +74,7 @@ summary(mtcars)
 
 **E3.** Use the `filter` function to select all cars with 6 cylinders (column `cyl`) that can drive more than 20 miles per gallon (column `mpg`) in the dataset `mtcars`.
 <details>
-  <summary>Solution E3</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -85,7 +85,7 @@ summary(mtcars)
 **E4.** Use the `select` function to select column `cyl` and `gear` in the dataset `mtcars`. HINT: use `?select` to see an example.
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -95,7 +95,7 @@ summary(mtcars)
 
 **E5.** Use the `select` function to select the first five columns and the last column in the dataset `mtcars`. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
 <details>
-  <summary>Solution E5</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -106,7 +106,7 @@ summary(mtcars)
 
 **E6.** One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to transform `mpg` to a new column called `liter_per_10km` by dividing 23.52 with `mpg` in the dataset `mtcars`. HINT: use `?mutate` to see an example.
 <details>
-  <summary>Solution E6</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -123,7 +123,7 @@ mtcars %>% mutate(am_recoded = recode(am, "0" = "Automatic", "1" = "Manual"))
 
 Now extract the newly created column `am_recoded` using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
 <details>
-  <summary>Solution E7</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -136,7 +136,7 @@ Now extract the newly created column `am_recoded` using `select` or `pull` and p
 
 **E8.** Use the `group_by` and `summarise` functions to calculate the mean horsepower (column `hp`) grouped by number of cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
 <details>
-  <summary>Solution E8</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -151,7 +151,7 @@ Now extract the newly created column `am_recoded` using `select` or `pull` and p
 **E9.** Combine what you have learned so far: Use the `mutate` function to create a new column called liter_per_10km (as above) which is the ratio of 23.52 and `mpg` in the dataset `mtcars`.
 Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (column `cyl`). What do you have left?
 <details>
-  <summary>Solution E9</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -170,7 +170,7 @@ First create duplicated sample data by running `test_data <- bind_rows(mtcars, m
 Check number if rows in the data frame by using the command `nrow` and remove the duplicated rows by using the `distinct` function and use `nrow` again to check it worked. HINT: use `?distinct` to see an example. 
 
 <details>
-  <summary>Solution E10</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -198,7 +198,7 @@ df %>% mutate(across(..., ~replace(., is.na(.), median(., na.rm=TRUE))))
 ```
 
 <details>
-  <summary>Solution E11</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -221,7 +221,7 @@ summary(df2)
 ```
 **E2.** Mutating joins add columns from y to x, matching observations based on the keys. There are four mutating joins: the inner join, and the three outer joins (left_join, right_join, full_join). We are going to perform a `left_join` that keeps all observations in the first data frame. Joins corresponds to the `merge` function in base R. We will join df1 with df2 by both id and sex to create a dataset called df_joined. Note that the sex variable is called gender in df2. Sometimes you get data with non-unique id:s but in this case the combination of id and sex is unique. Therefore, we have to specify within the by argument that `"sex"="gender"`. HINT: Type `?left_join` in console to learn more.
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -234,7 +234,7 @@ summary(df2)
 
 **E3.** Use the the newly created df_joined to make a boxplot by piping the data to ggplot. Plot insuline levels (lab_ins) grouped by diabetes status (clin_diabetes).
 <details>
-  <summary>Solution E3</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -248,7 +248,7 @@ summary(df2)
 **E4.** Do E2-E3 in one step without saving to the object df_joined
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -263,7 +263,7 @@ summary(df2)
 
 **E5.** Use the `select` function to select only the numeric columns in `df_joined` by using the predicate function `where` within the `select` function. HINT: Type `?tidyselect::where` in console to see an example. 
 <details>
-  <summary>Solution E5</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -284,7 +284,7 @@ summary(df2)
 </details>
 
 <details>
-  <summary>Solution E6</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -297,7 +297,7 @@ summary(df2)
 **E7.** Can we solve E6 in a more intuitive and shorter way? By replacing everything() with where(is.numeric)) you can omit the select step on the second line
 
 <details>
-  <summary>Solution E7</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -317,7 +317,7 @@ summary(df2)
 
 **E9.** To create long format data for the three weight variables in the dfw dataset, pipe dfw object to the `pivot_longer` function and specify the cols, names_to and values_to arguments. HINT: Type `?pivot_longer` to see an example.
 <details>
-  <summary>Solution E9</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -330,7 +330,7 @@ summary(df2)
 
 **E10.** The Weight column contains information about timepoints which can be extracted using the function `parse_number`. Use `mutate` to create a new column called timepoint by setting `timepoint = parse_number(Weight)` within the mutate call. 
 <details>
-  <summary>Solution E10</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -343,7 +343,7 @@ summary(df2)
 **E11.** Now we have data in suitable format for visualization. Pipe the line of code from E10 to ggplot() and specify the aes argument to `aes(timepoint, kg, col=factor(ID), group=factor(ID)) and add the layers `geom_point()` and `geom_line()`
 
 <details>
-  <summary>Solution E11</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -360,7 +360,7 @@ summary(df2)
 **E12.** If we want to plot each individual separately, we can use faceting which creates small multiples each showing a different subset of the data. This is achieved by piping the previous code to `facet_wrap(vars(ID))`
 
 <details>
-  <summary>Solution E12</summary>
+  <summary>Solution</summary>
   
   
   ```R
