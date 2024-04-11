@@ -16,7 +16,7 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC)._
 `my_data`
 
 <details>
-  <summary>Solution E1</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -29,7 +29,7 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC)._
 2. Some statistical tests assumes that the data is normally distributed i.e. t-test and the ANOVA test. To check this visually you can create a histogram and/or a qqplot. First, create a histogram of the length variable `len` in the data frame `my_data` to check if the data follows the [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution) or not. Another way to check if the data is normally distributed is to use the `qqnorm` function by comparing the variable `len` with a normal distribution. HINT: Use the functions `qqnorm` followed by `qqline` on the variable `my_data$len`
 
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -44,7 +44,7 @@ orange juice or ascorbic acid (a form of vitamin C and coded as VC)._
 3. We can test the normality assumption using a statistical test. Now use the `shapiro.test()` function to test if the variable `my_data$len` is normally distributed. The test rejects the null hypothesis of normality when the p-value is less than or equal to the significance level of 0.05. **_Is it suitable to assume normal distribution when you analyze this dataset?_**
 
 <details>
-  <summary>Solution E3</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -61,7 +61,7 @@ We are going to compare the length of odontoblasts in guinea pigs which had thei
 4. Using the formula above and the `boxplot()` function, create a boxplot of the length variable `my_data$len` split into groups according to the supplement type `my_data$supp`
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -76,7 +76,7 @@ We are going to compare the length of odontoblasts in guinea pigs which had thei
    Hint: You can use the formula `my_data$len ~ my_data$supp` within the test function.
 
 <details>
-  <summary>Solution E5</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -92,7 +92,7 @@ Here we continue with the same dataset as in the previous part. Above we compare
 1. Make a boxplot of the variable `len` in the dataframe `my_data`, use the variable `dose` as grouping variable.
 
 <details>
-  <summary>Solution E1</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -110,7 +110,7 @@ Here we continue with the same dataset as in the previous part. Above we compare
     Use the `aov()` function to do the ANOVA and pipe it to the `summary()` function to look at the results. **_Is there a significant difference between the tooth lengths based on the dose?_**
 
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -124,7 +124,7 @@ Here we continue with the same dataset as in the previous part. Above we compare
 3. Now add the `supp` variable to the model in the ANOVA to make it a 2-way ANOVA. **_What do you observe now?_**
 
 <details>
-  <summary>Solution E3</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -140,7 +140,7 @@ In the one-way ANOVA above we saw that there is a difference in odontoblast leng
 4. Make post-hoc test using the Tukey's honest signficant difference test `TukeyHSD()`. Between which doses can we see a significant difference?
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -173,7 +173,7 @@ We will examine if there is any association between frequency of exercise (the c
 
 
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -184,7 +184,7 @@ We will examine if there is any association between frequency of exercise (the c
 3. Test if there is an association between exercise and gender using a [Chi-square test](https://en.wikipedia.org/wiki/Chi-squared_test) by piping the table from above to `chisq.test`. The test rejects the null hypothesis of independence when the p-value is less than or equal to the significance level of 0.05.
 
 <details>
-  <summary>Solution E3</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -196,7 +196,7 @@ We will examine if there is any association between frequency of exercise (the c
 4. Historically, a Chi-square test has been preferred since it is easier to compute than the [Fisher exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test) since the Chi-square test relies on approximations. Today when computing power is no longer an issue the Fisher exact test is preferred especially for small sample sizes. Make a Fisher exact test with the same variables by piping the same table to `fisher.test`. Compare the p-value with the result from the Chi-square test.
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -220,7 +220,7 @@ Here we will use the built-in dataset mtcars. The dataset consists of data from 
 4. Make a scatterplot to visualize the relation car weight (1000 lbs) and plasma fuel consumption (Miles/(US) gallon) using the variables `wt` and `mpg`. How does the increase in weight influence the fuel consumption?
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -233,7 +233,7 @@ Here we will use the built-in dataset mtcars. The dataset consists of data from 
 5. Now make a linear regression using the function `lm()` with `mpg` as response and `wt` as predictor and pipe it to the `summary` function to get coefficient estimates and p-values. **_What is the slope? Is there a significant effect of weight on fuel consumption?_**
 
 <details>
-  <summary>Solution E5</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -262,7 +262,7 @@ For binary outcome we can use logistic regression which can be performed using t
 2. Now we will perform a logistic regression to evaluate if the fuel consumption (`mpg`) is associated with a heavy car. To do this we use the `glm` command with the argument `family="binomial` to perform the logistic regression. Use `heavy` as the dependent variable and `mpg` as the independent variable from the dataset. Start by piping the previous code to the `glm` function and pipe it further to the `summary` function to get coefficient estimates and p-values. HINT: `data = .` within the `glm` command tells it to use the data that was piped into it.
 
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -278,7 +278,7 @@ For binary outcome we can use logistic regression which can be performed using t
 2. **_Does glucose have a significant association to diabetes status?_** Use the function `summary` to check this.
 
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -289,7 +289,7 @@ For binary outcome we can use logistic regression which can be performed using t
 3. Now make a new logistic regression where you also add `mass` and `age` to the previous model. Store your new model in an object named `mod.g2` like this `mod.g2<-glm(...)`. 
 
 <details>
-  <summary>Solution E3</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -305,7 +305,7 @@ You can use a likelihood ratio test to test if the updated model is significantl
 The output from the `glm()` function gives effect estimates of log odds. Often we prefer to talk about odds ratio. Log odds can be translated to odds ratios as the exponent of log odds. To tranlate the output from the `glm()` function into odds ratios and confidence intervals we can use a function called `tidy()` in the `broom` package. 
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -318,7 +318,7 @@ The output from the `glm()` function gives effect estimates of log odds. Often w
 6. Open the help file for `tidy()`. You probably need to search for `tidy.glm` as the `tidy()` functions can be applied to outputs from many other statistical functions. You will see that the first argument is a `glm` object. That is the results from the `glm()` function i.e. one of your `mod.g1` or `mod.g2`. To get odds ratios you need to set the `exponentiate` argument to `TRUE`. If you want to calculate the confidence intervals, you need to set the `conf.int` argument to `TRUE` as well.
 
 <details>
-  <summary>Solution E6</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -331,7 +331,7 @@ The output from the `glm()` function gives effect estimates of log odds. Often w
 7. Calculate odds ratios and confidence intervals for your `mod.g2` using the `tidy()` function.
 
 <details>
-  <summary>Solution E7</summary>
+  <summary>Solution</summary>
   
   
   ```R
