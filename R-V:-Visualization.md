@@ -7,16 +7,30 @@ _Course: VT24 R programming (SC00035)_
 
 1. In this exercise we will work mainly with the R package ggplot2. Start by installing and loading this package.
 
+```R
+install.packages("ggplot2")
+library(ggplot2)
+```
+
 2. During this exercise we will work with the data set
     `PimaIndiansDiabetes2`. This is a data frame that is included in the
     R package `mlbench`, first install and load the package into R. Spend
     a few minutes to get familiar with the data set using the `help()`
     function and the `head()` function
 
+```R
+library(mlbench)
+data(PimaIndiansDiabetes2) 
+help("PimaIndiansDiabetes2")
+
+
+head(PimaIndiansDiabetes2)
+```
+
 ## Create a ggplot
 
 3.  Type the below line:
-    ``` r
+    ```R
     ggplot(PimaIndiansDiabetes2)
     ```
 
