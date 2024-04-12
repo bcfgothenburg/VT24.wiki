@@ -240,7 +240,7 @@ Here we will use the built-in dataset mtcars. The dataset consists of data from 
   lm(mpg ~ wt, data = mtcars) %>%
   summary
 
-  # The slope is -5.3445 which means that for every 1-unit increase in wt the mpg drops -5.3445 units
+  # The slope is -5.3445 which means that mpg decreases -5.3445 units for every 1-unit increase in wt
   # Yes, there is a significant effect of weight on fuel consumption since p = 1.29e-10 is less than the significance level of 0.05
   ```
 </details>
@@ -251,15 +251,10 @@ In the previous part we had a continuous response variable. Here we will instead
 
 For binary outcome we can use logistic regression which can be performed using the `glm()` function in R. The abbrevation *glm* stands for *generalized linear models* and as the name indicates, this function can do many different regressions. You need to specify the `family` argument to tell R which type of data you have. The default is `family="gaussian"` which is the same as a linear regression using `lm()`. To make a logistic regression you need to set `family="binomial"`. Have a look at the help file for `glm()` to see other options for `family`.
 
- 
-1. Use the mtcars dataset to create a binary variable indicating if a variable is heavy or not. We create a variable called `heavy` by using the `mutate` function where car weights above the median weight are defined as heavy by using the following code
 
-  ```R
-  mtcars %>%
-    mutate(heavy = as.integer(wt > median(wt)))
-  ```
+1. Now using the built-in dataset mtcars we will perform a logistic regression to evaluate if the fuel consumption (`mpg`) is associated with if a car has automatic or manual transmission. To do this we use the `glm` command with the argument `family="binomial` to perform the logistic regression. Start by piping mtcars to the `glm` function, using `am` as the dependent variable and `mpg` as the independent variable, and pipe it further to the `summary` function to get coefficient estimates and p-values. HINT: `data = .` within the `glm` command tells it to use the data on the left side of the pipe.
 
-2. Now we will perform a logistic regression to evaluate if the fuel consumption (`mpg`) is associated with a heavy car. To do this we use the `glm` command with the argument `family="binomial` to perform the logistic regression. Use `heavy` as the dependent variable and `mpg` as the independent variable from the dataset. Start by piping the previous code to the `glm` function and pipe it further to the `summary` function to get coefficient estimates and p-values. HINT: `data = .` within the `glm` command tells it to use the data that was piped into it.
+
 
 <details>
   <summary>Solution</summary>
@@ -267,75 +262,61 @@ For binary outcome we can use logistic regression which can be performed using t
   
   ```R
   mtcars %>%
-    mutate(heavy = as.factor(wt > median(wt))) %>%
-  glm(heavy ~ mpg,
+  glm(am ~ mpg,
   data = .,
   family = "binomial") %>%  
   summary()
   ```
 </details>
 
-2. **_Does glucose have a significant association to diabetes status?_** Use the function `summary` to check this.
+3. **_Does `mpg` have a significant association to if a car is automatic?_**
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  summary(mod.g1)
+  Yes, there is a significant association between mpg and if the car is automatic since p = 0.00751 is less than the significance level of 0.05
   ```
 </details>
 
-3. Now make a new logistic regression where you also add `mass` and `age` to the previous model. Store your new model in an object named `mod.g2` like this `mod.g2<-glm(...)`. 
+4. Now make a new logistic regression where you also include the variable weight (`wt`) to the previous model. **Is mpg still significant and what is the p-value?**
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-   mod.g2 <- glm(diabetes ~ glucose + mass + age, data = PimaIndiansDiabetes, family = "binomial")
-   summary(mod.g2)
+  mtcars %>%
+  glm(heavy ~ mpg + hp,
+  data = .,
+  family = "binomial") %>%  
+  summary()
+
+  # mpg is not significant anymore since p > 0.05 (=0.176)
   ```
 </details>
 
-You can use a likelihood ratio test to test if the updated model is significantly better than the previous one. This is done by giving the two fitted models as argument to the `anova()` function, i.e. `anova(m1, m2, test="LRT")`.
-
-4. Use the `anova()` function to test if `mod.g2` is significantly better than `mod.g1`.
-
-The output from the `glm()` function gives effect estimates of log odds. Often we prefer to talk about odds ratio. Log odds can be translated to odds ratios as the exponent of log odds. To tranlate the output from the `glm()` function into odds ratios and confidence intervals we can use a function called `tidy()` in the `broom` package. 
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  anova(mod.g1, mod.g2, test = "LRT")
-  ```
-</details>
+The output from the `glm()` function gives effect estimates of log odds. Often it's preferred to present odds ratio. Log odds can be translated to odds ratios by taking the exponent of the log odds. To do this using base R is tedious therefore we will use the clever help function `tidy` from the `broom` package.  To translate the output from the `glm()` function into odds ratios and confidence intervals we set the arguments `exponentiate=TRUE` and `conf.int=TRUE` within the `tidy` function. HINT: If you want extra information about how to use tidy in conjunction with glm use `?tidy.glm`
 
 5. Install and load the `broom` package.
 
-6. Open the help file for `tidy()`. You probably need to search for `tidy.glm` as the `tidy()` functions can be applied to outputs from many other statistical functions. You will see that the first argument is a `glm` object. That is the results from the `glm()` function i.e. one of your `mod.g1` or `mod.g2`. To get odds ratios you need to set the `exponentiate` argument to `TRUE`. If you want to calculate the confidence intervals, you need to set the `conf.int` argument to `TRUE` as well.
-
-<details>
-  <summary>Solution</summary>
-  
-  
   ```R
-  ??broom::tidy.glm
-  # or
-  help(tidy.glm)
+  install.packages("broom")
   ```
-</details>
 
-7. Calculate odds ratios and confidence intervals for your `mod.g2` using the `tidy()` function.
+6. Now, extract odds ratios and confidence intervals for the model in question 4.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  tidy(mod.g2, exponentiate = TRUE, conf.int = TRUE)
+  mtcars %>%
+  glm(am ~ mpg + wt,
+  data = .,
+  family = "binomial") %>%  
+  tidy(exponentiate = TRUE, conf.int = TRUE)
   ```
 </details>
 
