@@ -322,23 +322,31 @@ The output from the `glm()` function gives effect estimates of log odds. Often i
 
 # If you have time: Survival Analysis
 
-In survival analysis we want to find variables associated with the time to some event (i.e. death, disease ocurrence etc.). We can use Kaplan-Meier curves to compare survival curves between groups and we can use Proportional Hazards Regression (also known as Cox Regression) to test for association with survival time. 
+In survival analysis we want to find variables associated with the time to some event (i.e. death, disease ocurrence etc.). We can use Kaplan-Meier curves to compare survival curves between groups and we can use Proportional Hazards Cox Regression to test for association with survival time. 
 
-Here we will be using the R package `survival`, and the dataset `ovarian` that comes with
-that package. The dataset contains survival data from a randomised trial comparing two treatments for ovarian cancer. We are going to study if the two treatments have different effect on survival.
+Here we will be using the R package `survival`, and the dataset `ovarian` that comes with the package. The dataset contains survival data from a randomized trial comparing two treatments for ovarian cancer. We are going to study if the two treatments have different effect on survival.
 
 1. Install and load the `survival` package.
 
-2. Open the help file for the dataset `ovarian` to see information about the content.
+  ```R
+  install.packages("survival")
+  library(survival)
+  ```
 
-3. Load the ovarian data using `data(ovarian)` and use the functions `head`, `str` and `summary` on the dataset `ovarian` to get an idea about what we are working with. 
+2. Get to know the dataset by typing `?ovarian` and use the function `head` on the dataset `ovarian`.
 
 4. Find out how many patients are included in the data.
 
-5. The variables `resid.ds`, `rx` and `ecog.ps` are binary variables, but
-they are stored as numeric (1/2). For the values to make sense we will
-recode them to factors. `rx` contains information of which treatment the
-patient had. Change them to factors with
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  nrow(ovarian)
+  ```
+</details>
+
+5. The variables `resid.ds`, `rx` and `ecog.ps` are binary variables, but they are stored as numeric (1s and 2s). For the values to make sense we will recode them to factors. `rx` contains information of which treatment the patient had. Change them to factors with
 
     ``` r
     ovarian$rx <- factor(ovarian$rx, 
@@ -353,21 +361,74 @@ Similarly change:
   - `ecog.ps` (patients´ performance) 1 -> good and
     2 -> bad
 
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  ovarian$resid.ds <- factor(ovarian$resid.ds, 
+                         levels = c("1", "2"), 
+                         labels = c("no", "yes"))
+
+  ovarian$ecog.ps <- factor(ovarian$ecog.ps, 
+                         levels = c("1", "2"), 
+                         labels = c("good", "bad"))
+  ```
+</details>
+
 ## Survival response
 
-The variable `futime` contains the survival/follow-up times for the patients and `fustat` contains information about event (1 = event, 0 = censored). In survival analysis the follow-up time together with the event status is the response variable. To do the analyses we need to combine these two variables into a survival object that we can use as response variable in our analyses. The `Surv()` function with time and event variable as arguments creates such an object (note that `Surv` is spelled with capital S). 
+The variable `futime` contains the follow-up time for the patients and `fustat` contains information about event and censoring status (1 = event, 0 = censored). In survival analysis the survival time together with the event status is the response variable. To do the analyses we need to create a survival object that we can use as a response variable in our analyses. This is done by using the Surv function with time and event variable as arguments.
 
-7. Use the `Surv()` function with follow-up time and event as arguments. Store this object in a variable named `surv`.
+7. Use the `Surv()` function with follow-up time (`futime`) and event (`fustat`) as arguments. Store this object in a variable named `surv`.
 
-8. A `+` behind survival times indicates censored data points. **_How many patients are censored?_**
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  surv <- Surv(ovarian$futime, ovarian$fustat)
+  ```
+</details>
+
+8. **_How many patients are censored?_**. HINT: Use the `table` function on the variable `fustat` and look for the number of zeroes.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  table(ovarian$fustat)
+
+  # 14 patients are censored
+  ```
+</details>
 
 ## Kaplan Meier Plots
 
 A Kaplan Meier plot is good visualization of the survival in the two treatment groups. The Kaplan Meier plot function needs a fitted model to create the plot and we will use a function called `survfit()` to fit the model. Check the help on the `survfit()` function for details.
 
-9. Fit a model with your `surv` variable as response and the treatment group from the `ovarian` data as predictor and store it as `mod.s1`.
+9. Fit a model with your `surv` variable as response and the treatment group from the `ovarian` data as predictor
 
-10. Create a simple Kaplan Meier plot Using the `plot()` function with `mod.s1` as only argument.
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  survfit(surv ~ rx, data=ovarian)
+  ```
+</details>
+
+10. Create a simple Kaplan Meier plot by piping the previous code from question 9 to the `plot` function
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  survfit(surv ~ rx, data=ovarian) %>%
+  plot
+  ```
+</details>
 
 
 11. To make more fancy Kaplan Meier plots, install and load the `survminer` package. This package has a function called `ggsurvplot` that makes Kaplan Meier plots.
