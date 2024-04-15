@@ -484,9 +484,11 @@ Kaplan Meier is a non-parametric method that is limited to study one factor vari
   ggforest(data=ovarian)
 
   ```
+</details>
+
 
 ***
 ### Home: [R programming](https://github.com/bcfgothenburg/VT24/wiki/R-programming) 
 ***
 
-_Developed by Malin Östensson, 2017. Edited by Maria Nethander, 2018_. Editer by Björn Andersson and Jari Martikainen, 2024.
+_Developed by Malin Östensson, 2017. Modified by Maria Nethander, 2018_. Modified by Björn Andersson and Jari Martikainen, 2024.
