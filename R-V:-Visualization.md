@@ -116,7 +116,7 @@ what is created by this line of code?
   ```R
   ggplot(PimaIndiansDiabetes2, 
          aes(x = glucose, y = pressure, color = diabetes)) + 
-  geom_point()
+    geom_point()
   ```
 </details>
 
@@ -128,8 +128,8 @@ what is created by this line of code?
 
   ```R
   ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure, color = diabetes))+ 
-  geom_point() + 
-  facet_grid(~ diabetes)
+    geom_point() + 
+    facet_grid(~ diabetes)
   ```
 </details>
 
@@ -150,10 +150,10 @@ A barplot is a staples diagram that shows the number of elements in different gr
   library(tidyverse)
   
   PimaIndiansDiabetes2 %>% 
-  mutate(HighBP = pressure > 90) %>% 
-  filter(!is.na(HighBP)) %>% 
-  ggplot(aes(x = HighBP)) + 
-  geom_bar()
+    mutate(HighBP = pressure > 90) %>% 
+    filter(!is.na(HighBP)) %>% 
+    ggplot(aes(x = HighBP)) + 
+    geom_bar()
   ```
 </details>
 
@@ -167,7 +167,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
   ```R
   ggplot(PimaIndiansDiabetes2, aes(x = diabetes,  y = glucose, fill = diabetes))+
-  geom_boxplot()
+    geom_boxplot()
   ```
 </details>
 
@@ -183,11 +183,11 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
   ```R
   library(ggsignif)
-  ggplot(PimaIndiansDiabetes2, aes(x = diabetes, y = glucose, fill = diabetes))+
-  geom_boxplot() +
-  geom_signif(comparisons = list(c("neg", "pos")), 
-              map_signif_level = FALSE, 
-              test="wilcox.test")
+  ggplot(PimaIndiansDiabetes2, aes(x = diabetes, y = glucose, fill = diabetes)) +
+    geom_boxplot() +
+    geom_signif(comparisons = list(c("neg", "pos")), 
+                map_signif_level = FALSE, 
+                test="wilcox.test")
   ```
 </details>
 
@@ -261,8 +261,8 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```R
   mine_heatmap <- ggplot(data = mine_long, 
                        mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
-  geom_tile() + xlab(label = "Sample") +
-  facet_grid(~ Depth)
+    geom_tile() + xlab(label = "Sample") +
+    facet_grid(~ Depth)
 
   mine_heatmap
   ```
@@ -277,8 +277,9 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```R
   mine_heatmap <- ggplot(data = mine_long, 
                        mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
-  geom_tile() + xlab(label = "Sample") +
-  facet_grid(~ Depth, scales = "free", space="free")
+    geom_tile() + 
+    xlab(label = "Sample") +
+    facet_grid(~ Depth, scales = "free", space="free")
 
   mine_heatmap
   ```
@@ -294,9 +295,9 @@ A barplot is a staples diagram that shows the number of elements in different gr
   mine_long$Sqrt.abundance <- sqrt(mine_long$Abundance)
   mine_heatmap <- ggplot(data = mine_long, 
                        mapping = aes(x = Sample.name, y = Class, fill = Sqrt.abundance)) +
-  geom_tile() +
-  xlab(label = "Sample") +
-  facet_grid(~ Depth, switch = "x", scales = "free_x", space = "free_x") 
+    geom_tile() +
+    xlab(label = "Sample") +
+    facet_grid(~ Depth, switch = "x", scales = "free_x", space = "free_x") 
 
   mine_heatmap
   ```
@@ -323,7 +324,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
   ```R
   library(pheatmap)
-  tmp<-mine.data[,-(1:3)] %>% t %>% sqrt
+  tmp <- mine.data[,-(1:3)] %>% t %>% sqrt
   ```
 </details>
 
@@ -334,7 +335,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
-  colnames(tmp)<-mine.data$Sample.name
+  colnames(tmp) <- mine.data$Sample.name
   ```
 </details>
 
@@ -426,7 +427,7 @@ so far.
   pc$x %>% 
   as.data.frame()
   ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
-  geom_point()
+    geom_point()
   ```
 </details>
 
@@ -440,8 +441,8 @@ so far.
   pc$x %>% 
   as.data.frame()
   ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
-  geom_point() +
-  theme_classic()
+    geom_point() +
+    theme_classic()
   ```
 </details>
 
