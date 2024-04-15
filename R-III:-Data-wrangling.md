@@ -381,4 +381,4 @@ Mastering the tidyverse toolbox will help you to do advanced data manipulations 
 ### Home: [R programming](https://github.com/bcfgothenburg/VT24/wiki/R-programming) 
 ***
 
-_Developed by Björn Andersson and Jari Martikainen 2023_
+_Developed by Björn Andersson and Jari Martikainen 2024_
