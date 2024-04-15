@@ -240,7 +240,7 @@ Here we will use the built-in dataset mtcars. The dataset consists of data from 
   lm(mpg ~ wt, data = mtcars) %>%
   summary
 
-  # The slope is -5.3445 which means that mpg decreases -5.3445 units for every 1-unit increase in wt
+  # The slope is -5.3445 which suggests that, on average, a one-unit increase in wt is associated with a 5.3445-unit decrease in mpg, assuming a linear relationship
   # Yes, there is a significant effect of weight on fuel consumption since p = 1.29e-10 is less than the significance level of 0.05
   ```
 </details>
