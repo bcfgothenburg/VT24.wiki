@@ -52,7 +52,7 @@ what is created by this line of code?
   
   ```R
   ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes))+
-  geom_histogram(aes(alpha = 0.3)) 
+    geom_histogram(aes(alpha = 0.3)) 
   ```
 </details>
 
@@ -62,7 +62,7 @@ what is created by this line of code?
   
   ```R
   ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes))+
-  geom_density(alpha = 0.3)
+    geom_density(alpha = 0.3)
   ```
 </details>
 
@@ -77,7 +77,7 @@ what is created by this line of code?
 
   ```R
   ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure))+ 
-  geom_point()
+    geom_point()
   ```
 </details>
 
@@ -89,10 +89,10 @@ what is created by this line of code?
 
   ```R
   pp <- ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure))+ 
-  geom_point() +
-  xlab("Plasma Glucose Concentration") +
-  ylab("Diastolic blood pressure(mm Hg)")
-  pp
+    geom_point() +
+    xlab("Plasma Glucose Concentration") +
+    ylab("Diastolic blood pressure(mm Hg)")
+    pp
   ```
 </details>
 
