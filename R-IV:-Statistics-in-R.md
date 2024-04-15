@@ -305,7 +305,7 @@ The output from the `glm()` function gives effect estimates of log odds. Often i
   install.packages("broom")
   ```
 
-6. Now, extract odds ratios and confidence intervals for the model in question 4.
+6. Now, extract odds ratios and confidence intervals for the model in exercise 4.
 
 <details>
   <summary>Solution</summary>
@@ -346,15 +346,15 @@ Here we will be using the R package `survival`, and the dataset `ovarian` that c
   ```
 </details>
 
-5. The variables `resid.ds`, `rx` and `ecog.ps` are binary variables, but they are stored as numeric (1s and 2s). For the values to make sense we will recode them to factors. `rx` contains information of which treatment the patient had. Change them to factors with
+5. The variables `resid.ds`, `rx` and `ecog.ps` are binary variables, but they are stored as numeric (1s and 2s). For the values to make sense we will recode them to factors. `rx` contains information of which treatment the patient had. Create a new variable, `rx_cat`, within the dataset by changing them to factors with
 
     ``` r
-    ovarian$rx <- factor(ovarian$rx, 
-                         levels = c("1", "2"), 
-                         labels = c("A", "B"))
+    ovarian$rx_cat <- factor(ovarian$rx, 
+                             levels = c("1", "2"), 
+                             labels = c("A", "B"))
     ```
 
-Similarly change:
+Similarly recode resid.ds to `resid_cat` and ecog.ps to `ecog_cat` according to the specification below:
 
   - `resid.ds` (regression of tumors) 1 -> no and
     2 -> yes
@@ -366,11 +366,11 @@ Similarly change:
   
   
   ```R
-  ovarian$resid.ds <- factor(ovarian$resid.ds, 
+  ovarian$resid_cat <- factor(ovarian$resid.ds, 
                          levels = c("1", "2"), 
                          labels = c("no", "yes"))
 
-  ovarian$ecog.ps <- factor(ovarian$ecog.ps, 
+  ovarian$ecog_cat <- factor(ovarian$ecog.ps, 
                          levels = c("1", "2"), 
                          labels = c("good", "bad"))
   ```
@@ -408,50 +408,85 @@ The variable `futime` contains the follow-up time for the patients and `fustat` 
 
 A Kaplan Meier plot is good visualization of the survival in the two treatment groups. The Kaplan Meier plot function needs a fitted model to create the plot and we will use a function called `survfit()` to fit the model. Check the help on the `survfit()` function for details.
 
-9. Fit a model with your `surv` variable as response and the treatment group from the `ovarian` data as predictor
+9. Fit a model with your `surv` object as response and group variable `rx_cat` from the `ovarian` data as predictor
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  survfit(surv ~ rx, data=ovarian)
+  survfit(surv ~ rx_cat, data=ovarian)
+  # Note that a shorter way is to specify the Surv object within the survfit call:
+  # survfit(Surv(futime, fustat) ~ rx_cat, data=ovarian)
   ```
 </details>
 
-10. Create a simple Kaplan Meier plot by piping the previous code from question 9 to the `plot` function
+10. Create a simple Kaplan Meier plot by piping the previous code from exercise 9 to the `plot` function
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  survfit(surv ~ rx, data=ovarian) %>%
+  survfit(surv ~ rx_cat, data=ovarian) %>%
   plot
   ```
 </details>
 
 
-11. To make more fancy Kaplan Meier plots, install and load the `survminer` package. This package has a function called `ggsurvplot` that makes Kaplan Meier plots.
+11. The plot in exercise 10 is not visually appealing and not informative. To make better Kaplan Meier plots, install and load the `survminer` package. This package contains the function `ggsurvplot` to plot Kaplan Meier curve.
 
-12. Use the `ggsurvplot` function with the object `mod.s1` as first argument. Also add the arguments `data = ovarian` and `pval = TRUE`. **_Is there any significant difference in survival when comparing the two treatments?_**
+  ```R
+  install.packages("survminer")
+  library(survminer)
+  ```
+
+12. Create a Kaplan Meier plot by piping the code from exercise 9 to the `ggsurvplot` function. To display a p-value within the plot, add the argument `pval = TRUE` within the `ggsurvplot` function. **_Which treatment is better and is the difference statistically significant?_**
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  survfit(surv ~ rx_cat, data=ovarian) %>%
+  ggsurvplot(pval=TRUE)
+
+  # Treatment B is better but not significantly better since p > 0.05 (p = 0.3)
+  ```
+</details>
 
 ## Cox regression
 
-With KM we can only look at one (factor) variable at the time. To study several variables effect on survival simultaneously we can use Cox Proportional hazard regression.
+Kaplan Meier is a non-parametric method that is limited to study one factor variable at the time. An alternative to this is the Cox proportional hazards regression which is a semi-parametric method for which both factors and continuous can be included in the model. This makes it possible to adjust for certain (confounding) variables.
 
-First make a new variable where we categorize the patients into young and old with:
+13. Use the `coxph()` function to make a Cox regression. Let your `surv` object be response and add the predictors `rx_cat` and `ecog_cat` and pipe it to the function `tidy` from the `broom` package similar to what we did in exercise 6 under Logistic regression. Set the arguments `exponentiate = TRUE` and `conf.int = TRUE` so that it outputs hazard ratios and matching confidence intervals. **What is the p-value for rx_cat after adjusting for ecog_cat?**
 
-    ```r
-    ovarian$age_group <- factor(ifelse(ovarian$age>=50, "old", "young"), 
-                                levels = c("young", "old"))
-    ```
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  coxph(surv ~ rx_cat + ecog_cat, data=ovarian) %>%
+  tidy(exponentiate=TRUE, conf.int=TRUE)
 
-13. Use the `coxph()` function to make a Cox regression. Let your `surv` object be response and add the predictors `rx`, `resid.ds`, `age_group` and `ecog.ps`. Save this into the variable `mod.s2`. Use the `summary()` function to look at the results. Hazard ratios and their confidence intervals are given as *exp(coef)*,  *lower .95* and *upper .95*. 
+  # The rx_cat variable is not statistically significant at the significance level 0.05 (p = 0.325)
 
-14. You can get a nice visualization of the results using the function `ggforest` with `mod.s2` as first argument and `data=ovarian` as additional argument. **_Was there any significant difference between the two treatment groups? _**
+  ```
+</details>
+
+14. One way to display the results from a Cox proportional hazards regression is to visualize them using forestplot. This could be done by using the function `ggforest` from the package `survminer`. Replace the code after the last pipe in the previous exercise with `ggforest(data=ovarian)`
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  coxph(surv ~ rx_cat + ecog_cat, data=ovarian) %>%
+  ggforest(data=ovarian)
+
+  ```
 
 ***
 ### Home: [R programming](https://github.com/bcfgothenburg/VT24/wiki/R-programming) 
 ***
 
-_Developed by Malin Östensson, 2017. Edited by Maria Nethander, 2018_
+_Developed by Malin Östensson, 2017. Edited by Maria Nethander, 2018_. Editer by Björn Andersson and Jari Martikainen, 2024.
