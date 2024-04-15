@@ -92,7 +92,7 @@ what is created by this line of code?
     geom_point() +
     xlab("Plasma Glucose Concentration") +
     ylab("Diastolic blood pressure(mm Hg)")
-    pp
+  pp
   ```
 </details>
 
