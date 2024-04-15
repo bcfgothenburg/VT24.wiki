@@ -250,7 +250,7 @@ The `apply()` function takes for example a data frame or matrix as first argumen
 
     ```R
     # The data we want to use can be accessed through:
-    data[,:ncol(data)]
+    data[,2:ncol(data)]
     # The input margin to apply should be set to 2, since we want to do our operations on the columns 
     ```
     </details>
