@@ -9,7 +9,6 @@ Exercises for the course:
   * [Data wrangling](https://github.com/bcfgothenburg/VT24/wiki/R-III:-Data-wrangling) 
   * [Statistics in R](https://github.com/bcfgothenburg/VT24/wiki/R-IV:-Statistics-in-R) 
   * [Visualization](https://github.com/bcfgothenburg/VT24/wiki/R-V:-Visualization) 
-  * [If You Have Time: Tidyverse Exercise](https://github.com/bcfgothenburg/VT24/wiki/R-IV:-Tidyverse) 
 
 
 ***
