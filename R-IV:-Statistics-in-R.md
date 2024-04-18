@@ -103,7 +103,7 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
   )
   ```
 
-  The function tells us we should have at 63.76561 samples in each group, which we round up to 64.
+  The function tells us we should have 63.76561 samples in each group, which we round up to 64.
 
   6. Now create a sample size vector containing all numbers that are multiples of 5 between 5 and 100 (i.e 5, 10, 15, ..., 100) by defining the object `sample_size <- seq(5, 100, by = 5)`. Then call the `pwr.t.test()` function with the arguments `d = 0.5`, `n = sample_size`, `sig.level = 0.05`, `type = "two.sample"`, `alternative = "two.sided"` and store the result in an object named `power_data`
 
