@@ -288,7 +288,7 @@ For binary outcome we can use logistic regression which can be performed using t
   
   ```R
   mtcars %>%
-  glm(heavy ~ mpg + hp,
+  glm(am ~ mpg + wt,
   data = .,
   family = "binomial") %>%  
   summary()
