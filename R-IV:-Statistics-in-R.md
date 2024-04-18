@@ -323,7 +323,7 @@ The output from the `glm()` function gives effect estimates of log odds. Often i
 
 One can use a likelihood ratio test to test if the updated model is significantly better than the previous one. This is done by giving two fitted models as argument to the `anova()` function, i.e. `anova(mod0, mod, test="LRT")`.
 
-7. Use the `anova()` function to test if the model from exercise 1 is significantly better than the model from exercise 4.
+7. Use the `anova()` function to test if the model from exercise 4 is significantly better than the model from exercise 1.
 
 <details>
   <summary>Solution</summary>
