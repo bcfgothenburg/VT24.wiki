@@ -321,9 +321,9 @@ The output from the `glm()` function gives effect estimates of log odds. Often i
   ```
 </details>
 
-One can use a likelihood ratio test to test if the updated model is significantly better than the previous one. This is done by giving two fitted models as argument to the `anova()` function, i.e. `anova(mod0, mod, test="LRT")`.
+One can use a likelihood ratio test to test if a relatively more complex model is significantly better than a simpler model. This is done by giving two fitted models as argument to the `anova()` function, i.e. `anova(mod0, mod1, test="LRT")`.
 
-7. Use the `anova()` function to test if the model from exercise 4 is significantly better than the model from exercise 1.
+7. Use the `anova()` function to test if the more complex model from exercise 4 is significantly better than the simpler model from exercise 1.
 
 <details>
   <summary>Solution</summary>
@@ -344,7 +344,8 @@ One can use a likelihood ratio test to test if the updated model is significantl
 
   anova(mod0, mod1, test = "LRT")
 
-  # The variable wt significantly improves the model's ability to predict if a car has automatic or manual transmission
+  # The variable wt significantly (p=0.0004089) improves the model's ability to 
+  # predict if a car has automatic or manual transmission
   ```
 </details>
 
