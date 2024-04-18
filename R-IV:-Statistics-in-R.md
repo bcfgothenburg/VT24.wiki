@@ -87,7 +87,7 @@ We are going to compare the length of odontoblasts in guinea pigs which had thei
 
 ## Power of a two-sample t-test
 
-Here we will demonstrate how to conduct a power calculation for a two-sample t-test. We will use the `pwr` package. You can read more about it, and see examples of how to use it, here. Without diving too much into details, we will calculate what sample size is needed to detect an medium effect size of `d=0.5` at the significance level 0.05 and with power 0.80.
+Here we will demonstrate how to conduct a power calculation for a two-sample t-test. We will use the `pwr` package. See the [vignette](https://cran.r-project.org/web/packages/pwr/vignettes/pwr-vignette.html) to learn more about it and for examples of how to use it. Without diving too much into details, we will calculate what sample size is needed to detect an medium effect size of `d=0.5` at the significance level 0.05 and with power 0.80.
 
   
   ```R
