@@ -323,7 +323,7 @@ The output from the `glm()` function gives effect estimates of log odds. Often i
 
 One can use a likelihood ratio test to test if a relatively more complex model is significantly better than a simpler model. This is done by specifying the two fitted models as two separate arguments to the `anova()` function together with the third argument `test="LRT"`, i.e. `anova(mod0, mod1, test="LRT")`.
 
-7. Use the `anova()` function to test if the more complex model from exercise 4 is significantly better than the simpler model from exercise 1. HINT: Start by storing the models in objects called `mod0` and `mod1` and then call the `anova()` with them as two separate arguments together with the third argument `test="LRT"`.
+7. Use the `anova()` function to test if the more complex model from exercise 4 is significantly better than the simpler model from exercise 1. HINT: Start by storing the models in objects called `mod0` and `mod1` and then call the `anova()` function with them as two separate arguments together with the third argument `test="LRT"`.
 
 <details>
   <summary>Solution</summary>
