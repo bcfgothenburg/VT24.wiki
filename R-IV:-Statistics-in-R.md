@@ -320,6 +320,33 @@ The output from the `glm()` function gives effect estimates of log odds. Often i
   ```
 </details>
 
+One can use a likelihood ratio test to test if the updated model is significantly better than the previous one. This is done by giving two fitted models as argument to the `anova()` function, i.e. `anova(mod0, mod, test="LRT")`.
+
+7. Use the `anova()` function to test if the model from exercise 1 is significantly better than the model from exercise 4.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  mod0 <- mtcars %>%
+    glm(am ~ mpg,
+    data = .,
+    family = "binomial")
+
+
+  mod1 <- mtcars %>%
+    glm(am ~ mpg + wt,
+    data = .,
+    family = "binomial")
+
+
+  anova(mod0, mod1, test = "LRT")
+
+  # The variable wt significantly improves the model's ability to predict if a car has automatic or manual transmission
+  ```
+</details>
+
 # If you have time: Survival Analysis
 
 In survival analysis we want to find variables associated with the time to some event (i.e. death, disease ocurrence etc.). We can use Kaplan-Meier curves to compare survival curves between groups and we can use Proportional Hazards Cox Regression to test for association with survival time. 
