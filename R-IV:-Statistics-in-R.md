@@ -85,6 +85,59 @@ We are going to compare the length of odontoblasts in guinea pigs which had thei
   ```
 </details>
 
+## Power of a two-sample t-test
+
+Here we will demonstrate how to conduct a power calculation for a two-sample t-test. We will use the `pwr` package. You can read more about it, and see examples of how to use it, here. Without diving too much into details, we will calculate what sample size is needed to detect an medium effect size of `d=0.5` at the significance level 0.05 and with power 0.80.
+
+  
+  ```R
+  install.packages("pwr")
+  library(pwr)
+
+  pwr.t.test(
+    d = 0.5, 
+    pwr = 0.8,
+    sig.level = 0.05, 
+    type = "two.sample", 
+    alternative = "two.sided"
+  )
+  ```
+
+  The function tells us we should have at 63.76561 samples in each group, which we round up to 64.
+
+  6. Now create a sample size vector containing all numbers that are multiples of 5 between 5 and 100 (i.e 5, 10, 15, ..., 100) by defining the object `sample_size <- seq(5, 100, by = 5)`. Then call the `pwr.t.test()` function with the arguments `d = 0.5`, `n = sample_size`, `sig.level = 0.05`, `type = "two.sample"`, `alternative = "two.sided"` and store the result in an object named `power_data`
+
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  power_data <- pwr.t.test(
+    d = 0.5, 
+    n = sample_size, 
+    sig.level = 0.05, 
+    type = "two.sample", 
+    alternative = "two.sided"
+  )
+
+  power_data
+
+  # power_data contains the power for all sample sizes in the sample_size vector
+  ```
+</details>
+
+7. Now call the `plot()` function with `x = power_data$n` and `y = power_data$power` as arguments together with the third argument `type = "b"`
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  plot(x = power_data$n, y = power_data$power, type = "b")
+  ```
+</details>
+
 # ANOVA
 
 Here we continue with the same dataset as in the previous part. Above we compared the two types of supplements. Here we will instead compare the length of odontoblasts between the three different doses (0.5, 1.0 and 2.0 mg/d). Which dose has the highest effect on the growth of odontoblasts?
