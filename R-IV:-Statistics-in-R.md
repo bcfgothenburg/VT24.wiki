@@ -276,7 +276,8 @@ For binary outcome we can use logistic regression which can be performed using t
   
   
   ```R
-  Yes, there is a significant association between mpg and if the car is automatic since p = 0.00751 is less than the significance level of 0.05
+  Yes, there is a significant association between mpg and if the car is automatic since 
+  p = 0.00751 is less than the significance level of 0.05
   ```
 </details>
 
