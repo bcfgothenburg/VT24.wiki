@@ -150,6 +150,8 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
     y = power_data$power, 
     type = "b"
   )
+
+  grid()  # this function is called to add grid lines to the plot
   ```
 </details>
 
