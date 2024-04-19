@@ -113,6 +113,8 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
   
   
   ```R
+  sample_size <- seq(5, 100, by = 5)
+
   power_data <- pwr.t.test(
     d = 0.5, 
     n = sample_size, 
