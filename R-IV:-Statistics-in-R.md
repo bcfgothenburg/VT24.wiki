@@ -138,7 +138,7 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
   ```
 </details>
 
-7. Now call the `plot()` function with `x = power_data$n` and `y = power_data$power` as arguments together with the third argument `type = "b"`
+7. Now call the `plot()` function with `x = power_data$n` and `y = power_data$power` as arguments together with the third argument `type = "b"` to generate a power curve for the sample sizes.
 
 <details>
   <summary>Solution</summary>
