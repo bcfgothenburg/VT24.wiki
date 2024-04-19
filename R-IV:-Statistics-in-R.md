@@ -145,7 +145,11 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
   
   
   ```R
-  plot(x = power_data$n, y = power_data$power, type = "b")
+  plot(
+    x = power_data$n, 
+    y = power_data$power, 
+    type = "b"
+  )
   ```
 </details>
 
