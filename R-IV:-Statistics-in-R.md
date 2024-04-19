@@ -124,6 +124,17 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
   power_data
 
   # power_data contains the power for all sample sizes in the sample_size vector
+
+  # An alternative (shorter) way is to specify n = seq(5, 100, by = 5) directly 
+  # within the pwr.t.test call:
+
+  power_data <- pwr.t.test(
+    d = 0.5, 
+    n = seq(5, 100, by = 5), 
+    sig.level = 0.05, 
+    type = "two.sample", 
+    alternative = "two.sided"
+  )
   ```
 </details>
 
