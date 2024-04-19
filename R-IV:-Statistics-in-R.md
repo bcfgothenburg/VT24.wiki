@@ -123,9 +123,7 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
     alternative = "two.sided"
   )
 
-  power_data
-
-  # power_data contains the power for all sample sizes in the sample_size vector
+  power_data # contains the power for all sample sizes in the sample_size vector
 
   # An alternative (shorter) way is to specify n = seq(5, 100, by = 5) directly 
   # within the pwr.t.test call:
