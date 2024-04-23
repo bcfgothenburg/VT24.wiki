@@ -5,24 +5,16 @@ _Course: VT24 R programming (SC00035)_
 
 ## Install packages
 
-1. In this exercise we will work mainly with the R package ggplot2. Start by installing and loading this package.
+1. In this exercise we will work mainly with the R package ggplot2. Start by loading the `tidyverse` collection of packages which contains `ggplot2` 
 
 ```R
-install.packages("ggplot2")
-library(ggplot2)
+library(tidyverse)
 ```
 
-2. During this exercise we will work with the data set
-    `PimaIndiansDiabetes2`. This is a data frame that is included in the
-    R package `mlbench`, first install and load the package into R. Spend
-    a few minutes to get familiar with the data set using the `help()`
-    function and the `head()` function
+2. During this exercise we will work with the data set `PimaIndiansDiabetes2`. This data can be downloaded from our github page with the code below. Spend a few minutes to get familiar with the data set using the `head()` function and the `str()` function
 
 ```R
-library(mlbench)
-data(PimaIndiansDiabetes2) 
-help("PimaIndiansDiabetes2")
-
+PimaIndiansDiabetes2 <- read_tsv("https://raw.githubusercontent.com/bcfgothenburg/VT24/main/PimaIndiansDiabetes2.txt")
 
 head(PimaIndiansDiabetes2)
 ```
