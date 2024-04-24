@@ -71,7 +71,7 @@ You can use the function `ncol()` to find out the number of columns in your data
   
   
   ```R
-  for (i in 2:ncol(data) {
+  for (i in 2:ncol(data)) {
     # Here is where the content of the loop will be
   }
   ```
