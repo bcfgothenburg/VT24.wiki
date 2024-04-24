@@ -362,7 +362,7 @@ Calculate the mean Body Mass Index (BMI) in kg/m^2, for males and females separa
 
     ### R code
     library("gcookbook")
-    data(heighweigh)
+    data(heightweigh)
 
     length_m<-(heightweight$heightIn*2.54)/100
     weight_kg<-heightweight$weightLb*0.453592
