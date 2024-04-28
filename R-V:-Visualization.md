@@ -30,6 +30,17 @@ what is created by this line of code?
 
 4. Now add aesthetics for `glucose` for ``x`` and `pressure` for ``y``, _**what changed?**_
 
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes))
+
+  # a plotting area appears without any data points
+  ```
+</details>
+
 ## Histograms
 
 5.  The `PimaIndians2` data set has nine columns, Use the `ggplot()`
