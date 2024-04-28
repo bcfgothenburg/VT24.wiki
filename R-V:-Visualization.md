@@ -59,8 +59,7 @@ what is created by this line of code?
   ```
 </details>
 
-    1. make another histogram where you color the bars by diabetes status (using the aes `fill`). Within the `geom` for histogram, specify `alpha=0.3`, **_what happens when you do this?_**
-    2. next, instead of a histogram, make a density plot using `geom_density`, use the same setting for `alpha`.
+6. make another histogram where you color the bars by diabetes status (using the aes `fill`). Within the `geom` for histogram, specify `alpha=0.3`, **_what happens when you do this?_**
 
 <details>
   <summary>Solution</summary>
@@ -71,6 +70,9 @@ what is created by this line of code?
     geom_histogram(aes(alpha = 0.3)) 
   ```
 </details>
+
+
+7. Next, instead of a histogram, make a density plot using `geom_density`, use the same setting for `alpha`.
 
 <details>
   <summary>Solution</summary>
@@ -85,7 +87,7 @@ what is created by this line of code?
 
 ## Scatterplots
 
-6. Now make a scatterplot with `ggplot`, give the `aes()` function two vectors as argument instead: `glucose` on the x-axis and `pressure` on the y-axis.
+8. Now make a scatterplot with `ggplot`, give the `aes()` function two vectors as argument instead: `glucose` on the x-axis and `pressure` on the y-axis.
 
 <details>
   <summary>Solution</summary>
@@ -97,7 +99,7 @@ what is created by this line of code?
   ```
 </details>
 
-7. The plot function uses the column names from the data frame as labels for the axis. Usually you want to write something that is more informative here. Add the layers `xlab` and `ylab` to your plot code, to set the labels to "Plasma Glucose Concentration" and "Diastolic blood pressure(mm Hg)" instead.
+9. The plot function uses the column names from the data frame as labels for the axis. Usually you want to write something that is more informative here. Add the layers `xlab` and `ylab` to your plot code, to set the labels to "Plasma Glucose Concentration" and "Diastolic blood pressure(mm Hg)" instead.
 
 <details>
   <summary>Solution</summary>
@@ -112,7 +114,7 @@ what is created by this line of code?
   ```
 </details>
 
-8. You can also add a title to the plot using the `ggtitle` layer. Add the layer `ggtitle()` to your plot code, to give your plot the header: "Scatter plot of Pima Indians data".
+10. You can also add a title to the plot using the `ggtitle` layer. Add the layer `ggtitle()` to your plot code, to give your plot the header: "Scatter plot of Pima Indians data".
 
 <details>
   <summary>Solution</summary>
@@ -123,7 +125,7 @@ what is created by this line of code?
   ```
 </details>
 
-9. Next, color the points by if the subjects have diabetes or not.
+11. Next, color the points by if the subjects have diabetes or not.
 
 <details>
   <summary>Solution</summary>
@@ -136,7 +138,7 @@ what is created by this line of code?
   ```
 </details>
 
- 10. Now instead of color by diabetes status, make the plot with facets 
+ 12. Now instead of color by diabetes status, make the plot with facets 
 
 <details>
   <summary>Solution</summary>
@@ -153,7 +155,7 @@ what is created by this line of code?
 
 A barplot is a staples diagram that shows the number of elements in different groups. We will create a barplot that shows how many individuals that have a blood pressure larger than 90, and how many are below.
 
-11. Use the package `tidyverse` and the function `mutate()` to calculate which
+13. Use the package `tidyverse` and the function `mutate()` to calculate which
     of the subjects have high vs low blood pressure as mentioned above,
     create a new variable named `HighBP`. Then create a barplot of this
     variable with ggplot.
@@ -175,7 +177,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 ## Boxplot 
 
-12. Make a boxplot of glucose, grouped by diabetes status, color the boxes by diabetes status.
+14. Make a boxplot of glucose, grouped by diabetes status, color the boxes by diabetes status.
 
 <details>
   <summary>Solution</summary>
@@ -187,7 +189,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-13. Install and load the R package `ggsignif`. Next add the geom
+15. Install and load the R package `ggsignif`. Next add the geom
     `geom_signif()` to add a p-value for comparing the glucose level of
     the diabetics to the glucose level of the non-diabetics, by using a
     Mann-Whitney or Wilcoxon test. Check the help of `geom_signif()` for
@@ -209,7 +211,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 ## Heatmaps
 
-14. In this exercise we will use another dataset. The code below will
+16. In this exercise we will use another dataset. The code below will
     create a folder called `data`, and download the dataset to that
     folder.
 
@@ -220,7 +222,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
                   destfile = "data/mine-data.csv")
     ```
 
-15. read the data into R using a suitable function. Check the properties
+17. read the data into R using a suitable function. Check the properties
     of the datasets using e.g. `str()`.
 
 <details>
@@ -233,7 +235,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-16. Next, we will use the function `pivot_longer()`, included in the
+18. Next, we will use the function `pivot_longer()`, included in the
     `tidyr` package (and hence also the `tidyverse` package), to change
     the format of the dataset from a wide to a long format. Instead of
     one column for each bacteria, we want one column with bacteria name
@@ -250,7 +252,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 </details>
 
 
-17. Now we will make a heatmap using `ggplot`. For this we use the geom
+19. Now we will make a heatmap using `ggplot`. For this we use the geom
     `geom_tile`, put sample names on the x-axis and bacteria class on
     the y-axis. Fill the tiles based on the abundance values.
 
@@ -268,7 +270,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-18. The variable `Depth` has 3 different values. Now make the heatmap into a faceted using `facet_grid` 
+20. The variable `Depth` has 3 different values. Now make the heatmap into a faceted using `facet_grid` 
 
 <details>
   <summary>Solution</summary>
@@ -284,7 +286,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-19. In the faceted heatmap you see that you have some empty columns, because those don't have values in those groups. One way of only showing the columns that contain values is to add the parameters `scales = "free", space="free"` to the `facet_grid()` layer.
+21. In the faceted heatmap you see that you have some empty columns, because those don't have values in those groups. One way of only showing the columns that contain values is to add the parameters `scales = "free", space="free"` to the `facet_grid()` layer.
 
 <details>
   <summary>Solution</summary>
@@ -301,7 +303,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-20. Make a transformation of the Abundance values by taking the square root, using the function `sqrt()`. Repeat the heatmap above by using the transformed values instead. 
+22. Make a transformation of the Abundance values by taking the square root, using the function `sqrt()`. Repeat the heatmap above by using the transformed values instead. 
 
 <details>
   <summary>Solution</summary>
@@ -319,7 +321,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-21. Now also add the color scale in the heatmap using `scale_fill_gradient()`, define the parameters `low = "#FFFFFF", high = "#012345"` so the low values will be white and the high values will be dark blue.
+23. Now also add the color scale in the heatmap using `scale_fill_gradient()`, define the parameters `low = "#FFFFFF", high = "#012345"` so the low values will be white and the high values will be dark blue.
 
 <details>
   <summary>Solution</summary>
@@ -332,7 +334,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-23. Now instead of using `ggplot` we will use another package for heatmaps, `pheatmap`. First install and load this package. Extract the columns with bacteria abundance from the original dataset, transpose the new matrix and transform the values with a `sqrt()`.
+24. Now instead of using `ggplot` we will use another package for heatmaps, `pheatmap`. First install and load this package. Extract the columns with bacteria abundance from the original dataset, transpose the new matrix and transform the values with a `sqrt()`.
 
 <details>
   <summary>Solution</summary>
@@ -344,7 +346,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-24. The new matrix has samples as columns and bacterias as rows. Now use the column `Sample.name` in the original data.frame to set the column names in the new matrix.
+25. The new matrix has samples as columns and bacterias as rows. Now use the column `Sample.name` in the original data.frame to set the column names in the new matrix.
 
 <details>
   <summary>Solution</summary>
@@ -355,7 +357,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-25. Create a heatmap of this new matrix using the function `pheatmap()`. 
+26. Create a heatmap of this new matrix using the function `pheatmap()`. 
 
 <details>
   <summary>Solution</summary>
@@ -366,7 +368,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details> 
 
-26. We might want to add some annotation to the plot. Create a data.frame with one column named `Depth` containing values from the column `Depth` in the original data.frame. Also set the rownames of your annotation data.frame to the values in the column `Sample.name`
+27. We might want to add some annotation to the plot. Create a data.frame with one column named `Depth` containing values from the column `Depth` in the original data.frame. Also set the rownames of your annotation data.frame to the values in the column `Sample.name`
 
 <details>
   <summary>Solution</summary>
@@ -378,7 +380,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-27. Now make a new heatmap adding the column annotation using the `annotation_col` argument in `pheatmap()`.
+28. Now make a new heatmap adding the column annotation using the `annotation_col` argument in `pheatmap()`.
 
 <details>
   <summary>Solution</summary>
@@ -393,7 +395,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 # Principal Component Analysis (PCA)
 Now we will do a PCA plot of the same data. To do that we need to have bacterias as columns and samples as rows, and still have the `sqrt`-transformation
 
-27. To start we need to calculate the principal components. This is done in a function called `prcomp()`. This function takes a numerical data frame as input. Calculate the prinicipal components for the numerical columns in the data using the `prcomp()` function. Store them in a variable called `pc`.
+29. To start we need to calculate the principal components. This is done in a function called `prcomp()`. This function takes a numerical data frame as input. Calculate the prinicipal components for the numerical columns in the data using the `prcomp()` function. Store them in a variable called `pc`.
 
 <details>
   <summary>Solution</summary>
@@ -404,7 +406,7 @@ Now we will do a PCA plot of the same data. To do that we need to have bacterias
   ```
 </details>
 
-28. Plot your ``pc`` variable with the plot function. Set ``type="b"``. This plots the variances of the principal components. You can see that the variance is large for the first PC and decreases for every PC.
+30. Plot your ``pc`` variable with the plot function. Set ``type="b"``. This plots the variances of the principal components. You can see that the variance is large for the first PC and decreases for every PC.
 
 <details>
   <summary>Solution</summary>
@@ -415,7 +417,7 @@ Now we will do a PCA plot of the same data. To do that we need to have bacterias
   ```
 </details>
 
-29. Your ``pc`` variable contains a lot of information. It is neither a
+31. Your ``pc`` variable contains a lot of information. It is neither a
 vector, a data frame, a matrix or any of the other classes we have seen
 so far.
 
@@ -423,7 +425,7 @@ so far.
 
     2. Write ``names(pc)`` in your console to find out what `pc` contains.
 
-30. The prinicpal components are found in the matrix `pc$x`. We can plot
+32. The prinicpal components are found in the matrix `pc$x`. We can plot
     them in a score plot.
 
     1.  Take a look at the matrix `pc$x` using `head()` to find out how
@@ -447,7 +449,7 @@ so far.
   ```
 </details>
 
-31. Change the theme of the PCA plot to `theme_classic` by adding the layer `theme_classic()`
+33. Change the theme of the PCA plot to `theme_classic` by adding the layer `theme_classic()`
 
 <details>
   <summary>Solution</summary>
