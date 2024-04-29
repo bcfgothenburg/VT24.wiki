@@ -357,7 +357,7 @@ summary(df2)
   ```
 </details>
 
-**E12.** If we want to plot each individual separately, we can use faceting which creates small multiples each showing a different subset of the data. This is achieved by piping the previous code to `facet_wrap(vars(ID))`
+**E12.** If we want to plot each individual separately, we can use faceting which creates small multiples each showing a different subset of the data. This is achieved by piping adding the layer `facet_wrap(vars(ID))` to the previous code
 
 <details>
   <summary>Solution</summary>
