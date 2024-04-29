@@ -226,8 +226,8 @@ summary(df2)
   
   ```R
   df_joined <- df1 %>%
-  left_join(df2, 
-            by=c("id"="id", "sex"="gender"))
+    left_join(df2, 
+              by=c("id"="id", "sex"="gender"))
   ```
 </details>
 
@@ -239,9 +239,9 @@ summary(df2)
   
   ```R
   df_joined %>%
-  ggplot(aes(factor(clin_diabetes), lab_ins)) +
-  geom_boxplot() +
-  theme_classic()
+    ggplot(aes(factor(clin_diabetes), lab_ins)) +
+    geom_boxplot() +
+    theme_classic()
   ```
 </details>
 
@@ -253,11 +253,11 @@ summary(df2)
   
   ```R
   df1 %>%
-  left_join(df2, 
-            by=c("id"="id", "sex"="gender")) %>%
-  ggplot(aes(factor(clin_diabetes), lab_ins)) +
-  geom_boxplot() +
-  theme_classic()
+    left_join(df2, 
+              by=c("id"="id", "sex"="gender")) %>%
+    ggplot(aes(factor(clin_diabetes), lab_ins)) +
+    geom_boxplot() +
+    theme_classic()
   ```
 </details>
 
@@ -268,7 +268,7 @@ summary(df2)
   
   ```R
   df_joined %>%
-  select(where(is.numeric))
+    select(where(is.numeric))
   ```
 </details>
 
@@ -289,8 +289,8 @@ summary(df2)
   
   ```R
   df_joined %>%
-  select(where(is.numeric)) %>%
-  summarise(across(everything(), list(mean=mean, sd=sd)))
+    select(where(is.numeric)) %>%
+    summarise(across(everything(), list(mean=mean, sd=sd)))
   ```
 </details>
 
@@ -302,7 +302,7 @@ summary(df2)
   
   ```R
   df_joined %>%
-  summarise(across(where(is.numeric), list(mean=mean, sd=sd)))
+    summarise(across(where(is.numeric), list(mean=mean, sd=sd)))
   ```
 </details>
 
@@ -348,12 +348,12 @@ summary(df2)
   
   ```R
     dfw %>%
-    pivot_longer(cols = Weight_1yr:Weight_3yr, names_to="Weight", values_to="kg") %>%
-    mutate(timepoint = parse_number(Weight)) %>%
-    ggplot(aes(timepoint, kg, col=factor(ID), group=factor(ID))) +
-    geom_point() + 
-    geom_line() +
-    theme_classic()
+      pivot_longer(cols = Weight_1yr:Weight_3yr, names_to="Weight", values_to="kg") %>%
+      mutate(timepoint = parse_number(Weight)) %>%
+      ggplot(aes(timepoint, kg, col=factor(ID), group=factor(ID))) +
+      geom_point() + 
+      geom_line() +
+      theme_classic()
   ```
 </details>
 
@@ -365,13 +365,13 @@ summary(df2)
   
   ```R
     dfw %>%
-    pivot_longer(cols = Weight_1yr:Weight_3yr, names_to="Weight", values_to="kg") %>%
-    mutate(timepoint = parse_number(Weight)) %>%
-    ggplot(aes(timepoint, kg, col=factor(ID), group=factor(ID))) +
-    geom_point() + 
-    geom_line() +
-    theme_classic() +
-    facet_wrap(vars(ID))
+      pivot_longer(cols = Weight_1yr:Weight_3yr, names_to="Weight", values_to="kg") %>%
+      mutate(timepoint = parse_number(Weight)) %>%
+      ggplot(aes(timepoint, kg, col=factor(ID), group=factor(ID))) +
+      geom_point() + 
+      geom_line() +
+      theme_classic() +
+      facet_wrap(vars(ID))
   ```
 </details>
 
