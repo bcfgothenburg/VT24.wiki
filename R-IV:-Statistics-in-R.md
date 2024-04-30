@@ -96,7 +96,7 @@ Here we will demonstrate how to conduct a power calculation for a two-sample t-t
 
   pwr.t.test(
     d = 0.5, 
-    pwr = 0.8,
+    power = 0.8,
     sig.level = 0.05, 
     type = "two.sample", 
     alternative = "two.sided"
