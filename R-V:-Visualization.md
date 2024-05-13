@@ -218,7 +218,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
     ``` r
     dir.create("data")
  
-    download.file(url = "https://github.com/jcoliver/learn-r/blob/gh-pages/data/mine-data.csv", 
+    download.file(url = "https://raw.githubusercontent.com/jcoliver/learn-r/gh-pages/data/mine-data.csv", 
                   destfile = "data/mine-data.csv")
     ```
 
