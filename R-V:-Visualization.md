@@ -342,7 +342,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
   ```R
   library(pheatmap)
-  tmp <- mine.data[,-(1:3)] %>% t %>% sqrt
+  tmp <- mine_data[,-(1:3)] %>% t %>% sqrt
   ```
 </details>
 
@@ -353,7 +353,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
-  colnames(tmp) <- mine.data$Sample.name
+  colnames(tmp) <- mine_data$Sample.name
   ```
 </details>
 
@@ -375,8 +375,8 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
-  annocol <- data.frame(Depth = factor(mine.data$Depth))
-  rownames(annocol) <- mine.data$Sample.name
+  annocol <- data.frame(Depth = factor(mine_data$Depth))
+  rownames(annocol) <- mine_data$Sample.name
   ```
 </details>
 
