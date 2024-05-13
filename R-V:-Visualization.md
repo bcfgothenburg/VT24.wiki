@@ -402,7 +402,7 @@ Now we will do a PCA plot of the same data. To do that we need to have bacterias
 
 
   ```R
-  pc <- prcomp(tmp)
+  pc <- prcomp(tmp %>% t)
   ```
 </details>
 
@@ -443,7 +443,7 @@ so far.
 
   ```R
   pc$x %>% 
-  as.data.frame()
+  as.data.frame() %>% 
   ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
     geom_point()
   ```
@@ -457,7 +457,7 @@ so far.
 
   ```R
   pc$x %>% 
-  as.data.frame()
+  as.data.frame() %>% 
   ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
     geom_point() +
     theme_classic()
