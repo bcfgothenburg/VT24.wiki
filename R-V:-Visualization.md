@@ -23,7 +23,8 @@ head(PimaIndiansDiabetes2)
 
 3.  Type the below line:
     ```R
-    ggplot(PimaIndiansDiabetes2)
+    PimaIndiansDiabetes2 %>%
+      ggplot
     ```
 
 what is created by this line of code?
@@ -35,7 +36,8 @@ what is created by this line of code?
   
   
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes))
+  PimaIndiansDiabetes2 %>%
+    ggplot(aes(x = glucose, fill = diabetes))
 
   # a plotting area appears without any data points
   ```
@@ -52,8 +54,9 @@ what is created by this line of code?
   
   
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x = glucose)) +
-  geom_histogram() 
+  PimaIndiansDiabetes2 %>%
+    ggplot(aes(x = glucose)) +
+    geom_histogram() 
 
   # geom_histogram() is the geom layer used for displaying histograms 
   ```
@@ -66,7 +69,8 @@ what is created by this line of code?
   
   
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes)) +
+  PimaIndiansDiabetes2 %>%
+    ggplot(aes(x = glucose, fill = diabetes)) +
     geom_histogram(aes(alpha = 0.3)) 
   ```
 </details>
@@ -79,7 +83,8 @@ what is created by this line of code?
   
   
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x = glucose, fill = diabetes)) +
+  PimaIndiansDiabetes2 %>%
+    ggplot(aes(x = glucose, fill = diabetes)) +
     geom_density(alpha = 0.3)
   ```
 </details>
@@ -94,7 +99,8 @@ what is created by this line of code?
 
 
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure)) + 
+  PimaIndiansDiabetes2 %>%
+    ggplot(aes(x = glucose, y = pressure)) + 
     geom_point()
   ```
 </details>
@@ -106,11 +112,11 @@ what is created by this line of code?
 
 
   ```R
-  pp <- ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure)) + 
+  PimaIndiansDiabetes2 %>%
+    ggplot(aes(x = glucose, y = pressure)) + 
     geom_point() +
     xlab("Plasma Glucose Concentration") +
     ylab("Diastolic blood pressure(mm Hg)")
-  pp
   ```
 </details>
 
@@ -121,7 +127,12 @@ what is created by this line of code?
 
 
   ```R
-  pp +  ggtitle("Scatter plot of Pima Indians data")
+    PimaIndiansDiabetes2 %>%
+      ggplot(aes(x = glucose, y = pressure)) + 
+      geom_point() +
+      xlab("Plasma Glucose Concentration") +
+      ylab("Diastolic blood pressure(mm Hg)") +
+      ggtitle("Scatter plot of Pima Indians data")
   ```
 </details>
 
@@ -132,9 +143,12 @@ what is created by this line of code?
 
 
   ```R
-  ggplot(PimaIndiansDiabetes2, 
-         aes(x = glucose, y = pressure, color = diabetes)) + 
-    geom_point()
+    PimaIndiansDiabetes2 %>%
+      ggplot(aes(x = glucose, y = pressure, color = diabetes)) + 
+      geom_point() +
+      xlab("Plasma Glucose Concentration") +
+      ylab("Diastolic blood pressure(mm Hg)") +
+      ggtitle("Scatter plot of Pima Indians data")
   ```
 </details>
 
@@ -145,8 +159,12 @@ what is created by this line of code?
 
 
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x = glucose, y = pressure, color = diabetes))+ 
-    geom_point() + 
+   PimaIndiansDiabetes2 %>%
+    ggplot(aes(x = glucose, y = pressure, color = diabetes)) + 
+    geom_point() +
+    xlab("Plasma Glucose Concentration") +
+    ylab("Diastolic blood pressure(mm Hg)") +
+    ggtitle("Scatter plot of Pima Indians data") +
     facet_grid(~ diabetes)
   ```
 </details>
@@ -165,8 +183,6 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
-  library(tidyverse)
-  
   PimaIndiansDiabetes2 %>% 
     mutate(HighBP = pressure > 90) %>% 
     filter(!is.na(HighBP)) %>% 
@@ -184,7 +200,8 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
-  ggplot(PimaIndiansDiabetes2, aes(x = diabetes,  y = glucose, fill = diabetes))+
+  PimaIndiansDiabetes2 %>%
+  ggplot(aes(x = diabetes,  y = glucose, fill = diabetes)) +
     geom_boxplot()
   ```
 </details>
@@ -200,8 +217,11 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
+  install.packages("ggsignif")
   library(ggsignif)
-  ggplot(PimaIndiansDiabetes2, aes(x = diabetes, y = glucose, fill = diabetes)) +
+
+  PimaIndiansDiabetes2 %>% 
+    ggplot(aes(x = diabetes, y = glucose, fill = diabetes)) +
     geom_boxplot() +
     geom_signif(comparisons = list(c("neg", "pos")), 
                 map_signif_level = FALSE, 
@@ -211,31 +231,19 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 ## Heatmaps
 
-16. In this exercise we will use another dataset. The code below will
-    create a folder called `data`, and download the dataset to that
-    folder.
-
-    ``` r
-    dir.create("data")
- 
-    download.file(url = "https://raw.githubusercontent.com/jcoliver/learn-r/gh-pages/data/mine-data.csv", 
-                  destfile = "data/mine-data.csv")
-    ```
-
-17. read the data into R using a suitable function. Check the properties
-    of the datasets using e.g. `str()`.
+16. In this exercise we will use another dataset containing normalized read counts from a metagenomic investigation of microbial diversity. The data is available at https://raw.githubusercontent.com/bcfgothenburg/VT24/main/mine-data.csv. Read the data into R using a suitable function. Check the properties of the datasets using e.g. `str()`.
 
 <details>
   <summary>Solution</summary>
 
 
   ```R
-  mine_data <- read.csv(file = "data/mine-data.csv")
+  mine_data <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/VT24/main/mine-data.csv")
   str(mine_data)
   ```
 </details>
 
-18. Next, we will use the function `pivot_longer()`, included in the
+17. Next, we will use the function `pivot_longer()`, included in the
     `tidyr` package (and hence also the `tidyverse` package), to change
     the format of the dataset from a wide to a long format. Instead of
     one column for each bacteria, we want one column with bacteria name
@@ -246,13 +254,15 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
-  mine_long <- mine_data %>% pivot_longer(cols = Actinobacteria:Gammaproteobacteria, 
-                                          names_to = "Class", values_to = "Abundance")
+  mine_long <- mine_data %>% 
+    pivot_longer(cols = Actinobacteria:Gammaproteobacteria, 
+      names_to = "Class", 
+      values_to = "Abundance")
   ```
 </details>
 
 
-19. Now we will make a heatmap using `ggplot`. For this we use the geom
+18. Now we will make a heatmap using `ggplot`. For this we use the geom
     `geom_tile`, put sample names on the x-axis and bacteria class on
     the y-axis. Fill the tiles based on the abundance values.
 
@@ -261,92 +271,92 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
   ```R
-  mine_heatmap <- ggplot(data = mine_long, 
-                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
-  geom_tile() +
-  xlab(label = "Sample")
-
-  mine_heatmap
+  mine_long %>%
+    ggplot(aes(x = Sample.name, y = Class, fill = Abundance)) +
+    geom_tile() +
+    xlab(label = "Sample")
   ```
 </details>
 
-20. The variable `Depth` has 3 different values. Now make the heatmap into a faceted using `facet_grid` 
+19. The variable `Depth` has 3 different values. Now make the heatmap into a faceted using `facet_grid` 
 
 <details>
   <summary>Solution</summary>
 
 
   ```R
-  mine_heatmap <- ggplot(data = mine_long, 
-                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
-    geom_tile() + xlab(label = "Sample") +
-    facet_grid(~ Depth)
-
-  mine_heatmap
-  ```
-</details>
-
-21. In the faceted heatmap you see that you have some empty columns, because those don't have values in those groups. One way of only showing the columns that contain values is to add the parameters `scales = "free", space="free"` to the `facet_grid()` layer.
-
-<details>
-  <summary>Solution</summary>
-
-
-  ```R
-  mine_heatmap <- ggplot(data = mine_long, 
-                       mapping = aes(x = Sample.name, y = Class, fill = Abundance)) +
-    geom_tile() + 
-    xlab(label = "Sample") +
-    facet_grid(~ Depth, scales = "free", space="free")
-
-  mine_heatmap
-  ```
-</details>
-
-22. Make a transformation of the Abundance values by taking the square root, using the function `sqrt()`. Repeat the heatmap above by using the transformed values instead. 
-
-<details>
-  <summary>Solution</summary>
-
-
-  ```R
-  mine_long$Sqrt.abundance <- sqrt(mine_long$Abundance)
-  mine_heatmap <- ggplot(data = mine_long, 
-                       mapping = aes(x = Sample.name, y = Class, fill = Sqrt.abundance)) +
+  mine_long %>%
+    ggplot(aes(x = Sample.name, y = Class, fill = Abundance)) +
     geom_tile() +
     xlab(label = "Sample") +
-    facet_grid(~ Depth, switch = "x", scales = "free_x", space = "free_x") 
-
-  mine_heatmap
+    facet_grid(~ Depth)
   ```
 </details>
 
-23. Now also add the color scale in the heatmap using `scale_fill_gradient()`, define the parameters `low = "#FFFFFF", high = "#012345"` so the low values will be white and the high values will be dark blue.
+20. In the faceted heatmap you see that you have some empty columns, because those don't have values in those groups. One way of only showing the columns that contain values is to add the parameters `scales = "free", space="free"` to the `facet_grid()` layer.
 
 <details>
   <summary>Solution</summary>
 
 
   ```R
-  mine_heatmap + scale_fill_gradient(name = "Sqrt(Abundance)",
-                      low = "#FFFFFF",
-                      high = "#012345")
+  mine_long %>%
+    ggplot(aes(x = Sample.name, y = Class, fill = Abundance)) +
+    geom_tile() +
+    xlab(label = "Sample") +
+    facet_grid(~ Depth, scales = "free", space="free")
   ```
 </details>
 
-24. Now instead of using `ggplot` we will use another package for heatmaps, `pheatmap`. First install and load this package. Extract the columns with bacteria abundance from the original dataset, transpose the new matrix and transform the values with a `sqrt()`.
+21. Make a transformation of the Abundance values by taking the square root, using the function `sqrt()`. Repeat the heatmap above by using the transformed values instead. 
 
 <details>
   <summary>Solution</summary>
 
 
   ```R
+  mine_long %>%
+    mutate(Sqrt.abundance = sqrt(Abundance)) %>%
+    ggplot(aes(x = Sample.name, y = Class, fill = Sqrt.abundance)) +
+    geom_tile() +
+    xlab(label = "Sample") +
+    facet_grid(~ Depth, scales = "free", space="free")
+  ```
+</details>
+
+22. Now also add the color scale in the heatmap using `scale_fill_gradient()`, define the parameters `low = "#FFFFFF", high = "#012345"` so the low values will be white and the high values will be dark blue.
+
+<details>
+  <summary>Solution</summary>
+
+
+  ```R
+  mine_long %>%
+    mutate(Sqrt.abundance = sqrt(Abundance)) %>%
+    ggplot(aes(x = Sample.name, y = Class, fill = Sqrt.abundance)) +
+    geom_tile() +
+    xlab(label = "Sample") +
+    facet_grid(~ Depth, scales = "free", space="free") +
+    scale_fill_gradient(name = "Sqrt(Abundance)",
+                        low = "#FFFFFF",
+                        high = "#012345")
+  ```
+</details>
+
+23. As often in R instead of doing a lot of manual steps, there is a package available to make life easier. Now instead of using `ggplot` we will use the package `pheatmap` as was previously shown in the demo. First install and load the `pheatmap` package. Extract the columns with bacteria abundance from the original dataset, transpose the new matrix and transform the values with a `sqrt()`.
+
+<details>
+  <summary>Solution</summary>
+
+
+  ```R
+  install.packages("pheatmap")
   library(pheatmap)
-  tmp <- mine_data[,-(1:3)] %>% t %>% sqrt
+  tmp <- mine_data %>% select(Actinobacteria:Gammaproteobacteria) %>% t %>% sqrt
   ```
 </details>
 
-25. The new matrix has samples as columns and bacterias as rows. Now use the column `Sample.name` in the original data.frame to set the column names in the new matrix.
+24. The new matrix has samples as columns and bacterias as rows. Now use the column `Sample.name` in the original data.frame to set the column names in the new matrix.
 
 <details>
   <summary>Solution</summary>
@@ -357,7 +367,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-26. Create a heatmap of this new matrix using the function `pheatmap()`. 
+25. Create a heatmap of this new matrix using the function `pheatmap()`. 
 
 <details>
   <summary>Solution</summary>
@@ -368,7 +378,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details> 
 
-27. We might want to add some annotation to the plot. Create a data.frame with one column named `Depth` containing values from the column `Depth` in the original data.frame. Also set the rownames of your annotation data.frame to the values in the column `Sample.name`
+26. We might want to add some annotation to the plot. Create a data.frame with one column named `Depth` containing values from the column `Depth` in the original data.frame. Also set the rownames of your annotation data.frame to the values in the column `Sample.name`
 
 <details>
   <summary>Solution</summary>
@@ -380,7 +390,7 @@ A barplot is a staples diagram that shows the number of elements in different gr
   ```
 </details>
 
-28. Now make a new heatmap adding the column annotation using the `annotation_col` argument in `pheatmap()`.
+27. Now make a new heatmap adding the column annotation using the `annotation_col` argument in `pheatmap()`.
 
 <details>
   <summary>Solution</summary>
@@ -393,20 +403,21 @@ A barplot is a staples diagram that shows the number of elements in different gr
 
 
 # Principal Component Analysis (PCA)
-Now we will do a PCA plot of the same data. To do that we need to have bacterias as columns and samples as rows, and still have the `sqrt`-transformation
+Now we will do a PCA plot of the same data. To do that we need to have bacterias as columns and samples as rows, and still have the `sqrt`-transformation so you can create the same tmp object as in the pheatmap exercise above but without the transpose step.
 
-29. To start we need to calculate the principal components. This is done in a function called `prcomp()`. This function takes a numerical data frame as input. Calculate the prinicipal components for the numerical columns in the data using the `prcomp()` function. Store them in a variable called `pc`.
+28. To start we need to calculate the principal components. This is done in a function called `prcomp()`. This function takes a numerical data frame as input. Calculate the prinicipal components for the numerical columns in the data using the `prcomp()` function. Store them in a variable called `pc`.
 
 <details>
   <summary>Solution</summary>
 
 
   ```R
-  pc <- prcomp(tmp %>% t)
+  tmp <- mine_data[,-(1:3)] %>% sqrt
+  pc <- prcomp(tmp)
   ```
 </details>
 
-30. Plot your ``pc`` variable with the plot function. Set ``type="b"``. This plots the variances of the principal components. You can see that the variance is large for the first PC and decreases for every PC.
+29. Plot your ``pc`` variable with the plot function. Set ``type="b"``. This plots the variances of the principal components. You can see that the variance is large for the first PC and decreases for every PC.
 
 <details>
   <summary>Solution</summary>
@@ -417,7 +428,7 @@ Now we will do a PCA plot of the same data. To do that we need to have bacterias
   ```
 </details>
 
-31. Your ``pc`` variable contains a lot of information. It is neither a
+30. Your ``pc`` variable contains a lot of information. It is neither a
 vector, a data frame, a matrix or any of the other classes we have seen
 so far.
 
@@ -425,7 +436,7 @@ so far.
 
     2. Write ``names(pc)`` in your console to find out what `pc` contains.
 
-32. The prinicpal components are found in the matrix `pc$x`. We can plot
+31. The prinicpal components are found in the matrix `pc$x`. We can plot
     them in a score plot.
 
     1.  Take a look at the matrix `pc$x` using `head()` to find out how
@@ -444,12 +455,12 @@ so far.
   ```R
   pc$x %>% 
   as.data.frame() %>% 
-  ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
+  ggplot(aes(x=PC1, y=PC2, color=as.factor(mine_data$Depth)))+ 
     geom_point()
   ```
 </details>
 
-33. Change the theme of the PCA plot to `theme_classic` by adding the layer `theme_classic()`
+32. Change the theme of the PCA plot to `theme_classic` by adding the layer `theme_classic()`
 
 <details>
   <summary>Solution</summary>
@@ -458,7 +469,7 @@ so far.
   ```R
   pc$x %>% 
   as.data.frame() %>% 
-  ggplot(aes(x=PC1, y=PC2, color=as.factor(mine.data$Depth)))+ 
+  ggplot(aes(x=PC1, y=PC2, color=as.factor(mine_data$Depth)))+ 
     geom_point() +
     theme_classic()
   ```
